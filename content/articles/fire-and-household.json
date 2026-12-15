@@ -1,0 +1,101 @@
+{
+  "id": "fire-and-household",
+  "title": "The Great Fire of London",
+  "subtitle": "Three days in the diary of Samuel Pepys",
+  "author": "Samuel Pepys",
+  "intro": "Pepys’s words and spelling follow the 1893 edition. Paragraph breaks have been added. […] marks an omission.",
+  "date": "2–4 September 1666",
+  "year": 1666,
+  "period": "Early Modern World",
+  "locations": [
+    "place-e004"
+  ],
+  "subjects": [
+    "daily-life",
+    "disasters"
+  ],
+  "events": [
+    "event-e004"
+  ],
+  "books": [
+    "pg-4200"
+  ],
+  "related": [
+    "pepys-to-coventry"
+  ],
+  "citations": [
+    "diary-02",
+    "diary-03",
+    "diary-04"
+  ],
+  "featuredImage": null,
+  "images": [],
+  "published": null,
+  "revised": "2026-12-15",
+  "status": "review",
+  "verification": "Selected by The Human History Archive with AI assistance. The date headings and paragraph breaks are editorial. Each passage is checked against the text of the supplied edition, which itself omits some material. No comparison with the original manuscript has been made. Independent review pending.",
+  "rights": "Diary text from the 1893 edition edited by Henry B. Wheatley, transcribed from Pepys’s shorthand by Mynors Bright. Project Gutenberg 4200 identifies this edition as public domain in the USA. Check other jurisdictions before reuse.",
+  "jurisdiction": "US",
+  "sections": [
+    {
+      "heading": "Sunday, 2 September",
+      "cutAfter": true,
+      "citation": "diary-02",
+      "passages": [
+        [
+          "2nd (Lord’s day). Some of our mayds sitting up late last night to get things ready against our feast to-day, Jane called us up about three in the morning, to tell us of a great fire they saw in the City.",
+          "So I rose and slipped on my nightgowne, and went to her window, and thought it to be on the backside of Marke-lane at the farthest; but, being unused to such fires as followed, I thought it far enough off; and so went to bed again and to sleep.",
+          "About seven rose again to dress myself, and there looked out at the window, and saw the fire not so much as it was and further off. So to my closett to set things to rights after yesterday’s cleaning.",
+          "By and by Jane comes and tells me that she hears that above 300 houses have been burned down to-night by the fire we saw, and that it is now burning down all Fish-street, by London Bridge.",
+          "So I made myself ready presently, and walked to the Tower, and there got up upon one of the high places, Sir J. Robinson’s little son going up with me; and there I did see the houses at that end of the bridge all on fire, and an infinite great fire on this and the other side the end of the bridge; which, among other people, did trouble me for poor little Michell and our Sarah on the bridge."
+        ],
+        [
+          "So I down to the water-side, and there got a boat and through bridge, and there saw a lamentable fire. Poor Michell’s house, as far as the Old Swan, already burned that way, and the fire running further, that in a very little time it got as far as the Steeleyard, while I was there.",
+          "Everybody endeavouring to remove their goods, and flinging into the river or bringing them into lighters that layoff; poor people staying in their houses as long as till the very fire touched them, and then running into boats, or clambering from one pair of stairs by the water-side to another.",
+          "And among other things, the poor pigeons, I perceive, were loth to leave their houses, but hovered about the windows and balconys till they were, some of them burned, their wings, and fell down."
+        ],
+        [
+          "When we could endure no more upon the water; we to a little ale-house on the Bankside, over against the ‘Three Cranes, and there staid till it was dark almost, and saw the fire grow; and, as it grew darker, appeared more and more, and in corners and upon steeples, and between churches and houses, as far as we could see up the hill of the City, in a most horrid malicious bloody flame, not like the fine flame of an ordinary fire.",
+          "Barbary and her husband away before us. We staid till, it being darkish, we saw the fire as only one entire arch of fire from this to the other side the bridge, and in a bow up the hill for an arch of above a mile long: it made me weep to see it.",
+          "The churches, houses, and all on fire and flaming at once; and a horrid noise the flames made, and the cracking of houses at their ruins."
+        ]
+      ]
+    },
+    {
+      "heading": "Monday, 3 September",
+      "citation": "diary-03",
+      "passages": [
+        [
+          "3rd. About four o’clock in the morning, my Lady Batten sent me a cart to carry away all my money, and plate, and best things, to Sir W. Rider’s at Bednall-greene. Which I did riding myself in my night-gowne in the cart; and, Lord! to see how the streets and the highways are crowded with people running and riding, and getting of carts at any rate to fetch away things.",
+          "I find Sir W. Rider tired with being called up all night, and receiving things from several friends. His house full of goods, and much of Sir W. Batten’s and Sir W. Pen’s I am eased at my heart to have my treasure so well secured.",
+          "Then home, with much ado to find a way, nor any sleep all this night to me nor my poor wife. But then and all this day she and I, and all my people labouring to get away the rest of our things, and did get Mr. Tooker to get me a lighter to take them in, and we did carry them (myself some) over Tower Hill, which was by this time full of people’s goods, bringing their goods thither; and down to the lighter, which lay at next quay, above the Tower Docke.",
+          "And here was my neighbour’s wife, Mrs.———-,with her pretty child, and some few of her things, which I did willingly give way to be saved with mine; but there was no passing with any thing through the postern, the crowd was so great."
+        ],
+        [
+          "At night lay down a little upon a quilt of W. Hewer’s in the office, all my owne things being packed up or gone; and after me my poor wife did the like, we having fed upon the remains of yesterday’s dinner, having no fire nor dishes, nor any opportunity of dressing any thing."
+        ]
+      ]
+    },
+    {
+      "heading": "Tuesday, 4 September",
+      "citation": "diary-04",
+      "passages": [
+        [
+          "4th. Up by break of day to get away the remainder of my things; which I did by a lighter at the Iron gate and my hands so few, that it was the afternoon before we could get them all away.",
+          "Sir W. Pen and I to Tower-streete, and there met the fire burning three or four doors beyond Mr. Howell’s, whose goods, poor man, his trayes, and dishes, shovells, &c., were flung all along Tower-street in the kennels, and people working therewith from one end to the other; the fire coming on in that narrow streete, on both sides, with infinite fury.",
+          "Sir W. Batten not knowing how to remove his wine, did dig a pit in the garden, and laid it in there; and I took the opportunity of laying all the papers of my office that I could not otherwise dispose of.",
+          "And in the evening Sir W. Pen and I did dig another, and put our wine in it; and I my Parmazan cheese, as well as my wine and some other things."
+        ],
+        [
+          "This night Mrs. Turner (who, poor woman, was removing her goods all this day, good goods into the garden, and knows not how to dispose of them), and her husband supped with my wife and I at night, in the office; upon a shoulder of mutton from the cook’s, without any napkin or any thing, in a sad manner, but were merry.",
+          "Only now and then walking into the garden, and saw how horridly the sky looks, all on a fire in the night, was enough to put us out of our wits; and, indeed, it was extremely dreadful, for it looks just as if it was at us; and the whole heaven on fire."
+        ],
+        [
+          "I wrote to my father this night, but the post-house being burned, the letter could not go."
+        ]
+      ]
+    }
+  ],
+  "rightsChecked": true,
+  "format": "first-person"
+}

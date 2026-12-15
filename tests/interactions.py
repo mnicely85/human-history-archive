@@ -6,7 +6,7 @@ import unittest
 from layout import QuietHandler, ThreadingHTTPServer, sync_playwright
 
 
-class Archive(unittest.TestCase):
+class BrowserCase(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         server = ThreadingHTTPServer(('127.0.0.1', 0), QuietHandler)
@@ -36,6 +36,8 @@ class Archive(unittest.TestCase):
     def tearDown(self):
         self.assertEqual(self.errors, [])
 
+
+class Archive(BrowserCase):
     def test_search(self):
         p = self.page
         search = p.get_by_role('searchbox', name='Search the historical archive')

@@ -1,0 +1,68 @@
+[
+  {
+    "id": "Ancient World",
+    "label": "Before 500 CE",
+    "start": null,
+    "end": 499
+  },
+  {
+    "id": "Early Middle Ages",
+    "label": "500–1000",
+    "start": 500,
+    "end": 1000
+  },
+  {
+    "id": "High & Late Middle Ages",
+    "label": "1000–1500",
+    "start": 1000,
+    "end": 1500
+  },
+  {
+    "id": "Early Modern World",
+    "label": "1500–1750",
+    "start": 1500,
+    "end": 1750
+  },
+  {
+    "id": "Age of Revolutions",
+    "label": "1750–1850",
+    "start": 1750,
+    "end": 1850
+  },
+  {
+    "id": "Industrial & Imperial Age",
+    "label": "1850–1914",
+    "start": 1850,
+    "end": 1914
+  },
+  {
+    "id": "World War I",
+    "label": "1914–1918",
+    "start": 1914,
+    "end": 1918
+  },
+  {
+    "id": "Interwar Period",
+    "label": "1919–1938",
+    "start": 1919,
+    "end": 1938
+  },
+  {
+    "id": "World War II",
+    "label": "1939–1945",
+    "start": 1939,
+    "end": 1945
+  },
+  {
+    "id": "Postwar Era (adjacent)",
+    "label": "1945–1950s · adjacent extension",
+    "start": 1945,
+    "end": 1959
+  },
+  {
+    "id": "Cross-period collection",
+    "label": "Multiple eras",
+    "start": null,
+    "end": null
+  }
+]

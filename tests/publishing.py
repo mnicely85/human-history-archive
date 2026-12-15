@@ -1,0 +1,262 @@
+"""Regression tests for editorial gates, imports and generated pages."""
+
+import json
+import re
+import sys
+import xml.etree.ElementTree as ET
+from pathlib import Path
+from tempfile import TemporaryDirectory
+from unittest import TestCase, main
+from zipfile import ZipFile
+
+sys.path.insert(0, str(Path("tools").resolve()))
+from build import imported
+from import_book import stage
+from templates import book
+from validate import (
+    check_links,
+    compact,
+    duplicates,
+    geography,
+    period_check,
+    read,
+    release,
+    unique,
+    validate_image,
+    verify_text,
+)
+
+
+class Safeguards(TestCase):
+    def test_simulated_release(self):
+        # Temporary copies only. A simulated editorial decision cannot touch the real data.
+        import shutil
+        from unittest.mock import patch
+
+        import build
+
+        with TemporaryDirectory() as tmp:
+            source = Path(tmp) / "editorial"
+            shutil.copytree("content", source)
+            for path in [*source.glob("articles/*.json"), *source.glob("documents/*.json")]:
+                row = json.loads(path.read_text())
+                row.update(status="approved", approvedBy="Test fixture", published="2000-01-01")
+                path.write_text(json.dumps(row))
+            path = Path(tmp) / "new.txt"
+            path.write_text("Chapter I\nHello\nChapter II\nEnd")
+            folder = source / "imports" / "test"
+            item = stage(path, folder)
+            item.update(
+                status="approved",
+                approvedBy="Test fixture",
+                published="2000-01-01",
+                revised="2000-01-01",
+                title="Example",
+                author="Test",
+                work="test",
+                source="https://example.org",
+                institution="Test",
+                editionDate="2000-01-01",
+                type="Diary",
+                language="en",
+                regions=["Test"],
+                period="Ancient World",
+                completeness="supplied",
+                rights="Test",
+                rightsChecked=True,
+                verification="Test",
+                jurisdiction="US",
+            )
+            (folder / "book.json").write_text(json.dumps(item))
+            output = Path(tmp) / "site"
+            output.mkdir()
+            with patch.object(build, "CONTENT", source):
+                counts = build.assemble(output, False)
+            self.assertEqual(counts["completeWorks"], 8)
+            self.assertEqual(counts["articles"], 1)
+            self.assertEqual(counts["documents"], 1)
+            self.assertIn("Chapter II", (output / "pages/test.html").read_text())
+            self.assertIn("fire-and-household.html", (output / "sitemap.xml").read_text())
+
+    def test_release_boundary(self):
+        for name in ("fire-and-household", "pepys-to-coventry"):
+            self.assertFalse(Path(f"dist/pages/{name}.html").exists())
+            self.assertNotIn(name, Path("dist/pages/data.js").read_text())
+            html = Path(f"preview/pages/{name}.html").read_text()
+            self.assertIn("noindex", html)
+            self.assertIn("Review copy", html)
+        self.assertFalse(Path("dist/content").exists())
+        self.assertFalse(Path("dist/.git").exists())
+        for folder, expected in [("preview", 1), ("dist", 0)]:
+            counts = json.loads(Path(folder + "/pages/statistics.json").read_text())
+            self.assertEqual(
+                counts,
+                dict(
+                    articles=expected,
+                    documents=expected,
+                    completeWorks=7,
+                    editions=7,
+                    collections=29,
+                    records=102,
+                    excerpts=2,
+                ),
+            )
+            chapters = json.loads(Path(folder + "/pages/chapters.json").read_text())
+            self.assertEqual(sum(map(len, chapters.values())), 393)
+            self.assertEqual(len(chapters), 7)
+
+    def test_approval(self):
+        row = read("articles/fire-and-household")
+        self.assertFalse(release(row, False))
+        self.assertTrue(release(row, True))
+        self.assertFalse(release(dict(row, status="draft"), True))
+        for change in [
+            dict(status="approved"),
+            dict(status="approved", approvedBy="Test", published="2026-02-30"),
+            dict(rightsChecked=False),
+            dict(rights=""),
+            dict(jurisdiction=""),
+            dict(author=""),
+        ]:
+            with self.assertRaises(ValueError):
+                release(dict(row, **change), True)
+
+    def test_classification_and_geography(self):
+        with self.assertRaises(ValueError):
+            period_check(
+                dict(id="fixture", period="Ancient World", year=1666), unique(read("periods"))
+            )
+        for lat, lon in [(20, 0), (0, 0), (91, 0), (3, 181), (1, None), (1, 2)]:
+            with self.assertRaises(ValueError):
+                geography(dict(id="fixture", latitude=lat, longitude=lon))
+        self.assertEqual(list(duplicates(read("records"))), ["Possible duplicate: C005 and C011"])
+        with self.assertRaises(ValueError):
+            unique([{"id": "same"}, {"id": "same"}])
+
+    def test_legacy_directories(self):
+        for opf in Path(".").glob("*/content.opf"):
+            for path in opf.parent.iterdir():
+                if path.is_file():
+                    self.assertEqual(path.read_bytes(), (Path("dist") / path).read_bytes(), path)
+
+    def test_quotations(self):
+        c = unique(read("citations"))["diary-04"]
+        verify_text(c, "my Parmazan cheese")
+        with self.assertRaises(ValueError):
+            verify_text(c, "my Parmesan cheese")
+        with self.assertRaises(ValueError):
+            verify_text(unique(read("citations"))["diary-03"], "my Parmazan cheese")
+
+    def test_unreviewed_media_and_broken_links(self):
+        with self.assertRaises(ValueError):
+            validate_image(read("illustrations")[0])
+        with TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            for label in [
+                '<a href="missing.html">Missing</a>',
+                '<a href="#absent">Missing</a>',
+                '<img src="missing.jpg" alt="Missing">',
+                '<img src="cover.jpg">',
+            ]:
+                (root / "index.html").write_text(label)
+                with self.assertRaises(ValueError):
+                    check_links(root)
+
+    def test_search_and_seo(self):
+        rows = json.loads(Path("preview/pages/search.json").read_text())
+        self.assertEqual(len(rows), 9)
+        for item in rows:
+            page = (Path("preview") / item["url"]).read_text()
+            self.assertIn("application/ld+json", page)
+            self.assertIn("og:description", page)
+        self.assertIn("pages/pg-4200.html", Path("dist/sitemap.xml").read_text())
+
+
+class ImportTests(TestCase):
+    def test_seven_epubs(self):
+        # Repackage the actual supplied files as temporary EPUBs, without the
+        # archive's web navigation which is outside the EPUB manifest.
+        for opf in sorted(Path(".").glob("*/content.opf")):
+            with self.subTest(edition=opf.parent.name), TemporaryDirectory() as tmp:
+                path = Path(tmp) / "edition.epub"
+                with ZipFile(path, "w") as z:
+                    z.writestr(
+                        "META-INF/container.xml",
+                        '<container><rootfile full-path="content.opf"/></container>',
+                    )
+                    for f in opf.parent.iterdir():
+                        if f.suffix == ".xhtml":
+                            t = re.sub('<nav class="book-nav".*?</nav>', "", f.read_text())
+                            z.writestr(f.name, t)
+                        else:
+                            z.write(f, f.name)
+                row = stage(path, Path(tmp) / "staged")
+                self.assertEqual(row["status"], "draft")
+                self.assertTrue(row["sourceMetadata"]["title"])
+                self.assertTrue(row["images"])
+                self.assertEqual(len(row["chapters"]), len(ET.parse(opf).findall(".//{*}itemref")))
+                for part in row["chapters"]:
+                    with ZipFile(path) as z:
+                        original = ET.fromstring(z.read(part["origin"])).find(".//{*}body")
+                    result = ET.fromstring(part["markup"])
+                    self.assertEqual(
+                        compact("".join(original.itertext())), compact("".join(result.itertext()))
+                    )
+
+    def test_plain_text(self):
+        with TemporaryDirectory() as tmp:
+            path = Path(tmp) / "example.txt"
+            raw = "Preface\n\nCHAPTER I\nA & B.\n\nChapter II\nOne — two!\n[1] Note."
+            path.write_text(raw)
+            row = stage(path, Path(tmp) / "test")
+            self.assertEqual(len(row["chapters"]), 3)
+            self.assertEqual("".join(part["text"] for part in row["chapters"]), raw)
+            self.assertFalse(release(row, True))
+
+    def test_html_notes(self):
+        with TemporaryDirectory() as tmp:
+            folder = Path(tmp)
+            path = folder / "test.html"
+            path.write_text(
+                '<title>Test</title><body><h2>Opening</h2><p>Line <em>one</em><a href="#note">1</a></p><aside id="note">Note</aside></body>'
+            )
+            row = stage(path, folder / "fixture")
+            row.update(
+                work="test",
+                author="Test",
+                source="https://example.org/",
+                institution="Fixture",
+                title="Test",
+                editionDate="2000-01-01",
+                completeness="supplied",
+                type="Test",
+                language="en",
+                regions=["Test"],
+                summary="Test",
+                rights="fixture",
+                verification="Test",
+            )
+            imported(row, folder / "fixture", folder)
+            html = book(row)
+            self.assertIn("<em>one</em>", html)
+            self.assertIn('href="#part-1-note"', html)
+            self.assertIn('id="part-1-note"', html)
+            self.assertIn('href="#part-1-heading-0"', html)
+
+    def test_rejected_input(self):
+        with TemporaryDirectory() as tmp:
+            path = Path(tmp) / "test.html"
+            for i, bad in enumerate(
+                (
+                    '<a href="missing.html">test</a>',
+                    '<img src="../file.png">',
+                    "<script>test()</script>",
+                )
+            ):
+                path.write_text("<body>" + bad + "</body>")
+                with self.assertRaises(ValueError):
+                    stage(path, Path(tmp) / str(i))
+
+
+if __name__ == "__main__":
+    main(verbosity=2)

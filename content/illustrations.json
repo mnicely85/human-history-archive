@@ -1,0 +1,128 @@
+[
+  {
+    "id": "cover-caesar",
+    "path": "caesar/7983737152708062276_10657-cover.png",
+    "title": "Image from the supplied digital edition.",
+    "creator": null,
+    "date": null,
+    "institution": "Project Gutenberg",
+    "source": "https://www.gutenberg.org/ebooks/10657",
+    "rights": "Item rights require review before new use",
+    "jurisdiction": null,
+    "description": "Image from the supplied digital edition.",
+    "caption": "Image from the supplied digital edition.",
+    "alt": "Image from the supplied digital edition.",
+    "books": [
+      "caesar"
+    ],
+    "status": "legacy"
+  },
+  {
+    "id": "cover-douglass",
+    "path": "douglass/2112157144534217668_cover.jpg",
+    "title": "Cover of the supplied digital edition.",
+    "creator": null,
+    "date": null,
+    "institution": "Project Gutenberg",
+    "source": "https://www.gutenberg.org/ebooks/23",
+    "rights": "Item rights require review before new use",
+    "jurisdiction": null,
+    "description": "Cover of the supplied digital edition.",
+    "caption": "Cover of the supplied digital edition.",
+    "alt": "Cover of the supplied digital edition.",
+    "books": [
+      "douglass"
+    ],
+    "status": "legacy"
+  },
+  {
+    "id": "cover-equiano",
+    "path": "equiano/1623782402892713477_cover.jpg",
+    "title": "Image from the supplied digital edition.",
+    "creator": null,
+    "date": null,
+    "institution": "Project Gutenberg",
+    "source": "https://www.gutenberg.org/ebooks/15399",
+    "rights": "Item rights require review before new use",
+    "jurisdiction": null,
+    "description": "Image from the supplied digital edition.",
+    "caption": "Image from the supplied digital edition.",
+    "alt": "Image from the supplied digital edition.",
+    "books": [
+      "equiano"
+    ],
+    "status": "legacy"
+  },
+  {
+    "id": "cover-franklin",
+    "path": "franklin/6770424149265143465_illus-006-red.jpg",
+    "title": "Franklin’s birthplace, Milk Street, Boston. Illustration reproduced in the 1916 edition; Project Gutenberg.",
+    "creator": null,
+    "date": null,
+    "institution": "Project Gutenberg",
+    "source": "https://www.gutenberg.org/ebooks/20203",
+    "rights": "Item rights require review before new use",
+    "jurisdiction": null,
+    "description": "Franklin’s birthplace, Milk Street, Boston. Illustration reproduced in the 1916 edition; Project Gutenberg.",
+    "caption": "Franklin’s birthplace, Milk Street, Boston. Illustration reproduced in the 1916 edition; Project Gutenberg.",
+    "alt": "Franklin’s birthplace, Milk Street, Boston. Illustration reproduced in the 1916 edition; Project Gutenberg.",
+    "books": [
+      "franklin"
+    ],
+    "status": "legacy"
+  },
+  {
+    "id": "cover-grant",
+    "path": "grant/1297926304808930041_cover.jpg",
+    "title": "Image from the supplied digital edition.",
+    "creator": null,
+    "date": null,
+    "institution": "Project Gutenberg",
+    "source": "https://www.gutenberg.org/ebooks/4367",
+    "rights": "Item rights require review before new use",
+    "jurisdiction": null,
+    "description": "Image from the supplied digital edition.",
+    "caption": "Image from the supplied digital edition.",
+    "alt": "Image from the supplied digital edition.",
+    "books": [
+      "grant"
+    ],
+    "status": "legacy"
+  },
+  {
+    "id": "cover-pepys",
+    "path": "pepys/6627591041756156311_cover.jpg",
+    "title": "Image from the supplied digital edition.",
+    "creator": null,
+    "date": null,
+    "institution": "Project Gutenberg",
+    "source": "https://www.gutenberg.org/ebooks/4200",
+    "rights": "Item rights require review before new use",
+    "jurisdiction": null,
+    "description": "Image from the supplied digital edition.",
+    "caption": "Image from the supplied digital edition.",
+    "alt": "Image from the supplied digital edition.",
+    "books": [
+      "pepys"
+    ],
+    "status": "legacy"
+  },
+  {
+    "id": "cover-seacole",
+    "path": "seacole/3067516574683428888_seacole01.png",
+    "title": "Portrait from the supplied edition.",
+    "creator": null,
+    "date": null,
+    "institution": "Project Gutenberg",
+    "source": "https://www.gutenberg.org/ebooks/23031",
+    "rights": "Item rights require review before new use",
+    "jurisdiction": null,
+    "description": "Portrait from the supplied edition.",
+    "caption": "Portrait from the supplied edition.",
+    "alt": "Portrait from the supplied edition.",
+    "books": [
+      "seacole"
+    ],
+    "status": "legacy"
+  }
+]

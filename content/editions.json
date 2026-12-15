@@ -1,0 +1,139 @@
+[
+  {
+    "id": "pg-10657",
+    "work": "caesar",
+    "path": "caesar",
+    "title": "\"De Bello Gallico\" and Other Commentaries",
+    "editionDate": "2004-01-01",
+    "dateKind": "Gutenberg release",
+    "editors": [],
+    "translators": [
+      "W. A. McDevitte"
+    ],
+    "language": "en",
+    "institution": "Project Gutenberg",
+    "source": "https://www.gutenberg.org/ebooks/10657",
+    "rights": "Public domain in the USA.",
+    "jurisdiction": "US",
+    "completeness": "supplied",
+    "verification": "Preserved 4.9.1 edition. Original not independently collated.",
+    "note": "Complete here refers to the supplied digital edition. The archive has not independently checked every passage against the original. This volume includes other commentaries and contributions by continuators."
+  },
+  {
+    "id": "pg-23",
+    "work": "douglass",
+    "path": "douglass",
+    "title": "Narrative of the Life of Frederick Douglass, an American Slave",
+    "editionDate": "2006-01-12",
+    "dateKind": "Gutenberg release",
+    "editors": [],
+    "translators": [],
+    "language": "en",
+    "institution": "Project Gutenberg",
+    "source": "https://www.gutenberg.org/ebooks/23",
+    "rights": "Public domain in the USA.",
+    "jurisdiction": "US",
+    "completeness": "supplied",
+    "verification": "Preserved 4.9.1 edition. Original not independently collated.",
+    "note": "Complete here refers to the supplied digital edition. The archive has not independently checked every passage against the original."
+  },
+  {
+    "id": "pg-15399",
+    "work": "equiano",
+    "path": "equiano",
+    "title": "The Interesting Narrative of the Life of Olaudah Equiano, Or Gustavus Vassa, The African / Written By Himself",
+    "editionDate": "2005-03-17",
+    "dateKind": "Gutenberg release",
+    "editors": [],
+    "translators": [],
+    "language": "en",
+    "institution": "Project Gutenberg",
+    "source": "https://www.gutenberg.org/ebooks/15399",
+    "rights": "Public domain in the USA.",
+    "jurisdiction": "US",
+    "completeness": "supplied",
+    "verification": "Preserved 4.9.1 edition. Original not independently collated.",
+    "note": "Complete here refers to the supplied digital edition. The archive has not independently checked every passage against the original."
+  },
+  {
+    "id": "pg-20203",
+    "work": "franklin",
+    "path": "franklin",
+    "title": "Autobiography of Benjamin Franklin",
+    "editionDate": "2006-12-28",
+    "dateKind": "Gutenberg release",
+    "editors": [
+      "Frank Woodworth Pine"
+    ],
+    "translators": [],
+    "language": "en",
+    "institution": "Project Gutenberg",
+    "source": "https://www.gutenberg.org/ebooks/20203",
+    "rights": "Public domain in the USA.",
+    "jurisdiction": "US",
+    "completeness": "supplied",
+    "verification": "Preserved 4.9.1 edition. Original not independently collated.",
+    "note": "Complete here refers to the supplied digital edition. The archive has not independently checked every passage against the original. Franklin left his autobiography unfinished."
+  },
+  {
+    "id": "pg-4367",
+    "work": "grant",
+    "path": "grant",
+    "title": "Personal Memoirs of U. S. Grant, Complete",
+    "editionDate": "2004-06-01",
+    "dateKind": "Gutenberg release",
+    "editors": [],
+    "translators": [],
+    "language": "en",
+    "institution": "Project Gutenberg",
+    "source": "https://www.gutenberg.org/ebooks/4367",
+    "rights": "Public domain in the USA.",
+    "jurisdiction": "US",
+    "completeness": "supplied",
+    "verification": "Preserved 4.9.1 edition. Original not independently collated.",
+    "note": "Complete here refers to the supplied digital edition. The archive has not independently checked every passage against the original."
+  },
+  {
+    "id": "pg-4200",
+    "work": "pepys",
+    "path": "pepys",
+    "title": "The Diary of Samuel Pepys — Complete",
+    "editionDate": "2004-10-31",
+    "dateKind": "Gutenberg release",
+    "editors": [
+      "Baron Richard Griffin Braybrooke",
+      "Henry B. Wheatley"
+    ],
+    "translators": [
+      "Mynors Bright"
+    ],
+    "language": "en",
+    "institution": "Project Gutenberg",
+    "source": "https://www.gutenberg.org/ebooks/4200",
+    "rights": "Public domain in the USA.",
+    "jurisdiction": "US",
+    "completeness": "supplied",
+    "verification": "Preserved 4.9.1 edition. Original not independently collated.",
+    "note": "Complete here refers to the supplied digital edition. The archive has not independently checked every passage against the original. The editor’s introduction reports omitted passages. This edition does not reproduce the entire manuscript."
+  },
+  {
+    "id": "pg-23031",
+    "work": "seacole",
+    "path": "seacole",
+    "title": "Wonderful Adventures of Mrs. Seacole in Many Lands",
+    "editionDate": "2007-10-14",
+    "dateKind": "Gutenberg release",
+    "editors": [
+      "W. J. S."
+    ],
+    "translators": [],
+    "language": "en",
+    "institution": "Project Gutenberg",
+    "source": "https://www.gutenberg.org/ebooks/23031",
+    "rights": "Public domain in the USA.",
+    "jurisdiction": "US",
+    "completeness": "supplied",
+    "verification": "Preserved 4.9.1 edition. Original not independently collated.",
+    "note": "Complete here refers to the supplied digital edition. The archive has not independently checked every passage against the original."
+  }
+]
