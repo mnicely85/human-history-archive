@@ -224,6 +224,18 @@ def assemble(dest, preview):
             status="legacy",
             records=[work["record"]],
         )
+        if ed.get("licensePath"):
+            fields(ed, "sourceCredit")
+            terms = ET.parse(ROOT / safe(ed["licensePath"])).find(".//{*}footer")
+            require(terms is not None, "Missing Gutenberg footer")
+            # The supplied Gutenberg edition quotes its required notice in §1.E.1.
+            notice = terms.find("{*}blockquote")
+            require(notice is not None, "Missing Gutenberg notice")
+            ed["notice"] = " ".join("".join(notice.itertext()).split())
+            marker = terms.find('./*[@id="project-gutenberg-license"]')
+            require(marker is not None, "Missing Gutenberg licence")
+            start = list(terms).index(marker)
+            ed["licenseText"] = "\n\n".join("".join(el.itertext()).strip() for el in terms[start:])
         unique(ed["chapters"])
         for part in ed["chapters"]:
             part["href"] = "../" + part["href"]
