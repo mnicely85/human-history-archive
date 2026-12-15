@@ -74,7 +74,8 @@
     "year": 1494,
     "title": "Babur begins his reign",
     "record": "A010",
-    "location": "place-a010"
+    "location": "place-a010",
+    "period": "High & Late Middle Ages"
   },
   {
     "id": "event-a011",
@@ -326,7 +327,8 @@
     "year": 1937,
     "title": "Nanjing wartime diary",
     "record": "R016",
-    "location": "place-r016"
+    "location": "place-r016",
+    "period": "Interwar Period"
   },
   {
     "id": "event-r005",

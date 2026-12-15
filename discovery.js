@@ -12,8 +12,8 @@ function cardLink(item) {
 }
 
 function relatedTo(ids) {
-  const matches = [...articles, ...documents].filter(item =>
-    item.records.some(id => ids.includes(id)));
+  const matches = publicationIndex.filter(item =>
+    item.records?.some(id => ids.includes(id)));
   return matches.map(item => cardLink(item).outerHTML).join("");
 }
 
@@ -46,15 +46,23 @@ function browse(key, title) {
 function feature() {
   const nav = document.getElementById("mainNav");
   const home = document.getElementById("highlights");
+  nav.append(browse("shelf","My shelf"));
   const stats = document.createElement("p");
   stats.className = "archive-counts";
   stats.textContent = [
     statistics.records + " records",
     statistics.completeWorks + " complete works",
+    articles.length + " articles",
+    events.length + " events",
     statistics.excerpts + " excerpts",
     statistics.collections + " archival collections"
   ].join("  ·  ");
   home.append(stats);
+  if (previewBuild) {
+    const note = document.createElement("p");
+    note.textContent = "Private preview · Counts include readings awaiting approval.";
+    home.append(note);
+  }
   if (articles.length) {
     nav.children[1].before(browse("articles", "Articles"));
     const item = articles[0];

@@ -124,5 +124,23 @@
       "seacole"
     ],
     "status": "legacy"
+  },
+  {
+    "id": "northup-frontispiece",
+    "file": "northup-frontispiece.jpg",
+    "category": "Book illustration",
+    "title": "Solomon in his plantation suit",
+    "creator": null,
+    "date": "1853 (publication)",
+    "institution": "Project Gutenberg, from images supplied by Internet Archive",
+    "source": "https://www.gutenberg.org/ebooks/45631",
+    "original": "OEBPS/8079253847844578160_i002.jpg",
+    "rights": "1853 US publication, public domain in the US. No exclusive rights claimed in this scan. Recheck local law and Gutenberg terms before commercial use.",
+    "jurisdiction": "US",
+    "caption": "Solomon Northup, frontispiece to Twelve Years a Slave, 1853.",
+    "description": "Frontispiece preceding the Fifth Thousand title page in the Auburn edition. The caption and reproduced signature appear beneath the portrait. Artist attribution unconfirmed.",
+    "alt": "Solomon Northup seated in a hat and open shirt, hands folded, with a barrel and broom beside him.",
+    "rightsChecked": true,
+    "status": "review"
   }
 ]

@@ -1,0 +1,262 @@
+[
+  {
+    "id": "event-franklin-3",
+    "date": "1724-12-24",
+    "title": "Franklin arrives in London",
+    "record": "E017",
+    "path": "franklin/5451490480939787148_20203-h-1.htm.xhtml",
+    "locator": "24th of December, 1724",
+    "status": "review",
+    "rightsChecked": true
+  },
+  {
+    "id": "event-franklin-4",
+    "date": "1726-07-23",
+    "title": "Franklin sails from Gravesend",
+    "record": "E017",
+    "path": "franklin/5451490480939787148_20203-h-1.htm.xhtml",
+    "locator": "23rd of July, 1726",
+    "status": "review",
+    "rightsChecked": true
+  },
+  {
+    "id": "event-franklin-5",
+    "date": "1730-09-01",
+    "title": "Franklin marries Deborah Read",
+    "record": "E017",
+    "path": "franklin/5451490480939787148_20203-h-1.htm.xhtml",
+    "locator": "September 1st, 1730",
+    "status": "review",
+    "rightsChecked": true
+  },
+  {
+    "id": "event-franklin-6",
+    "date": "1731-05-19",
+    "title": "Franklin dates his library reflections",
+    "record": "E017",
+    "path": "franklin/5451490480939787148_20203-h-1.htm.xhtml",
+    "locator": "May 19th, 1731",
+    "status": "review",
+    "rightsChecked": true
+  },
+  {
+    "id": "event-franklin-12",
+    "date": "1757-07-27",
+    "title": "Franklin reaches London again",
+    "record": "E017",
+    "path": "franklin/5451490480939787148_20203-h-3.htm.xhtml",
+    "locator": "27th of July, 1757",
+    "status": "review",
+    "rightsChecked": true
+  },
+  {
+    "id": "event-franklin-13",
+    "date": "1779-11-10",
+    "title": "Franklin writes The Whistle to Madame Brillon",
+    "record": "E017",
+    "path": "franklin/5451490480939787148_20203-h-3.htm.xhtml",
+    "locator": "November 10, 1779",
+    "status": "review",
+    "rightsChecked": true
+  },
+  {
+    "id": "event-franklin-14",
+    "date": "1784-05-12",
+    "title": "Franklin writes to Samuel Mather from Passy",
+    "record": "E017",
+    "path": "franklin/5451490480939787148_20203-h-3.htm.xhtml",
+    "locator": "May 12, 1784",
+    "status": "review",
+    "rightsChecked": true
+  },
+  {
+    "id": "event-equiano-0",
+    "date": "1789-03-24",
+    "title": "Equiano dates his dedication in London",
+    "record": "E003",
+    "path": "equiano/1814646163230664004_15399-h-0.htm.xhtml",
+    "locator": "March 24, 1789",
+    "status": "review",
+    "rightsChecked": true
+  },
+  {
+    "id": "event-equiano-1",
+    "date": "1763-02-13",
+    "title": "Equiano sights Montserrat",
+    "record": "E003",
+    "path": "equiano/1814646163230664004_15399-h-1.htm.xhtml",
+    "locator": "13th of February 1763",
+    "status": "review",
+    "rightsChecked": true
+  },
+  {
+    "id": "event-equiano-2",
+    "date": "1767-01-30",
+    "title": "Equiano sails toward Georgia",
+    "record": "E003",
+    "path": "equiano/1814646163230664004_15399-h-1.htm.xhtml",
+    "locator": "30th of January 1767",
+    "status": "review",
+    "rightsChecked": true
+  },
+  {
+    "id": "event-equiano-3",
+    "date": "1767-01-26",
+    "title": "A document from Montserrat in Equiano’s narrative",
+    "record": "E003",
+    "path": "equiano/1814646163230664004_15399-h-2.htm.xhtml",
+    "locator": "January 26, 1767",
+    "status": "review",
+    "rightsChecked": true
+  },
+  {
+    "id": "event-equiano-4",
+    "date": "1776-06-15",
+    "title": "A document dated on the Musquito Shore",
+    "record": "E003",
+    "path": "equiano/1814646163230664004_15399-h-2.htm.xhtml",
+    "locator": "June 15, 1776",
+    "status": "review",
+    "rightsChecked": true
+  },
+  {
+    "id": "event-equiano-7",
+    "date": "1787-01-16",
+    "title": "Navy Office warrant in Equiano’s narrative",
+    "record": "E003",
+    "path": "equiano/1814646163230664004_15399-h-2.htm.xhtml",
+    "locator": "January 16, 1787",
+    "status": "review",
+    "rightsChecked": true
+  },
+  {
+    "id": "event-douglass-3",
+    "date": "1833-01-01",
+    "title": "Douglass begins a year with Edward Covey",
+    "record": "C009",
+    "path": "douglass/4859935759385833727_23-h-13.htm.xhtml",
+    "locator": "1st of January, 1833",
+    "status": "review",
+    "rightsChecked": true
+  },
+  {
+    "id": "event-douglass-4",
+    "date": "1841-08-11",
+    "title": "Douglass recalls the Nantucket antislavery convention",
+    "record": "C009",
+    "path": "douglass/4859935759385833727_23-h-14.htm.xhtml",
+    "locator": "11th of August, 1841",
+    "status": "review",
+    "rightsChecked": true
+  },
+  {
+    "id": "event-douglass-5",
+    "date": "1845-04-28",
+    "title": "Douglass signs his concluding remarks in Lynn",
+    "record": "C009",
+    "path": "douglass/4859935759385833727_23-h-15.htm.xhtml",
+    "locator": "April 28, 1845",
+    "status": "review",
+    "rightsChecked": true
+  },
+  {
+    "id": "event-douglass-6",
+    "date": "1845-04-22",
+    "title": "Wendell Phillips writes to Douglass from Boston",
+    "record": "C009",
+    "path": "douglass/4859935759385833727_23-h-2.htm.xhtml",
+    "locator": "April 22, 1845",
+    "status": "review",
+    "rightsChecked": true
+  },
+  {
+    "id": "event-seacole-7",
+    "date": "1855-08-16",
+    "title": "Seacole recalls the Battle of the Tchernaya",
+    "record": "X001",
+    "path": "seacole/2174013241395520862_23031-h-2.htm.xhtml",
+    "locator": "16th of August, 1855",
+    "status": "review",
+    "rightsChecked": true
+  },
+  {
+    "id": "event-seacole-3",
+    "date": "1856-06-30",
+    "title": "Correspondence from headquarters in Crimea",
+    "record": "X001",
+    "path": "seacole/2174013241395520862_23031-h-1.htm.xhtml",
+    "locator": "June 30, 1856",
+    "status": "review",
+    "rightsChecked": true
+  },
+  {
+    "id": "event-seacole-8",
+    "date": "1856-06-16",
+    "title": "A letter near Karani in Seacole’s memoir",
+    "record": "X001",
+    "path": "seacole/2174013241395520862_23031-h-2.htm.xhtml",
+    "locator": "June 16, 1856",
+    "status": "review",
+    "rightsChecked": true
+  },
+  {
+    "id": "event-grant-2",
+    "date": "1822-04-27",
+    "title": "Grant is born at Point Pleasant",
+    "record": "C012",
+    "path": "grant/8598460694089293322_4367-h-0.htm.xhtml",
+    "locator": "27th of April, 1822",
+    "status": "review",
+    "rightsChecked": true
+  },
+  {
+    "id": "event-grant-8",
+    "date": "1861-03-04",
+    "title": "Lincoln takes the oath of office",
+    "record": "C012",
+    "path": "grant/8598460694089293322_4367-h-1.htm.xhtml",
+    "locator": "4th of March, 1861",
+    "status": "review",
+    "rightsChecked": true
+  },
+  {
+    "id": "event-grant-12",
+    "date": "1862-02-14",
+    "title": "Grant recalls nightfall at Fort Donelson",
+    "record": "C012",
+    "path": "grant/8598460694089293322_4367-h-2.htm.xhtml",
+    "locator": "14th of February, 1862",
+    "status": "review",
+    "rightsChecked": true
+  },
+  {
+    "id": "event-grant-14",
+    "date": "1862-02-16",
+    "title": "Correspondence at Fort Donelson",
+    "record": "C012",
+    "path": "grant/8598460694089293322_4367-h-2.htm.xhtml",
+    "locator": "February 16, 1862",
+    "status": "review",
+    "rightsChecked": true
+  },
+  {
+    "id": "event-grant-24",
+    "date": "1863-11-18",
+    "title": "A dispatch to Sherman from Chattanooga",
+    "record": "C012",
+    "path": "grant/8598460694089293322_4367-h-4.htm.xhtml",
+    "locator": "November 18, 1863",
+    "status": "review",
+    "rightsChecked": true
+  },
+  {
+    "id": "event-grant-30",
+    "date": "1864-03-09",
+    "title": "Grant receives his commission as lieutenant general",
+    "record": "C012",
+    "path": "grant/8598460694089293322_4367-h-5.htm.xhtml",
+    "locator": "9th of March, 1864",
+    "status": "review",
+    "rightsChecked": true
+  }
+]

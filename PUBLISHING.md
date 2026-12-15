@@ -1,4 +1,4 @@
-# The 4.9.2 publishing workflow
+# The 4.9.3 publishing workflow
 
 ## What changed
 
@@ -42,7 +42,7 @@ These rules apply to new articles, standalone documents and imports. An unverifi
 - `authors.json`, `works.json` and `editions.json` describe the inherited collection. A work is the intellectual work. An edition identifies a particular digital text. Unknown original titles and original publication dates are null. The legacy edition date refers to the Gutenberg digital release. Chapter IDs and contents are derived from the OPF spine and original contents links. The spine may include image-only wrappers. The web contents offer 393 links across the seven editions.
 - `periods.json` defines the labels and year bounds. `places.json` stores regional labels, the linked record, latitude, longitude and evidence. Enter a supporting URL for a new point or leave both coordinates null. Unplaced records still appear in search. A location has its own ID, for example `place-e004`.
 - `events.json` holds ordered years, labels and record and location IDs. Use negative years for BCE, never zero. `anniversaries.json` links verified MM-DD dates to events. The validator accepts February 29. `collections.json` holds reusable subject IDs. Articles and documents can reference several subjects, events and places.
-- `pages/data.js` contains only the discovery data needed on the homepage. The generator also writes `pages/statistics.json`, `pages/search.json`, `pages/chapters.json`, unique titles and descriptions, Open Graph metadata, JSON-LD and `sitemap.xml`. Search currently matches catalogue metadata, embedded excerpts and publication summaries. A chapter-level full-text index remains future work. Change SITE in `tools/templates.py` if the canonical domain changes.
+- `pages/data.js` contains only the discovery data needed on the homepage. The generator also writes `pages/statistics.json`, `pages/search.json`, `pages/chapters.json`, unique titles and descriptions, Open Graph metadata, JSON-LD and `sitemap.xml`. Search currently matches catalogue metadata, embedded excerpts and publication summaries. A chapter-level full-text index remains future work. Set the ARCHIVE_URL build variable when changing the canonical domain.
 
 ## Add an article or a document
 
@@ -90,4 +90,4 @@ Run from a full checkout containing the original baseline commit. The test suite
 
 Content checks cannot establish legal clearance, author identity, historical truth or catalogue coverage.
 
-Review warnings intentionally remain for the possible duplicate John Boston letter (C005/C011), Babur's 1494 timeline start (A010) and the 1937 Nanjing entry (R016). The last two fall outside the catalogue's existing period boundaries. The warnings do not change the original historical dates. Previously unplaced records remain unplaced.
+The two John Boston records remain flagged. Event-specific periods resolve the Babur and Nanjing start-date warnings. See [the release review](RELEASE-4.9.3.md) for remaining limitations and the private preview inventory.

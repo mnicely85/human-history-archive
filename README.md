@@ -1,5 +1,6 @@
-# The Human History Archive · 4.9.2
+# The Human History Archive · 4.9.3
 
+See [the release review](RELEASE-4.9.3.md) for iPhone testing, source checks and pending additions.
 *History, told by those who lived it.*
 
 The site is static. It needs no accounts, tracking, advertising, paid service, application server or database. **Build before serving.** The root contains editorial sources and templates, including some public-repository review material. Never use the repository root as a public web directory.

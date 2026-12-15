@@ -100,6 +100,8 @@ def imported(row, folder, pages):
             )
             if el.get("href") and not el.get("href").startswith("#"):
                 url(el.get("href"))
+            if el.tag == "a" and el.get("href") and not "".join(el.itertext()).strip():
+                el.set("aria-label", "Source cross-reference " + el.get("href"))
             if el.tag == "img":
                 require(el.get("src") in filenames, "Missing image")
                 if not el.get("alt"):
@@ -116,10 +118,18 @@ def assemble(dest, preview):
         "index.html",
         "reading.js",
         "reading.css",
+        "reader-ui.css",
         "publishing.css",
         "discovery.js",
     ):
         shutil.copyfile(ROOT / file, dest / file)
+    home = dest / "index.html"
+    metadata = '<meta name="robots" content="noindex,nofollow">' if preview else f'<link rel="canonical" href="{SITE}/">'
+    metadata += f'''<meta property="og:title" content="The Human History Archive">
+<meta property="og:description" content="History, told by those who lived it. Read firsthand accounts for free.">
+<meta property="og:url" content="{SITE}/"><meta property="og:type" content="website">
+<script type="application/ld+json">{{"@context":"https://schema.org","@type":"WebSite","name":"The Human History Archive","url":"{SITE}/"}}</script>'''
+    home.write_text(home.read_text().replace("</head>",metadata+"</head>"))
     # Existing archive material keeps its URLs and its unresolved notices.
     # New catalogue entries and calendar data need an explicit sign-off.
     baseline = read("legacy-ids")
@@ -199,12 +209,8 @@ def assemble(dest, preview):
         fields(event, "year", "title")
         require(type(event["year"]) is int and event["year"] != 0, "Invalid event date")
         require(event["location"] in places, event["id"])
-        try:
-            period_check(dict(event, period=rec["period"]), periods)
-        except ValueError as problem:
-            if event["id"] not in ("event-a010", "event-r016"):
-                raise
-            print("Review:", problem)
+        # The start of an event can fall outside the period of its parent collection.
+        period_check(dict(event, period=event.get("period", rec["period"])), periods)
         timeline.append([event["year"], dates.get(event["id"], ""), event["title"], rec["id"]])
     require(timeline == sorted(timeline, key=lambda e: e[0]), "Timeline out of sequence")
 
@@ -253,8 +259,33 @@ def assemble(dest, preview):
             out.parent.mkdir(parents=True, exist_ok=True)
             shutil.copyfile(folder / name, out)
 
+    evidence = {}
+    for key, item in unique(read("calendar")).items():
+        require(key not in events and key.startswith("event-"), "Invalid additional event")
+        require(item["status"] in ("review", "approved"), "Unknown calendar status")
+        if item["status"] == "approved":
+            fields(item, "approvedBy", "source")
+            url(item["source"])
+        elif not preview:
+            continue
+        fields(item, "locator", "path", "record", "title")
+        require(item["rightsChecked"] is True, key)
+        day = date.fromisoformat(item["date"])
+        path = safe(item["path"])
+        parent = next(e for e in editions.values() if item["record"] in e["records"])
+        require(path.startswith(parent["path"]+"/") and path.endswith(".xhtml"), key)
+        source = " ".join("".join(ET.parse(ROOT / path).getroot().itertext()).split())
+        require(item["locator"] in source and str(day.year) in item["locator"], key)
+        evidence[key] = [path, item["locator"], item["status"]]
+        events[key] = item
+        timeline.append([day.year, day.isoformat()[5:], item["title"], item["record"]])
+    ordered = sorted(zip(events,timeline),key=lambda pair:pair[1][0])
+    keys, timeline = zip(*ordered)
+    mapping = {e["path"]:[e["id"],e["title"]] for e in editions.values()}
+    with (dest / "reading.js").open("a") as script:
+        script.write("libraryReader.start(" + json.dumps(mapping) + ");\n")
     # IDs remain reserved even while an editor is working on a draft.
-    reserved = set(editions) | {"articles", "documents", "books"}
+    reserved = set(editions) | {"articles", "documents", "books", "shelf", "about"}
 
     def eligible(path):
         row = json.loads(path.read_text())
@@ -268,6 +299,16 @@ def assemble(dest, preview):
         if row:
             period_check(row, periods)
             editions[row["id"]] = imported(row, path.parent, pages)
+            if row.get("withheldImages"):
+                last = row["chapters"][-1]
+                footer = ET.fromstring(last["markup"])[0]
+                marker = last["id"] + "-project-gutenberg-license"
+                start = list(footer).index(footer.find(f'./*[@id="{marker}"]'))
+                row.update(licensePath="pages/"+row["id"]+".html",
+                           licenseAnchor=last["id"]+"-pg-footer-heading",
+                           sourceCredit=" · ".join([row["author"],row["title"],row["id"]]+row["translators"]+row["editors"]),
+                           notice=" ".join("".join(footer.find("blockquote").itertext()).split()),
+                           licenseText="\n\n".join("".join(el.itertext()) for el in footer[start:]))
 
     items = []
     for kind, group in [("Article", "articles"), ("Document", "documents")]:
@@ -275,7 +316,11 @@ def assemble(dest, preview):
             row = eligible(path)
             if not row:
                 continue
-            fields(row, "date", "year", "citations", "period", "locations", "subjects", "intro")
+            fields(row, "date", "citations", "period", "subjects", "intro")
+            if row.get("year") is None:
+                fields(row, "dateNote")
+            if not row["locations"]:
+                fields(row, "locationNote")
             require(len(set(row["citations"])) == len(row["citations"]), "Repeated source ID")
             period_check(row, periods)
             row.update(
@@ -290,10 +335,10 @@ def assemble(dest, preview):
                 if cite.get("edition"):
                     require(
                         cite["edition"] in editions
-                        and cite["path"].startswith(editions[cite["edition"]]["path"] + "/"),
+                        and cite["path"].startswith(editions[cite["edition"]].get("path", "pages") + "/"),
                         c,
                     )
-                    verify_text(cite, cite["locator"])
+                    verify_text(cite, cite["locator"], editions)
                 else:
                     url(cite["source"])
             used = list(row.get("images", [])) + [row.get("featuredImage")]
@@ -310,7 +355,7 @@ def assemble(dest, preview):
                         last = 0
                         for passage in section["passages"]:
                             text = " ".join(passage)
-                            position = verify_text(citations[c], text)
+                            position = verify_text(citations[c], text, editions)
                             require(position >= last, "Overlapping or reordered selections")
                             last = position + len(text)
                             words += len(text.split())
@@ -324,6 +369,7 @@ def assemble(dest, preview):
                 row["minutes"] = ceil(words / 200)
             else:
                 fields(row, "text", "type")
+                row["minutes"] = ceil(len(row["text"].split()) / 200)
                 if citations[row["citations"][0]].get("path"):
                     verify_text(citations[row["citations"][0]], row["text"])
             for ident in filter(None, used):
@@ -331,6 +377,8 @@ def assemble(dest, preview):
             if row.get("featuredImage"):
                 row["socialImage"] = "pages/" + images[row["featuredImage"]]["file"]
             row["regions"] = [places[k]["region"] for k in row["locations"]]
+            if not row["regions"]:
+                row["regions"] = editions[row["books"][0]]["regions"]
             row["categories"] = [subjects[k]["title"] for k in row["subjects"]]
             row["records"] = sorted(
                 {places[k]["record"] for k in row["locations"]}
@@ -376,6 +424,14 @@ def assemble(dest, preview):
             )
     nav = " ".join(link(hub["id"] + ".html", hub["title"]) for hub in hubs)
     nav += " " + link("../index.html#archive", "Archive")
+    nav += " " + link("shelf.html", "My shelf") + " " + link("about.html", "About")
+    for key, title, schema, body in [
+        ("shelf","My shelf","WebPage",'<p>Progress and bookmarks stay in this browser on this device. They do not automatically sync. Clearing site data removes them.</p><div id="shelf" tabindex="-1"></div>'),
+        ("about","About the archive","AboutPage",(ROOT / "about.html").read_text()),
+    ]:
+        entry = dict(id=key,title=title,url="pages/"+key+".html",schema=schema,kind="Archive",
+                     summary=title+" · The Human History Archive")
+        (dest / entry["url"]).write_text(page(entry,body,nav,preview))
     for hub in hubs:
         (dest / hub["url"]).write_text(page(hub, listings(hub["members"]), nav, preview))
     for row in all_items.values():
@@ -441,7 +497,8 @@ def assemble(dest, preview):
         collections=sum(x["record_kind"] == "Discovery collection" for x in records.values()),
     )
     js = dict(
-        eventKeys=list(events),
+        eventKeys=keys,
+        eventSources=evidence,
         placeRecords={k: v["record"] for k, v in places.items()},
         data=list(records.values()),
         periods=list(periods),
@@ -465,7 +522,7 @@ def assemble(dest, preview):
             for b in books
         },
     )
-    paths = [""] + [x["url"] for x in [*hubs, *all_items.values()] if x.get("status") != "review"]
+    paths = ["", "pages/about.html"] + [x["url"] for x in [*hubs, *all_items.values()] if x.get("status") != "review"]
     sitemap = ET.Element("urlset", xmlns="http://www.sitemaps.org/schemas/sitemap/0.9")
     for path in paths:
         ET.SubElement(ET.SubElement(sitemap, "url"), "loc").text = SITE + "/" + path

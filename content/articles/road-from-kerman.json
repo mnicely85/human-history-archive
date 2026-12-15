@@ -1,0 +1,48 @@
+{
+  "id": "road-from-kerman",
+  "title": "The road from Kerman",
+  "subtitle": "Water and desert in the account dictated by Marco Polo",
+  "author": "Marco Polo and Rustichello of Pisa",
+  "date": "Medieval Asia",
+  "period": "High & Late Middle Ages",
+  "locations": [
+    "place-m006"
+  ],
+  "events": [
+    "event-m006"
+  ],
+  "subjects": [
+    "firsthand"
+  ],
+  "books": [
+    "pg-10636"
+  ],
+  "related": [],
+  "citations": [
+    "road-from-kerman-source"
+  ],
+  "intro": "Selected passage. Heading added by the archive. […] marks omitted text. Original note numbers refer to the linked edition.",
+  "published": null,
+  "revised": "2026-12-15",
+  "status": "review",
+  "verification": "Selected with AI assistance and checked against the supplied text. The account reflects its author’s perspective. Editorial review pending.",
+  "rights": "Project Gutenberg identifies the supplied text as public domain in the US. Check local law elsewhere.",
+  "rightsChecked": true,
+  "jurisdiction": "US",
+  "format": "first-person",
+  "sections": [
+    {
+      "heading": "Medieval Asia",
+      "citation": "road-from-kerman-source",
+      "passages": [
+        [
+          "On departing from the city of Kerman you find the road for seven days most wearisome; and I will tell you how this is.{1} The first three days you meet with no water, or next to none. And what little you do meet with is bitter green stuff, so salt that no one can drink it; and in fact if you drink a drop of it, it will set you purging ten times at least by the way. It is the same with the salt which is made from those streams; no one dares to make use of it, because of the excessive purging which it occasions. Hence it is necessary to carry water for the people to last these three days; as for the cattle, they must needs drink of the bad water I have mentioned, as there is no help for it, and their great thirst makes them do so. But it scours them to such a degree that sometimes they die of it. In all those three days you meet with no human habitation; it is all desert, and the extremity of drought. Even of wild beasts there are none, for there is nothing for them to eat.{2}",
+          "After those three days of desert [you arrive at a stream of fresh water running underground, but along which there are holes broken in here and there, perhaps undermined by the stream, at which you can get sight of it. It has an abundant supply, and travellers, worn with the hardships of the desert, here rest and refresh themselves and their beasts.]{3}"
+        ]
+      ],
+      "cutAfter": true
+    }
+  ],
+  "year": null,
+  "dateNote": "No precise year assigned to this selection."
+}

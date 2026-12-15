@@ -17,7 +17,9 @@
     "jurisdiction": "US",
     "completeness": "supplied",
     "verification": "Preserved 4.9.1 edition. Original not independently collated.",
-    "note": "Complete here refers to the supplied digital edition. The archive has not independently checked every passage against the original. This volume includes other commentaries and contributions by continuators."
+    "note": "Complete here refers to the supplied digital edition. The archive has not independently checked every passage against the original. This volume includes other commentaries and contributions by continuators.",
+    "licensePath": "caesar/6967141728863710961_10657-0-5.txt.xhtml",
+    "sourceCredit": "Julius Caesar, \"De Bello Gallico\" and Other Commentaries. Project Gutenberg 10657. W. A. McDevitte"
   },
   {
     "id": "pg-23",
@@ -35,7 +37,9 @@
     "jurisdiction": "US",
     "completeness": "supplied",
     "verification": "Preserved 4.9.1 edition. Original not independently collated.",
-    "note": "Complete here refers to the supplied digital edition. The archive has not independently checked every passage against the original."
+    "note": "Complete here refers to the supplied digital edition. The archive has not independently checked every passage against the original.",
+    "licensePath": "douglass/4859935759385833727_23-h-16.htm.xhtml",
+    "sourceCredit": "Frederick Douglass, Narrative of the Life of Frederick Douglass, an American Slave. Project Gutenberg 23. "
   },
   {
     "id": "pg-15399",
@@ -73,7 +77,9 @@
     "jurisdiction": "US",
     "completeness": "supplied",
     "verification": "Preserved 4.9.1 edition. Original not independently collated.",
-    "note": "Complete here refers to the supplied digital edition. The archive has not independently checked every passage against the original. Franklin left his autobiography unfinished."
+    "note": "Complete here refers to the supplied digital edition. The archive has not independently checked every passage against the original. Franklin left his autobiography unfinished.",
+    "licensePath": "franklin/5451490480939787148_20203-h-4.htm.xhtml",
+    "sourceCredit": "Benjamin Franklin, Autobiography of Benjamin Franklin. Project Gutenberg 20203. Frank Woodworth Pine"
   },
   {
     "id": "pg-4367",
@@ -136,6 +142,8 @@
     "jurisdiction": "US",
     "completeness": "supplied",
     "verification": "Preserved 4.9.1 edition. Original not independently collated.",
-    "note": "Complete here refers to the supplied digital edition. The archive has not independently checked every passage against the original."
+    "note": "Complete here refers to the supplied digital edition. The archive has not independently checked every passage against the original.",
+    "licensePath": "seacole/2174013241395520862_23031-h-3.htm.xhtml",
+    "sourceCredit": "Mary Seacole, Wonderful Adventures of Mrs. Seacole in Many Lands. Project Gutenberg 23031. W. J. S."
   }
 ]

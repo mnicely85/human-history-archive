@@ -1,3 +1,4 @@
+@import url("reader-ui.css");
 /* Screen layout for the archive's supplied XHTML editions. Keep wide tables
    independently scrollable so they don't change the width of the text. */
 html {

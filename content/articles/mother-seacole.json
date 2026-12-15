@@ -1,0 +1,48 @@
+{
+  "id": "mother-seacole",
+  "title": "Why they called me mother",
+  "subtitle": "Mary Seacole recalls her Crimean patients",
+  "author": "Mary Seacole",
+  "date": "Crimean War",
+  "period": "Industrial & Imperial Age",
+  "locations": [
+    "place-x001"
+  ],
+  "events": [
+    "event-x001"
+  ],
+  "subjects": [
+    "firsthand"
+  ],
+  "books": [
+    "pg-23031"
+  ],
+  "related": [],
+  "citations": [
+    "mother-seacole-source"
+  ],
+  "intro": "Selected passage. Heading added by the archive. […] marks omitted text. Original note numbers refer to the linked edition.",
+  "published": null,
+  "revised": "2026-12-15",
+  "status": "review",
+  "verification": "Selected with AI assistance and checked against the supplied text. The account reflects its author’s perspective. Editorial review pending.",
+  "rights": "Project Gutenberg identifies the supplied text as public domain in the US. Check local law elsewhere.",
+  "rightsChecked": true,
+  "jurisdiction": "US",
+  "format": "first-person",
+  "sections": [
+    {
+      "heading": "Crimean War",
+      "citation": "mother-seacole-source",
+      "passages": [
+        [
+          "Then their calling me “mother” was not, I think, altogether unmeaning. I used to fancy that there was something homely in the word; and, reader, you cannot think how dear to them was the smallest thing that reminded them of home.",
+          "Some of my Crimean patients, who were glad of me as nurse and doctress, bore names familiar to all England, and perhaps, did I ask them, they would allow me to publish those names. I am proud to think that a gallant sailor, on whose brave breast the order of Victoria rests—a more gallant man can never wear it—sent for the doctress whom he had known in Kingston, when his arm, wounded on the fatal 18th of June, refused to heal, and I think that the application I recommended did it good; but I shall let some of my patients’ letters, taken from a large bundle, speak for me. Of course I must suppress most of their names. Here are two from one of my best and kindest sons."
+        ]
+      ],
+      "cutAfter": true
+    }
+  ],
+  "year": null,
+  "dateNote": "No precise year assigned to this selection."
+}

@@ -1,0 +1,34 @@
+html.reading {--sheet:#f7f1e3;--print:#1a303d;--accent:#24536e;--panel:#fffbf2;scroll-padding-bottom:6rem}
+html.reading[data-paper=light]{--sheet:#fff;--panel:#f3f6f8}
+html.reading[data-paper=dark]{--sheet:#11212d;--print:#f0e9db;--accent:#efd39b;--panel:#1d3545;color-scheme:dark}
+html.reading,html.reading body,html.reading #reader {background:var(--sheet)!important;color:var(--print)!important}
+html.reading body {padding-bottom:calc(6rem + env(safe-area-inset-bottom))!important}
+html.reading body:has(>.book-nav),html.reading .edition main,html.reading #reader {max-width:var(--measure)!important;margin-inline:auto}
+html.reading .edition main,html.reading #readingText,html.reading body:has(>.book-nav){font-size:var(--reading-size);line-height:var(--leading)}
+html.reading .edition .selection p,html.reading .transcript,html.reading .edition .transcript p,html.reading body:has(>.book-nav) p {line-height:var(--leading);font-size:1em}
+html.reading .edition :is(aside,.transcript,blockquote:not(.selection)){background:var(--panel)}
+html.reading .edition :is(main,footer) :is(h2,.label,.byline,.cut,.standfirst,.kicker,aside,figcaption),html.reading .edition>footer,html.reading #reader .muted{color:var(--print)}
+html.reading .edition :is(main,footer) a,html.reading body:has(>.book-nav) a:not(.book-nav a,#readingBar a),html.reading #reader a:not(.complete-book){color:var(--accent)}
+#readingBar,#preferences,#shelf button,.partInfo,#continue{font:600 .9rem/1.45 system-ui,sans-serif;text-align:left;text-indent:0}
+#readingBar{position:fixed;bottom:0;left:0;right:0;display:flex;align-items:center;justify-content:center;gap:clamp(.15rem,2vw,1.5rem);background:#162e3e;color:#efd39b;border-top:2px solid #c6a363;padding-bottom:env(safe-area-inset-bottom);z-index:90}
+#readingBar button,#readingBar a,#preferences button,#preferences a,#shelf button{display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;background:none;border:none;min-height:46px;font:inherit;color:inherit;text-decoration:none;padding:.4rem;cursor:pointer}
+#readingBar :is(button,a){color:white;min-width:44px}
+#readingBar button:first-child{font:1.3rem Georgia}
+#readingBar [aria-pressed=true],#readingBar :is(a,button):hover{color:#ffdc90;background:#274656}
+#preferences{width:min(28rem,96vw);box-sizing:border-box;padding:1rem;max-height:86dvh;border:1px solid #b6965c;border-radius:15px;background:var(--sheet);color:var(--print);margin:auto}
+#preferences::backdrop{background:#0a1b2abb}
+#preferences strong,#preferences a{display:block;margin-top:.75rem}
+#preferences h2{font:1.6rem Georgia;margin:.7rem 0}
+#preferences button,#shelf button{border:1px solid #ab915e;border-radius:8px;margin:.18rem;font-size:.84rem}
+#preferences button[aria-pressed=true],#preferences button:first-of-type{color:white;background:#28526a}
+#preferences button:first-of-type{float:right}
+#preferences a,#continue a{text-decoration:underline;color:var(--accent,#1e526e);padding:.6rem .2rem}
+#readingBar :focus-visible,#preferences :focus-visible{outline:3px solid #d1a555;outline-offset:-3px}
+#shelf div{display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #c9b480;padding:.75rem 0}
+.partInfo,#continue{margin:1rem 0}
+@media(max-width:380px){#readingBar{font-size:.78rem}#readingBar :is(button,a){padding:.25rem}}
+@media print{#readingBar,#preferences{display:none}}
+.resumeLink{display:inline-block;padding:.7rem 1rem;border:1px solid #bb9955;border-radius:8px;font:600 1rem/1.4 system-ui}
+html.reading .edition .imported a {overflow-wrap:anywhere}
+html.reading[data-paper=dark] .edition .skip {background:#172d3b;color:white}
+html.reading[data-paper=dark] body:has(>.book-nav) :is(p,span,div:not(#readingBar),h1,h2,h3,li,pre,td) {color:inherit}

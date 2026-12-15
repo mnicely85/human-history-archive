@@ -1,3 +1,4 @@
+@import url("reader-ui.css");
 .archive-counts { font-size: .95rem; color: #4e5d65; line-height: 1.7; }
 .lead-story {
   display:block; padding:clamp(1.2rem,4vw,2.5rem); background:#193745; color:#f4dcad;
@@ -56,3 +57,8 @@
 .edition .selection p {font-size:1em;line-height:1.72;margin:1em 0}
 .edition .cut {text-align:center;color:#806339;font-size:1.1rem}
 .edition .cut + h2 {margin-top:1em}
+.edition .imported nav {margin-block:1rem;border-block:1px solid #c7ac78}
+.edition .imported :is(p,li){text-align:start}
+.edition .imported blockquote {margin-inline:.4em;padding:.6em}
+.edition .imported :is(ul,ol){padding-inline-start:1.25em}
+.edition .imported table {max-width:100%}

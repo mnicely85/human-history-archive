@@ -147,13 +147,22 @@ def inventory(edition):
     ]
 
 
-def verify_text(citation, text):
+def verify_text(citation, text, editions=None):
     target, _, fragment = citation["path"].partition("#")
-    xml = ET.parse(ROOT / safe(target))
+    if target.startswith("pages/"):
+        edition = editions[citation["edition"]]
+        require(target == "pages/"+edition["id"]+".html", "Wrong source edition")
+        chapter = unique(edition["chapters"])[fragment]
+        xml = ET.ElementTree(ET.fromstring(chapter["markup"]))
+        fragment = ""
+    else:
+        xml = ET.parse(ROOT / safe(target))
     if fragment:
         require(xml.find(f'.//*[@id="{fragment}"]') is not None, "Missing citation anchor")
     # Ignore typographic line wrapping only. Respect spelling and punctuation.
     contents = compact(" ".join(xml.getroot().itertext()))
+    if citation.get("paragraphs"):
+        contents = compact(" ".join("".join(p.itertext()) for p in xml.iter() if p.tag.split("}")[-1]=="p"))
     start = contents.index(citation["locator"])
     end = contents.index(citation["end"], start) if citation.get("end") else len(contents)
     require(
