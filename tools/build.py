@@ -1,0 +1,480 @@
+"""Create a checked, static site. Only explicit preview builds include review copies."""
+
+import argparse
+import json
+import re
+import shutil
+import xml.etree.ElementTree as ET
+from datetime import date, datetime
+from math import ceil
+from pathlib import Path
+from tempfile import TemporaryDirectory
+
+from import_book import RASTER, TAGS
+from templates import SITE, book, link, listings, page, story
+from validate import (
+    COMPLETE,
+    CONTENT,
+    ROOT,
+    check_links,
+    duplicates,
+    fields,
+    geography,
+    inventory,
+    period_check,
+    read,
+    release,
+    require,
+    safe,
+    unique,
+    url,
+    validate_image,
+    verify_text,
+)
+
+
+def write_json(path, data):
+    path.write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n")
+
+
+def asset(image, folder, pages):
+    validate_image(image)
+    filename = safe(image["file"])
+    require(Path(filename).name == filename and Path(filename).suffix in RASTER, filename)
+    dest = pages / filename
+    if dest.exists():
+        require(dest.read_bytes() == (folder / filename).read_bytes(), "Image filename conflict")
+    else:
+        shutil.copyfile(folder / filename, dest)
+
+
+def imported(row, folder, pages):
+    fields(
+        row,
+        "work",
+        "source",
+        "institution",
+        "editionDate",
+        "type",
+        "language",
+        "regions",
+        "chapters",
+    )
+    url(row["source"])
+    date.fromisoformat(row["editionDate"])
+    require(
+        row["completeness"] in ("original", "supplied", "abridged", "excerpt"),
+        "Unknown completeness",
+    )
+    require(row["chapterCount"] == len(row["chapters"]), "Missing imported chapter")
+    images = unique(row["images"])
+    for image in images.values():
+        asset(image, folder, pages)
+    filenames = {image["file"]: image for image in images.values()}
+    for part in unique(row["chapters"]).values():
+        fields(part, "title")
+        require(re.fullmatch("part-[0-9]+", part["id"]), "Invalid part ID")
+        part["href"] = "#" + part["id"]
+        if "markup" not in part:
+            fields(part, "text")
+            continue
+        tree = ET.fromstring(part["markup"])
+        for el in tree.iter():
+            require(
+                el.tag in TAGS
+                and set(el.attrib)
+                <= {
+                    "id",
+                    "alt",
+                    "lang",
+                    "dir",
+                    "colspan",
+                    "rowspan",
+                    "title",
+                    "start",
+                    "value",
+                    "href",
+                    "src",
+                },
+                "Unreviewed HTML",
+            )
+            if el.get("href") and not el.get("href").startswith("#"):
+                url(el.get("href"))
+            if el.tag == "img":
+                require(el.get("src") in filenames, "Missing image")
+                if not el.get("alt"):
+                    el.set("alt", filenames[el.get("src")]["alt"])
+        part["markup"] = ET.tostring(tree, encoding="unicode")
+    return row
+
+
+def assemble(dest, preview):
+    pages = dest / "pages"
+    pages.mkdir()
+    for file in (
+        "archive-icon.svg",
+        "index.html",
+        "reading.js",
+        "reading.css",
+        "publishing.css",
+        "discovery.js",
+    ):
+        shutil.copyfile(ROOT / file, dest / file)
+    # Existing archive material keeps its URLs and its unresolved notices.
+    # New catalogue entries and calendar data need an explicit sign-off.
+    baseline = read("legacy-ids")
+
+    def reviewed(name, rows):
+        original = set(baseline[name])
+        require(original <= rows.keys(), "Missing legacy " + name)
+        for key, row in rows.items():
+            if key not in original:
+                fields(row, "approvedBy", "source")
+                url(row["source"])
+                require(row.get("rightsChecked") is True, "Unreviewed " + key)
+        return rows
+
+    records = reviewed("records", unique(read("records")))
+    authors = unique(read("authors"))
+    works = unique(read("works"))
+    editions = reviewed("editions", unique(read("editions")))
+    places = unique(read("places"))
+    periods = unique(read("periods"))
+    subjects = unique(read("collections"))
+    citations = unique(read("citations"))
+    events = reviewed("events", unique(read("events")))
+    images = unique(read("illustrations"))
+    readings = reviewed("readings", read("readings"))
+    for warning in duplicates(records.values()):
+        print("Review:", warning)
+    for point in places.values():
+        geography(point)
+        if point["evidence"] == "Legacy approximate catalogue point":
+            require(
+                [point["latitude"], point["longitude"]]
+                == baseline["coordinates"].get(point["record"]),
+                "New coordinates need source evidence",
+            )
+        record = records[point["record"]]
+        require("latitude" not in record, "Duplicate record location")
+        require(point["region"] == record["region"], "Mismatched region")
+        record.update(latitude=point["latitude"], longitude=point["longitude"])
+    for record in records.values():
+        fields(
+            record,
+            "title",
+            "creator",
+            "url",
+            "period",
+            "region",
+            "event_date",
+            "date_created",
+            "verification_status",
+            "rights_note",
+            "full_text_status",
+            "source_type",
+            "record_kind",
+        )
+        url(record["url"])
+        period_check(record, periods)
+        require("latitude" in record, "Missing location decision")
+    for ident, reading in readings.items():
+        require(ident in records, ident)
+        url(reading["url"])
+        for key in ("image", "book", "section"):
+            if reading.get(key):
+                require((ROOT / safe(reading[key].split("#")[0])).is_file(), "Missing " + key)
+    for image in images.values():
+        if image["status"] == "legacy":
+            require((ROOT / safe(image["path"])).is_file(), image["id"])
+            url(image["source"])
+    dates = {}
+    for ann in reviewed("anniversaries", unique(read("anniversaries"))).values():
+        datetime.strptime("2000-" + ann["date"], "%Y-%m-%d")
+        require(ann["event"] in events and ann["event"] not in dates, ann["id"])
+        dates[ann["event"]] = ann["date"]
+    timeline = []
+    for event in events.values():
+        rec = records[event["record"]]
+        fields(event, "year", "title")
+        require(type(event["year"]) is int and event["year"] != 0, "Invalid event date")
+        require(event["location"] in places, event["id"])
+        try:
+            period_check(dict(event, period=rec["period"]), periods)
+        except ValueError as problem:
+            if event["id"] not in ("event-a010", "event-r016"):
+                raise
+            print("Review:", problem)
+        timeline.append([event["year"], dates.get(event["id"], ""), event["title"], rec["id"]])
+    require(timeline == sorted(timeline, key=lambda e: e[0]), "Timeline out of sequence")
+
+    for ed in editions.values():
+        fields(ed, "editionDate", "source", "institution", "rights", "jurisdiction", "verification")
+        url(ed["source"])
+        work = works[ed["work"]]
+        period_check(work, periods)
+        require(work["record"] in records, "Missing book record")
+        author = authors[work["author"]]["name"]
+        ed.update(
+            author=author,
+            period=work["period"],
+            regions=work["regions"],
+            type=work["type"],
+            chapters=inventory(ed),
+            status="legacy",
+            records=[work["record"]],
+        )
+        unique(ed["chapters"])
+        for part in ed["chapters"]:
+            part["href"] = "../" + part["href"]
+        folder = ROOT / ed["path"]
+        # Copy only declared edition assets plus the existing web contents page.
+        target = dest / ed["path"]
+        target.mkdir()
+        manifest = ET.parse(folder / "content.opf")
+        for name in [
+            "index.html",
+            "content.opf",
+            *(e.get("href") for e in manifest.findall(".//{*}item")),
+        ]:
+            out = target / safe(name)
+            out.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copyfile(folder / name, out)
+
+    # IDs remain reserved even while an editor is working on a draft.
+    reserved = set(editions) | {"articles", "documents", "books"}
+
+    def eligible(path):
+        row = json.loads(path.read_text())
+        require(row["id"] not in reserved, "Duplicate ID " + row["id"])
+        reserved.add(row["id"])
+        if release(row, preview):
+            return row
+
+    for path in sorted(CONTENT.glob("imports/*/book.json")):
+        row = eligible(path)
+        if row:
+            period_check(row, periods)
+            editions[row["id"]] = imported(row, path.parent, pages)
+
+    items = []
+    for kind, group in [("Article", "articles"), ("Document", "documents")]:
+        for path in sorted((CONTENT / group).glob("*.json")):
+            row = eligible(path)
+            if not row:
+                continue
+            fields(row, "date", "year", "citations", "period", "locations", "subjects", "intro")
+            require(len(set(row["citations"])) == len(row["citations"]), "Repeated source ID")
+            period_check(row, periods)
+            row.update(
+                kind=kind,
+                schema="Article" if kind == "Article" else "DigitalDocument",
+                summary=row.get("subtitle") or row["intro"],
+                url="pages/" + row["id"] + ".html",
+            )
+            for c in row["citations"]:
+                cite = citations[c]
+                fields(cite, "label")
+                if cite.get("edition"):
+                    require(
+                        cite["edition"] in editions
+                        and cite["path"].startswith(editions[cite["edition"]]["path"] + "/"),
+                        c,
+                    )
+                    verify_text(cite, cite["locator"])
+                else:
+                    url(cite["source"])
+            used = list(row.get("images", [])) + [row.get("featuredImage")]
+            if kind == "Article":
+                fields(row, "subtitle", "sections")
+                words = len(row["intro"].split())
+                for section in row["sections"]:
+                    fields(section, "heading", "citation")
+                    c = section["citation"]
+                    require(c in row["citations"], "Unlisted source")
+                    used.append(section.get("image"))
+                    if row.get("format") == "first-person":
+                        fields(section, "passages")
+                        last = 0
+                        for passage in section["passages"]:
+                            text = " ".join(passage)
+                            position = verify_text(citations[c], text)
+                            require(position >= last, "Overlapping or reordered selections")
+                            last = position + len(text)
+                            words += len(text.split())
+                        continue
+                    fields(section, "paragraphs")
+                    if section.get("quote"):
+                        verify_text(citations[c], section["quote"])
+                    words += len(" ".join(section["paragraphs"]).split()) + len(
+                        section.get("quote", "").split()
+                    )
+                row["minutes"] = ceil(words / 200)
+            else:
+                fields(row, "text", "type")
+                if citations[row["citations"][0]].get("path"):
+                    verify_text(citations[row["citations"][0]], row["text"])
+            for ident in filter(None, used):
+                asset(images[ident], CONTENT / "images", pages)
+            if row.get("featuredImage"):
+                row["socialImage"] = "pages/" + images[row["featuredImage"]]["file"]
+            row["regions"] = [places[k]["region"] for k in row["locations"]]
+            row["categories"] = [subjects[k]["title"] for k in row["subjects"]]
+            row["records"] = sorted(
+                {places[k]["record"] for k in row["locations"]}
+                | {events[k]["record"] for k in row["events"]}
+            )
+            items.append(row)
+
+    labels = {
+        "original": "Complete work",
+        "supplied": "Complete supplied edition",
+        "abridged": "Abridged edition",
+        "excerpt": "Excerpt",
+    }
+    books = list(editions.values())
+    for ed in books:
+        ed.update(
+            kind="Book",
+            schema="Book",
+            url="pages/" + ed["id"] + ".html",
+            summary=labels[ed["completeness"]] + " · " + ed["type"] + ". " + ed.get("note", ""),
+        )
+    all_items = unique(items + books)
+    groups = [
+        ("articles", "Articles", "Article"),
+        ("documents", "Documents", "Document"),
+        ("books", "Books", "Book"),
+    ]
+    hubs = []
+    for key, title, kind in groups:
+        rows = [row for row in all_items.values() if row["kind"] == kind]
+        if rows:
+            require(key not in all_items, "Reserved slug " + key)
+            hubs.append(
+                dict(
+                    id=key,
+                    title=title,
+                    kind="Browse",
+                    schema="CollectionPage",
+                    summary="Browse " + title.lower() + " in The Human History Archive.",
+                    url="pages/" + key + ".html",
+                    members=sorted(rows, key=lambda x: x.get("published") or "", reverse=True),
+                )
+            )
+    nav = " ".join(link(hub["id"] + ".html", hub["title"]) for hub in hubs)
+    nav += " " + link("../index.html#archive", "Archive")
+    for hub in hubs:
+        (dest / hub["url"]).write_text(page(hub, listings(hub["members"]), nav, preview))
+    for row in all_items.values():
+        body = book(row) if row["kind"] == "Book" else story(row, citations, images, editions)
+        related = []
+        for key in row.get("related", []) + row.get("books", []):
+            require(key in all_items, "Missing related item " + key)
+            related.append(key)
+        for other in items:
+            if row["id"] in other.get("books", []) or row["id"] in other.get("related", []):
+                related.append(other["id"])
+        links = [
+            link(all_items[k]["url"].split("/")[-1], all_items[k]["title"])
+            for k in dict.fromkeys(related)
+        ]
+        for k in row.get("events", []):
+            links.append(link("../index.html#" + k, "Timeline · " + events[k]["title"]))
+        for k in row.get("locations", []):
+            if places[k]["latitude"] is not None:
+                links.append(link("../index.html#" + k, "Map · " + places[k]["region"]))
+        if links:
+            body += (
+                "<aside><h2>Explore further</h2>"
+                + "".join("<p>" + a + "</p>" for a in links)
+                + "</aside>"
+            )
+        (dest / row["url"]).write_text(page(row, body, nav, preview))
+
+    summaries = [
+        {
+            k: v
+            for k, v in x.items()
+            if k
+            in {
+                "id",
+                "title",
+                "kind",
+                "url",
+                "author",
+                "period",
+                "regions",
+                "categories",
+                "records",
+                "summary",
+                "type",
+                "minutes",
+                "published",
+                "status",
+                "completeness",
+            }
+        }
+        for x in all_items.values()
+    ]
+    full = [b for b in books if b["completeness"] in COMPLETE]
+    counts = dict(
+        records=len(records),
+        completeWorks=len({b["work"] for b in full}),
+        editions=len(books),
+        articles=sum(x["kind"] == "Article" for x in items),
+        documents=sum(x["kind"] == "Document" for x in items),
+        excerpts=sum(not x.get("book") for x in readings.values())
+        + sum(e["completeness"] == "excerpt" for e in books),
+        collections=sum(x["record_kind"] == "Discovery collection" for x in records.values()),
+    )
+    js = dict(
+        eventKeys=list(events),
+        placeRecords={k: v["record"] for k, v in places.items()},
+        data=list(records.values()),
+        periods=list(periods),
+        periodYears={k: p["label"] for k, p in periods.items()},
+        readingTexts=readings,
+        events=timeline,
+        publicationIndex=summaries,
+        statistics=counts,
+        previewBuild=preview,
+    )
+    (pages / "data.js").write_text(
+        "// Generated by tools/build.py\n"
+        + "".join(f"const {k} = {json.dumps(v, ensure_ascii=False)};\n" for k, v in js.items())
+    )
+    write_json(pages / "search.json", summaries)
+    write_json(pages / "statistics.json", counts)
+    write_json(
+        pages / "chapters.json",
+        {
+            b["id"]: [{k: c[k] for k in ("id", "title", "href")} for c in b["chapters"]]
+            for b in books
+        },
+    )
+    paths = [""] + [x["url"] for x in [*hubs, *all_items.values()] if x.get("status") != "review"]
+    sitemap = ET.Element("urlset", xmlns="http://www.sitemaps.org/schemas/sitemap/0.9")
+    for path in paths:
+        ET.SubElement(ET.SubElement(sitemap, "url"), "loc").text = SITE + "/" + path
+    ET.ElementTree(sitemap).write(dest / "sitemap.xml", encoding="utf-8", xml_declaration=True)
+    check_links(dest)
+    return counts
+
+
+def build(preview=False):
+    dest = ROOT / ("preview" if preview else "dist")
+    with TemporaryDirectory(dir=ROOT) as temp:
+        output = Path(temp)
+        counts = assemble(output, preview)
+        if dest.exists():
+            require((dest / "pages/data.js").is_file(), "Refusing to replace an unrelated folder")
+            shutil.rmtree(dest)
+        output.rename(dest)
+    print(dest.name, counts)
+
+
+if __name__ == "__main__":
+    cli = argparse.ArgumentParser(description=__doc__)
+    cli.add_argument("--preview", action="store_true", help="Include rights-checked review copies")
+    build(cli.parse_args().preview)

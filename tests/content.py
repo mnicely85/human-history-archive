@@ -8,7 +8,7 @@ from pathlib import Path
 from urllib.parse import unquote, urlsplit
 
 BASE = "d3ee32e4498eebdb5f7de56410e4807a5b3a6dcc"  # Version 4.9
-HOME = Path('index.html').read_text()
+HOME = Path("dist/pages/data.js").read_text()
 EDITIONS = sorted(Path('.').glob('*/content.opf'))
 
 

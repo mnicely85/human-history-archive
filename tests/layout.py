@@ -1,4 +1,5 @@
 """Run from repository root with Playwright and Chromium available."""
+import os
 import shutil
 import threading
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
@@ -8,6 +9,9 @@ from playwright.sync_api import sync_playwright
 
 
 class QuietHandler(SimpleHTTPRequestHandler):
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, directory=os.environ.get("TEST_SITE", "dist"), **kwargs)
+
     def log_message(self, *args):
         pass
 
@@ -18,7 +22,11 @@ def check_books(browser, base, width):
     failures = []
     page.on('pageerror', lambda error: failures.append(str(error)))
     page.on('response', lambda r: failures.append(r.url) if r.status >= 400 else None)
-    paths = sorted(Path('.').glob('*/index.html')) + sorted(Path('.').glob('*/*.xhtml'))
+    site = Path(os.environ.get("TEST_SITE", "dist"))
+    paths = sorted(path.relative_to(site) for path in site.rglob("*")
+                   if path.suffix in (".html", ".xhtml"))
+    if not paths:
+        raise ValueError("Build the site before testing layouts")
     for path in paths:
         page.goto(base + str(path))
         problem = page.evaluate("""() => {

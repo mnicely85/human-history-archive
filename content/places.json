@@ -1,0 +1,818 @@
+[
+  {
+    "id": "place-a001",
+    "record": "A001",
+    "region": "Gaul and Roman Republic",
+    "latitude": 46.2,
+    "longitude": 2.2,
+    "evidence": "Legacy approximate catalogue point"
+  },
+  {
+    "id": "place-a002",
+    "record": "A002",
+    "region": "Roman Empire; Bay of Naples",
+    "latitude": null,
+    "longitude": null,
+    "evidence": null
+  },
+  {
+    "id": "place-a003",
+    "record": "A003",
+    "region": "Judea and Roman Empire",
+    "latitude": null,
+    "longitude": null,
+    "evidence": null
+  },
+  {
+    "id": "place-a004",
+    "record": "A004",
+    "region": "Persia and Anatolia",
+    "latitude": 35.7,
+    "longitude": 51.4,
+    "evidence": "Legacy approximate catalogue point"
+  },
+  {
+    "id": "place-a005",
+    "record": "A005",
+    "region": "Mediterranean and Near East",
+    "latitude": 34.0,
+    "longitude": 35.0,
+    "evidence": "Legacy approximate catalogue point"
+  },
+  {
+    "id": "place-a007",
+    "record": "A007",
+    "region": "Roman Empire",
+    "latitude": 41.9,
+    "longitude": 12.5,
+    "evidence": "Legacy approximate catalogue point"
+  },
+  {
+    "id": "place-a008",
+    "record": "A008",
+    "region": "Roman Empire",
+    "latitude": 41.9,
+    "longitude": 12.5,
+    "evidence": "Legacy approximate catalogue point"
+  },
+  {
+    "id": "place-a009",
+    "record": "A009",
+    "region": "Byzantine Empire and Mediterranean",
+    "latitude": null,
+    "longitude": null,
+    "evidence": null
+  },
+  {
+    "id": "place-m001",
+    "record": "M001",
+    "region": "Britain",
+    "latitude": 54.0,
+    "longitude": -2.0,
+    "evidence": "Legacy approximate catalogue point"
+  },
+  {
+    "id": "place-m007",
+    "record": "M007",
+    "region": "England",
+    "latitude": 52.5,
+    "longitude": -1.5,
+    "evidence": "Legacy approximate catalogue point"
+  },
+  {
+    "id": "place-m003",
+    "record": "M003",
+    "region": "France, Constantinople and eastern Mediterranean",
+    "latitude": 41.0,
+    "longitude": 28.9,
+    "evidence": "Legacy approximate catalogue point"
+  },
+  {
+    "id": "place-m004",
+    "record": "M004",
+    "region": "North Africa, Middle East, Asia and Indian Ocean",
+    "latitude": 25.0,
+    "longitude": 45.0,
+    "evidence": "Legacy approximate catalogue point"
+  },
+  {
+    "id": "place-m005",
+    "record": "M005",
+    "region": "Florence, Italy",
+    "latitude": 43.77,
+    "longitude": 11.25,
+    "evidence": "Legacy approximate catalogue point"
+  },
+  {
+    "id": "place-m006",
+    "record": "M006",
+    "region": "Central Asia, China and Indian Ocean",
+    "latitude": 35.0,
+    "longitude": 105.0,
+    "evidence": "Legacy approximate catalogue point"
+  },
+  {
+    "id": "place-m008",
+    "record": "M008",
+    "region": "Western Europe and the eastern Mediterranean",
+    "latitude": null,
+    "longitude": null,
+    "evidence": null
+  },
+  {
+    "id": "place-m009",
+    "record": "M009",
+    "region": "England and northern Europe",
+    "latitude": 52.0,
+    "longitude": -1.0,
+    "evidence": "Legacy approximate catalogue point"
+  },
+  {
+    "id": "place-a010",
+    "record": "A010",
+    "region": "Central Asia, Afghanistan and northern India",
+    "latitude": 30.2,
+    "longitude": 71.5,
+    "evidence": "Legacy approximate catalogue point"
+  },
+  {
+    "id": "place-a011",
+    "record": "A011",
+    "region": "Central Mexico; Tenochtitlan and surrounding communities",
+    "latitude": 19.43,
+    "longitude": -99.13,
+    "evidence": "Legacy approximate catalogue point"
+  },
+  {
+    "id": "place-c004",
+    "record": "C004",
+    "region": "Hallowell, Maine, United States",
+    "latitude": 44.3,
+    "longitude": -69.8,
+    "evidence": "Legacy approximate catalogue point"
+  },
+  {
+    "id": "place-e001",
+    "record": "E001",
+    "region": "London, England",
+    "latitude": 51.5,
+    "longitude": -0.12,
+    "evidence": "Legacy approximate catalogue point"
+  },
+  {
+    "id": "place-e003",
+    "record": "E003",
+    "region": "West Africa, Atlantic, Caribbean, Britain",
+    "latitude": 10.0,
+    "longitude": -5.0,
+    "evidence": "Legacy approximate catalogue point"
+  },
+  {
+    "id": "place-e004",
+    "record": "E004",
+    "region": "London, England",
+    "latitude": 51.5,
+    "longitude": -0.12,
+    "evidence": "Legacy approximate catalogue point"
+  },
+  {
+    "id": "place-e005",
+    "record": "E005",
+    "region": "London, England",
+    "latitude": 51.5,
+    "longitude": -0.12,
+    "evidence": "Legacy approximate catalogue point"
+  },
+  {
+    "id": "place-e006",
+    "record": "E006",
+    "region": "Massachusetts Bay Colony, North America",
+    "latitude": 42.3,
+    "longitude": -71.0,
+    "evidence": "Legacy approximate catalogue point"
+  },
+  {
+    "id": "place-e007",
+    "record": "E007",
+    "region": "New England to New York, British America",
+    "latitude": 42.5,
+    "longitude": -73.5,
+    "evidence": "Legacy approximate catalogue point"
+  },
+  {
+    "id": "place-e008",
+    "record": "E008",
+    "region": "British North America",
+    "latitude": 42.0,
+    "longitude": -72.0,
+    "evidence": "Legacy approximate catalogue point"
+  },
+  {
+    "id": "place-e009",
+    "record": "E009",
+    "region": "Mughal India; South Asia",
+    "latitude": 28.6,
+    "longitude": 77.2,
+    "evidence": "Legacy approximate catalogue point"
+  },
+  {
+    "id": "place-e010",
+    "record": "E010",
+    "region": "West Africa; Senegambia and Niger River region",
+    "latitude": 13.5,
+    "longitude": -2.0,
+    "evidence": "Legacy approximate catalogue point"
+  },
+  {
+    "id": "place-e011",
+    "record": "E011",
+    "region": "South Pacific; Tahiti, Aotearoa New Zealand and eastern Australia",
+    "latitude": null,
+    "longitude": null,
+    "evidence": null
+  },
+  {
+    "id": "place-g004",
+    "record": "G004",
+    "region": "Europe and global networks",
+    "latitude": null,
+    "longitude": null,
+    "evidence": null
+  },
+  {
+    "id": "place-c001",
+    "record": "C001",
+    "region": "Virginia and Pennsylvania, United States",
+    "latitude": 39.0,
+    "longitude": -78.0,
+    "evidence": "Legacy approximate catalogue point"
+  },
+  {
+    "id": "place-c002",
+    "record": "C002",
+    "region": "United States",
+    "latitude": null,
+    "longitude": null,
+    "evidence": null
+  },
+  {
+    "id": "place-c003",
+    "record": "C003",
+    "region": "United States",
+    "latitude": null,
+    "longitude": null,
+    "evidence": null
+  },
+  {
+    "id": "place-c005",
+    "record": "C005",
+    "region": "Brooklyn, New York / Maryland, United States",
+    "latitude": 40.7,
+    "longitude": -73.9,
+    "evidence": "Legacy approximate catalogue point"
+  },
+  {
+    "id": "place-c006",
+    "record": "C006",
+    "region": "Fredericksburg, Virginia, United States",
+    "latitude": 38.3,
+    "longitude": -77.5,
+    "evidence": "Legacy approximate catalogue point"
+  },
+  {
+    "id": "place-c007",
+    "record": "C007",
+    "region": "Pennsylvania and eastern United States",
+    "latitude": 40.0,
+    "longitude": -77.0,
+    "evidence": "Legacy approximate catalogue point"
+  },
+  {
+    "id": "place-c008",
+    "record": "C008",
+    "region": "United States",
+    "latitude": null,
+    "longitude": null,
+    "evidence": null
+  },
+  {
+    "id": "place-c009",
+    "record": "C009",
+    "region": "Maryland, Massachusetts and New York, United States",
+    "latitude": null,
+    "longitude": null,
+    "evidence": null
+  },
+  {
+    "id": "place-c010",
+    "record": "C010",
+    "region": "North Carolina and New York, United States",
+    "latitude": 35.8,
+    "longitude": -78.6,
+    "evidence": "Legacy approximate catalogue point"
+  },
+  {
+    "id": "place-c011",
+    "record": "C011",
+    "region": "Maryland and Brooklyn, United States",
+    "latitude": 40.7,
+    "longitude": -73.9,
+    "evidence": "Legacy approximate catalogue point"
+  },
+  {
+    "id": "place-e012",
+    "record": "E012",
+    "region": "East Africa; Uganda and Lake Victoria region",
+    "latitude": 0.3,
+    "longitude": 32.6,
+    "evidence": "Legacy approximate catalogue point"
+  },
+  {
+    "id": "place-e013",
+    "record": "E013",
+    "region": "China; coastal mission stations and travel routes",
+    "latitude": 31.2,
+    "longitude": 121.5,
+    "evidence": "Legacy approximate catalogue point"
+  },
+  {
+    "id": "place-n001",
+    "record": "N001",
+    "region": "Western and Eastern Fronts",
+    "latitude": null,
+    "longitude": null,
+    "evidence": null
+  },
+  {
+    "id": "place-n002",
+    "record": "N002",
+    "region": "Britain and Europe",
+    "latitude": 51.5,
+    "longitude": -0.1,
+    "evidence": "Legacy approximate catalogue point"
+  },
+  {
+    "id": "place-n003",
+    "record": "N003",
+    "region": "Europe, Middle East and Africa",
+    "latitude": 48.0,
+    "longitude": 20.0,
+    "evidence": "Legacy approximate catalogue point"
+  },
+  {
+    "id": "place-n004",
+    "record": "N004",
+    "region": "Western Front",
+    "latitude": 49.0,
+    "longitude": 2.0,
+    "evidence": "Legacy approximate catalogue point"
+  },
+  {
+    "id": "place-r015",
+    "record": "R015",
+    "region": "Europe and global theatres",
+    "latitude": null,
+    "longitude": null,
+    "evidence": null
+  },
+  {
+    "id": "place-n005",
+    "record": "N005",
+    "region": "Western Front (fictional setting)",
+    "latitude": null,
+    "longitude": null,
+    "evidence": null
+  },
+  {
+    "id": "place-r001",
+    "record": "R001",
+    "region": "Amsterdam, occupied Netherlands",
+    "latitude": 52.37,
+    "longitude": 4.9,
+    "evidence": "Legacy approximate catalogue point"
+  },
+  {
+    "id": "place-r002",
+    "record": "R002",
+    "region": "Amsterdam, occupied Netherlands",
+    "latitude": 52.37,
+    "longitude": 4.9,
+    "evidence": "Legacy approximate catalogue point"
+  },
+  {
+    "id": "place-r003",
+    "record": "R003",
+    "region": "Global theatres; U.S. service members",
+    "latitude": null,
+    "longitude": null,
+    "evidence": null
+  },
+  {
+    "id": "place-r004",
+    "record": "R004",
+    "region": "England, Normandy, Northern France, Rhineland, Burma/India",
+    "latitude": 52.0,
+    "longitude": -1.0,
+    "evidence": "Legacy approximate catalogue point"
+  },
+  {
+    "id": "place-r005",
+    "record": "R005",
+    "region": "Pearl Harbor, Hawaii, United States",
+    "latitude": 21.36,
+    "longitude": -157.95,
+    "evidence": "Legacy approximate catalogue point"
+  },
+  {
+    "id": "place-r006",
+    "record": "R006",
+    "region": "United States and overseas theatres",
+    "latitude": null,
+    "longitude": null,
+    "evidence": null
+  },
+  {
+    "id": "place-r007",
+    "record": "R007",
+    "region": "United States; West Coast and incarceration sites",
+    "latitude": 37.7,
+    "longitude": -122.4,
+    "evidence": "Legacy approximate catalogue point"
+  },
+  {
+    "id": "place-r008",
+    "record": "R008",
+    "region": "Europe and North Africa",
+    "latitude": null,
+    "longitude": null,
+    "evidence": null
+  },
+  {
+    "id": "place-r009",
+    "record": "R009",
+    "region": "Europe",
+    "latitude": null,
+    "longitude": null,
+    "evidence": null
+  },
+  {
+    "id": "place-r010",
+    "record": "R010",
+    "region": "Amsterdam, Netherlands",
+    "latitude": 52.37,
+    "longitude": 4.9,
+    "evidence": "Legacy approximate catalogue point"
+  },
+  {
+    "id": "place-r011",
+    "record": "R011",
+    "region": "Europe and survivor diaspora",
+    "latitude": null,
+    "longitude": null,
+    "evidence": null
+  },
+  {
+    "id": "place-r012",
+    "record": "R012",
+    "region": "Europe",
+    "latitude": null,
+    "longitude": null,
+    "evidence": null
+  },
+  {
+    "id": "place-r013",
+    "record": "R013",
+    "region": "Europe and North Africa",
+    "latitude": null,
+    "longitude": null,
+    "evidence": null
+  },
+  {
+    "id": "place-r014",
+    "record": "R014",
+    "region": "Britain, Europe, Mediterranean, Asia and Pacific",
+    "latitude": 52.0,
+    "longitude": -1.0,
+    "evidence": "Legacy approximate catalogue point"
+  },
+  {
+    "id": "place-r016",
+    "record": "R016",
+    "region": "Nanjing, China",
+    "latitude": 32.06,
+    "longitude": 118.78,
+    "evidence": "Legacy approximate catalogue point"
+  },
+  {
+    "id": "place-r017",
+    "record": "R017",
+    "region": "Pacific Theater and Mediterranean; including Guadalcanal and Sicily",
+    "latitude": -9.5,
+    "longitude": 160.0,
+    "evidence": "Legacy approximate catalogue point"
+  },
+  {
+    "id": "place-r018",
+    "record": "R018",
+    "region": "Kovno (Kaunas), Lithuania",
+    "latitude": 54.9,
+    "longitude": 23.9,
+    "evidence": "Legacy approximate catalogue point"
+  },
+  {
+    "id": "place-r019",
+    "record": "R019",
+    "region": "Treblinka, occupied Poland",
+    "latitude": 52.63,
+    "longitude": 22.05,
+    "evidence": "Legacy approximate catalogue point"
+  },
+  {
+    "id": "place-r020",
+    "record": "R020",
+    "region": "Quetta, Hoshiarpur and Punjab (present-day Pakistan and India)",
+    "latitude": 31.8,
+    "longitude": 75.8,
+    "evidence": "Legacy approximate catalogue point"
+  },
+  {
+    "id": "place-r021",
+    "record": "R021",
+    "region": "Dhudial, Jhelum District, West Punjab (present-day Pakistan)",
+    "latitude": 32.5,
+    "longitude": 73.0,
+    "evidence": "Legacy approximate catalogue point"
+  },
+  {
+    "id": "place-r022",
+    "record": "R022",
+    "region": "Sialkot District and Daska, West Punjab (present-day Pakistan)",
+    "latitude": 32.0,
+    "longitude": 74.8,
+    "evidence": "Legacy approximate catalogue point"
+  },
+  {
+    "id": "place-r023",
+    "record": "R023",
+    "region": "Hyderabad, India; Scotland",
+    "latitude": 17.38,
+    "longitude": 78.48,
+    "evidence": "Legacy approximate catalogue point"
+  },
+  {
+    "id": "place-r024",
+    "record": "R024",
+    "region": "Godagari, Rajshahi District, East Bengal (present-day Bangladesh)",
+    "latitude": 24.37,
+    "longitude": 88.6,
+    "evidence": "Legacy approximate catalogue point"
+  },
+  {
+    "id": "place-r025",
+    "record": "R025",
+    "region": "Mirpur, Jammu region (present-day Pakistan-administered Kashmir)",
+    "latitude": 33.1,
+    "longitude": 73.75,
+    "evidence": "Legacy approximate catalogue point"
+  },
+  {
+    "id": "place-g001",
+    "record": "G001",
+    "region": "Global",
+    "latitude": null,
+    "longitude": null,
+    "evidence": null
+  },
+  {
+    "id": "place-g002",
+    "record": "G002",
+    "region": "Global",
+    "latitude": null,
+    "longitude": null,
+    "evidence": null
+  },
+  {
+    "id": "place-g003",
+    "record": "G003",
+    "region": "United States and global holdings",
+    "latitude": null,
+    "longitude": null,
+    "evidence": null
+  },
+  {
+    "id": "place-g005",
+    "record": "G005",
+    "region": "Global holdings",
+    "latitude": null,
+    "longitude": null,
+    "evidence": null
+  },
+  {
+    "id": "place-g006",
+    "record": "G006",
+    "region": "United States",
+    "latitude": null,
+    "longitude": null,
+    "evidence": null
+  },
+  {
+    "id": "place-g007",
+    "record": "G007",
+    "region": "United States and global connections",
+    "latitude": null,
+    "longitude": null,
+    "evidence": null
+  },
+  {
+    "id": "place-e014",
+    "record": "E014",
+    "region": "Massachusetts",
+    "latitude": 42.45,
+    "longitude": -71.67,
+    "evidence": "Legacy approximate catalogue point"
+  },
+  {
+    "id": "place-e015",
+    "record": "E015",
+    "region": "England and continental Europe",
+    "latitude": 51.5,
+    "longitude": -0.12,
+    "evidence": "Legacy approximate catalogue point"
+  },
+  {
+    "id": "place-e016",
+    "record": "E016",
+    "region": "England",
+    "latitude": 51.5,
+    "longitude": -0.12,
+    "evidence": "Legacy approximate catalogue point"
+  },
+  {
+    "id": "place-c012",
+    "record": "C012",
+    "region": "United States and Mexico",
+    "latitude": null,
+    "longitude": null,
+    "evidence": null
+  },
+  {
+    "id": "place-e017",
+    "record": "E017",
+    "region": "British North America",
+    "latitude": 39.95,
+    "longitude": -75.16,
+    "evidence": "Legacy approximate catalogue point"
+  },
+  {
+    "id": "place-x001",
+    "record": "X001",
+    "region": "Crimea",
+    "latitude": 44.6,
+    "longitude": 33.5,
+    "evidence": "Legacy approximate catalogue point"
+  },
+  {
+    "id": "place-x002",
+    "record": "X002",
+    "region": "Georgia, United States",
+    "latitude": 31.2,
+    "longitude": -81.4,
+    "evidence": "Legacy approximate catalogue point"
+  },
+  {
+    "id": "place-x003",
+    "record": "X003",
+    "region": "Brazil",
+    "latitude": -22.9,
+    "longitude": -43.2,
+    "evidence": "Legacy approximate catalogue point"
+  },
+  {
+    "id": "place-x004",
+    "record": "X004",
+    "region": "South Africa",
+    "latitude": -25.86,
+    "longitude": 25.64,
+    "evidence": "Legacy approximate catalogue point"
+  },
+  {
+    "id": "place-x005",
+    "record": "X005",
+    "region": "France",
+    "latitude": 49.49,
+    "longitude": 0.1,
+    "evidence": "Legacy approximate catalogue point"
+  },
+  {
+    "id": "place-x006",
+    "record": "X006",
+    "region": "France",
+    "latitude": 50.73,
+    "longitude": 1.61,
+    "evidence": "Legacy approximate catalogue point"
+  },
+  {
+    "id": "place-x007",
+    "record": "X007",
+    "region": "Belgium and Russia",
+    "latitude": 50.85,
+    "longitude": 4.35,
+    "evidence": "Legacy approximate catalogue point"
+  },
+  {
+    "id": "place-x008",
+    "record": "X008",
+    "region": "Alaska, United States",
+    "latitude": 64.5,
+    "longitude": -165.4,
+    "evidence": "Legacy approximate catalogue point"
+  },
+  {
+    "id": "place-x009",
+    "record": "X009",
+    "region": "Manitoba, Canada",
+    "latitude": 49.9,
+    "longitude": -97.1,
+    "evidence": "Legacy approximate catalogue point"
+  },
+  {
+    "id": "place-y001",
+    "record": "Y001",
+    "region": "North Carolina, United States",
+    "latitude": 35.5,
+    "longitude": -79,
+    "evidence": "Legacy approximate catalogue point"
+  },
+  {
+    "id": "place-y002",
+    "record": "Y002",
+    "region": "France",
+    "latitude": 49,
+    "longitude": 3,
+    "evidence": "Legacy approximate catalogue point"
+  },
+  {
+    "id": "place-y003",
+    "record": "Y003",
+    "region": "Western Europe",
+    "latitude": 50,
+    "longitude": 3,
+    "evidence": "Legacy approximate catalogue point"
+  },
+  {
+    "id": "place-y004",
+    "record": "Y004",
+    "region": "Western Europe",
+    "latitude": 50,
+    "longitude": 3,
+    "evidence": "Legacy approximate catalogue point"
+  },
+  {
+    "id": "place-y005",
+    "record": "Y005",
+    "region": "Western Europe",
+    "latitude": 50,
+    "longitude": 3,
+    "evidence": "Legacy approximate catalogue point"
+  },
+  {
+    "id": "place-y006",
+    "record": "Y006",
+    "region": "Egypt and Gallipoli",
+    "latitude": 40.2,
+    "longitude": 26.3,
+    "evidence": "Legacy approximate catalogue point"
+  },
+  {
+    "id": "place-y007",
+    "record": "Y007",
+    "region": "Spain and Portugal",
+    "latitude": 40,
+    "longitude": -5,
+    "evidence": "Legacy approximate catalogue point"
+  },
+  {
+    "id": "place-y008",
+    "record": "Y008",
+    "region": "France",
+    "latitude": 49,
+    "longitude": 3,
+    "evidence": "Legacy approximate catalogue point"
+  },
+  {
+    "id": "place-y009",
+    "record": "Y009",
+    "region": "Western Europe",
+    "latitude": 50,
+    "longitude": 3,
+    "evidence": "Legacy approximate catalogue point"
+  },
+  {
+    "id": "place-y010",
+    "record": "Y010",
+    "region": "United Kingdom",
+    "latitude": 51,
+    "longitude": 0,
+    "evidence": "Legacy approximate catalogue point"
+  }
+]

@@ -1,0 +1,30 @@
+[
+  {
+    "id": "author-caesar",
+    "name": "Julius Caesar"
+  },
+  {
+    "id": "author-douglass",
+    "name": "Frederick Douglass"
+  },
+  {
+    "id": "author-equiano",
+    "name": "Olaudah Equiano"
+  },
+  {
+    "id": "author-franklin",
+    "name": "Benjamin Franklin"
+  },
+  {
+    "id": "author-grant",
+    "name": "Ulysses S. Grant"
+  },
+  {
+    "id": "author-pepys",
+    "name": "Samuel Pepys"
+  },
+  {
+    "id": "author-seacole",
+    "name": "Mary Seacole"
+  }
+]

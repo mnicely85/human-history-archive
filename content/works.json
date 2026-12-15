@@ -1,0 +1,100 @@
+[
+  {
+    "id": "caesar",
+    "author": "author-caesar",
+    "title": "\"De Bello Gallico\" and Other Commentaries",
+    "originalTitle": null,
+    "originalPublication": null,
+    "language": "Latin (translations available)",
+    "period": "Ancient World",
+    "regions": [
+      "Gaul and Roman Republic"
+    ],
+    "type": "Military commentary",
+    "record": "A001"
+  },
+  {
+    "id": "douglass",
+    "author": "author-douglass",
+    "title": "Narrative of the Life of Frederick Douglass, an American Slave",
+    "originalTitle": null,
+    "originalPublication": null,
+    "language": "English",
+    "period": "Age of Revolutions",
+    "regions": [
+      "Maryland, Massachusetts and New York, United States"
+    ],
+    "type": "Autobiography",
+    "record": "C009"
+  },
+  {
+    "id": "equiano",
+    "author": "author-equiano",
+    "title": "The Interesting Narrative of the Life of Olaudah Equiano, Or Gustavus Vassa, The African / Written By Himself",
+    "originalTitle": null,
+    "originalPublication": null,
+    "language": "English",
+    "period": "Early Modern World",
+    "regions": [
+      "West Africa, Atlantic, Caribbean, Britain"
+    ],
+    "type": "Autobiography / testimony",
+    "record": "E003"
+  },
+  {
+    "id": "franklin",
+    "author": "author-franklin",
+    "title": "Autobiography of Benjamin Franklin",
+    "originalTitle": null,
+    "originalPublication": null,
+    "language": "English",
+    "period": "Age of Revolutions",
+    "regions": [
+      "British North America"
+    ],
+    "type": "Autobiography",
+    "record": "E017"
+  },
+  {
+    "id": "grant",
+    "author": "author-grant",
+    "title": "Personal Memoirs of U. S. Grant, Complete",
+    "originalTitle": null,
+    "originalPublication": null,
+    "language": "English",
+    "period": "Industrial & Imperial Age",
+    "regions": [
+      "United States and Mexico"
+    ],
+    "type": "Memoir",
+    "record": "C012"
+  },
+  {
+    "id": "pepys",
+    "author": "author-pepys",
+    "title": "The Diary of Samuel Pepys — Complete",
+    "originalTitle": null,
+    "originalPublication": null,
+    "language": "English",
+    "period": "Early Modern World",
+    "regions": [
+      "London, England"
+    ],
+    "type": "Diary",
+    "record": "E001"
+  },
+  {
+    "id": "seacole",
+    "author": "author-seacole",
+    "title": "Wonderful Adventures of Mrs. Seacole in Many Lands",
+    "originalTitle": null,
+    "originalPublication": null,
+    "language": "English",
+    "period": "Industrial & Imperial Age",
+    "regions": [
+      "Crimea"
+    ],
+    "type": "Memoir",
+    "record": "X001"
+  }
+]

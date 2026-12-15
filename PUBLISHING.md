@@ -1,0 +1,83 @@
+# The 4.9.2 publishing workflow
+
+## What changed
+
+The original application shell reads a generated data file. Human-editable catalogue data lives under `content/`. The build produces static pages, navigation, statistics, search summaries, chapter links and a sitemap. Each of the seven inherited book folders is preserved byte for byte, including its existing landing page, chapters, disclosures, navigation and artwork. Their additional edition pages are generated from the publication packages and existing chapter anchors. Stable links use `pages/<id>.html`. Renaming an ID after publication would break links.
+
+The baseline is 102 catalogue records, seven distinct complete supplied works in seven editions, two excerpt-only library readings, 29 discovery collections and 51 timeline events. Nine reading links open books because three use the Pepys edition. Related reading results are separate from the record count. The review build adds one article and one standalone letter. Neither has a publication date or owner approval. Their hubs disappear automatically when no item is eligible.
+
+## Editorial process
+
+1. Select a subject. Track coverage across locations, language, century, occupation and whose experience is represented. Prioritize gaps and voices within the communities described. Consider consent, culturally sensitive restrictions and potential harm before copying testimony.
+2. Record the holding institution, item URL, identifiers, dates, language, exact edition, translator, editors, known omissions and any contrary evidence. Keep unsupported fields null. Never infer a document's location from the institution holding it.
+3. Check text, images, annotations and translations separately. Keep evidence for licence, permission, country, commercial reuse, attribution and downstream obligations. A public-domain original says nothing by itself about a new translation. If access, rights or consent are uncertain, keep the item outside the public repo and flag it for review.
+4. Stage the material locally. Compare each imported section with its source. Verify names, printed dates, quoted words, paragraph boundaries, footnote targets and image references. Distinguish eyewitness evidence, reported speech, editorial notes, interpretation and uncertainty.
+5. Build the private preview, inspect links and read on a phone. Run the regression checks below. Resolve errors before review. Never use the build to assign approval.
+6. Get explicit approval for the exact revision. An editor must record the actual approver in `approvedBy`, the real publication date in `published`, the last change in `revised` and set `status` to `approved`. Dates use YYYY-MM-DD. Recheck links and rights after revisions. For a linked article and document, approve both or remove the link to the pending item before release.
+7. Run the production build and compare it with the preview. Review the PR with the owner. A successful build is not permission to merge or deploy.
+
+### Release rules
+
+| Status | Review build | Normal build |
+|---|---|---|
+| draft | Excluded | Excluded |
+| review | Included only after recorded rights checks and validation | Excluded |
+| approved | Included | Included after required sign-off and date checks |
+
+These rules apply to new articles, standalone documents and imports. An unverified image blocks inclusion even in review. A new entry in the established catalogue, legacy edition, anniversary, reading or event lists needs an approval name, source URL and explicit rights check. The baseline IDs and inherited coordinates in `legacy-ids.json` protect the previous collection. Do not add new IDs to this file to bypass the checks. It is not a rights certificate. Any change to legacy content still requires editorial review.
+
+## Data and identifiers
+
+- `records.json` preserves the catalogue's IDs, metadata, institutional URLs, evidence and rights notes. `readings.json` maps record IDs to on-site readings, editions and selected deep links. Keep the historic record IDs and routes.
+- `authors.json`, `works.json` and `editions.json` describe the inherited collection. A work is the intellectual work. An edition identifies a particular digital text. Unknown original titles and original publication dates are null. The legacy edition date refers to the Gutenberg digital release. Chapter IDs and contents are derived from the OPF spine and original contents links. The spine may include image-only wrappers. The web contents offer 393 links across the seven editions.
+- `periods.json` defines the labels and year bounds. `places.json` stores regional labels, the linked record, latitude, longitude and evidence. Enter a supporting URL for a new point or leave both coordinates null. Unplaced records still appear in search. A location has its own ID, for example `place-e004`.
+- `events.json` holds ordered years, labels and record and location IDs. Use negative years for BCE, never zero. `anniversaries.json` links verified MM-DD dates to events. The validator accepts February 29. `collections.json` holds reusable subject IDs. Articles and documents can reference several subjects, events and places.
+- `pages/data.js` contains only the discovery data needed on the homepage. The generator also writes `pages/statistics.json`, `pages/search.json`, `pages/chapters.json`, unique titles and descriptions, Open Graph metadata, JSON-LD and `sitemap.xml`. Search currently matches catalogue metadata, embedded excerpts and publication summaries. A chapter-level full-text index remains future work. Change SITE in `tools/templates.py` if the canonical domain changes.
+
+## Add an article or a document
+
+Copy the shape of `content/articles/fire-and-household.json` or `content/documents/pepys-to-coventry.json` with a new lowercase hyphenated ID and matching filename. Begin with draft status, no publication date, and `rightsChecked` false. Use the subject, event and place IDs above. `books` references edition IDs. `related` references other items. Links back from referenced editions are generated automatically. A location without coordinates produces no false map link.
+
+Give each source an ID in `citations.json`. A local citation names its edition, chapter path and optional fragment, a unique opening `locator` and optional exclusive `end` text. A supporting reference can instead use an institution link in `source` and a full `label`. Preserve precise edition and page information where available. Direct quotations require a local source range. Automated comparison collapses whitespace only.
+
+**First-person selections** use `format: "first-person"`. Supply each section's date heading and citation. A passage is an array of consecutive paragraphs whose joined text must match the source. Gaps between passages get […] automatically. Set `cutAfter` if the end of an entry was omitted. Check the chronology and all editorial breaks by hand. The example uses eight extracts totalling 1,163 words from 2–4 September 1666. A short note identifies added paragraph breaks. The letter comes from an editorial insertion in the 4 September entry, not continuous diary narration.
+
+**Original essays** omit the format and use sections such as the following shape. Replace every placeholder with reviewed original text or a verified quotation. Never pass an invented sentence off as eyewitness evidence.
+
+```json
+{
+  "heading": "<editorial heading>",
+  "paragraphs": ["<original historical context>", "<clearly identified interpretation>"],
+  "citation": "<source-id>",
+  "quote": "<optional exact passage from the linked local source>"
+}
+```
+
+Add an introduction, subtitle, byline, optional credit and optional `organization: true` for institutional authors. The generator estimates reading time at 200 words per minute. Use `featuredImage`, section `image` or `images` for approved image IDs. A standalone document has a type, author, description and text, without requiring a parent book. Its first local citation, where present, must contain its transcription. External-only sources require manual collation.
+
+## Import books
+
+The optional staging tool uses lxml. It does not fetch remote assets. Put a legally obtained EPUB, HTML with adjacent raster assets or plain-text file outside the web root. Use a new temporary folder name for every run.
+
+```sh
+python3 -m pip install lxml
+python3 tools/import_book.py /path/to/source.epub /tmp/edition-slug
+```
+
+Use `--encoding` if the verified source encoding differs from UTF-8. The importer stores a source SHA-256, detected metadata, chapters, source navigation where present, internal note links and local raster images. It never approves an import. Inspect the staged `book.json` and image files locally before putting a cleared bundle under `content/imports/<edition-slug>/`. Keep the original file in a separate preservation store.
+
+Fill all required fields. Use an independent edition ID for each edition and reuse the same `work` ID across editions of one work. Record the original title, date, language, contributor roles, geographic regions, type and edition-specific date when known. Distinguish `original` (complete original work), `supplied` (complete supplied edition), `abridged` and `excerpt`. Record omissions in `note`. Only the first two contribute to the distinct complete-work count. A draft with uncertain dates should stay in staging. An eligible import creates an edition page with contents, text, notes and links and adds a library entry. The seven existing books keep their original separate chapter files.
+
+This is a conservative importer. Plain text recognizes English Chapter, Book and Part headings with numbers or Roman numerals. Notes remain in place. HTML and EPUB preserve allowed semantic markup and internal notes but discard presentation styles. Unsupported active elements, unresolved internal links, unsupported image formats and EPUBs over 256 MiB expanded require manual preparation. Complex layouts, DRM, OCR, translations, note classification and completeness require human review. New imports are single reading pages with internal chapter links. Very large editions may need further pagination before approval.
+
+## Images
+
+For new use, create an entry in `illustrations.json`, with a unique ID, category, title, creator and date if known, institution, source URL, rights, jurisdiction, historical description, caption and alt text. Place the reviewed JPG, PNG, GIF or WebP under `content/images/` with a unique basename matching `file`. For imported images complete the same metadata in the bundle. Set `rightsChecked` and `status: "approved"` only after checking the individual item. The edition manifest alone does not settle the rights of every illustration. The seven inherited lead-image records remain legacy-only. Existing illustrations are preserved. No new historical illustration has been authenticated or added to the example.
+
+## Validation and remaining review
+
+Run from a full checkout containing the original baseline commit. The test suite uses Playwright Chromium and lxml. In a fresh virtual environment install them with `python3 -m pip install playwright lxml` and `python3 -m playwright install chromium`. Run `sh tools/check.sh`. It builds both variants, exercises the existing tests, checks the seven repackaged editions and simulates approval only on temporary fixtures. It also checks focus, headings, text alternatives, navigation and viewport overflow. This is not an accessibility certification or real-device Safari suite.
+
+Content checks cannot establish legal clearance, author identity, historical truth or catalogue coverage. The Pepys title page names the 1893 Wheatley edition and Mynors Bright's transcription. The local Gutenberg 4200 OPF states public domain in the USA. Editorial omissions are disclosed. Review other jurisdictions, commercial use, trademarks, and any image rights before publication. No independent manuscript collation or new external source audit was performed.
+
+Review warnings intentionally remain for the possible duplicate John Boston letter (C005/C011), Babur's 1494 timeline start (A010) and the 1937 Nanjing entry (R016). The last two fall outside the catalogue's existing period boundaries. The warnings do not change the original historical dates. Previously unplaced records remain unplaced. The approval fixtures and expected counts describe 4.9.2 and should be revised when the owner approves changes to the collection.

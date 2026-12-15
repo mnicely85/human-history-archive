@@ -1,0 +1,37 @@
+{
+  "year": 1666,
+  "period": "Early Modern World",
+  "locations": [
+    "place-e004"
+  ],
+  "subjects": [
+    "daily-life",
+    "disasters"
+  ],
+  "events": [
+    "event-e004"
+  ],
+  "books": [
+    "pg-4200"
+  ],
+  "published": null,
+  "revised": "2026-12-15",
+  "status": "review",
+  "jurisdiction": "US",
+  "id": "pepys-to-coventry",
+  "title": "Samuel Pepys to Sir William Coventry",
+  "type": "Letter",
+  "author": "Samuel Pepys",
+  "date": "4 September 1666",
+  "intro": "A request for an urgent decision during the Great Fire. The editors insert this letter in a note to the diary entry for 4 September. The transcription below follows that note, including its spelling and quotation marks.",
+  "verification": "Checked against the editorial transcription, not the manuscript. Independent review pending.",
+  "rights": "Transcription in the 1893 Wheatley edition. Gutenberg 4200 identifies the edition as public domain in the USA. Check other jurisdictions before reuse.",
+  "related": [
+    "fire-and-household"
+  ],
+  "citations": [
+    "coventry-letter"
+  ],
+  "text": "“SIR, The fire is now very neere us as well on Tower Streete as\n     Fanchurch Street side, and we little hope of our escape but by this\n     remedy, to ye want whereof we doe certainly owe ye loss of ye City\n     namely, ye pulling down of houses, in ye way of ye fire.  This way\n     Sir W. Pen and myself have so far concluded upon ye practising, that\n     he is gone to Woolwich and Deptford to supply himself with men and\n     necessarys in order to the doeing thereof, in case at his returne\n     our condition be not bettered and that he meets with his R. Hs.\n     approbation, which I had thus undertaken to learn of you.  Pray\n     please to let me have this night (at whatever hour it is) what his\n     R. Hs. directions are in this particular; Sir J. Minnes and Sir W.\n     Batten having left us, we cannot add, though we are well assured of\n     their, as well as all ye neighbourhood’s concurrence.\n\n                              “Yr. obedient servnt.\n                                                  “S. P.\n\n     “Sir W. Coventry,\n     “Septr.  4, 1666.”",
+  "rightsChecked": true
+}

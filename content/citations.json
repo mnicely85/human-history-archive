@@ -1,0 +1,34 @@
+[
+  {
+    "id": "diary-02",
+    "edition": "pg-4200",
+    "label": "Samuel Pepys, diary entry for 2 September 1666",
+    "path": "pepys/7333808663684546093_4200-h-27.htm.xhtml#pgepubid00086",
+    "locator": "2nd (Lord’s day).",
+    "end": "3rd. About four"
+  },
+  {
+    "id": "diary-03",
+    "edition": "pg-4200",
+    "label": "Samuel Pepys, diary entry for 3 September 1666",
+    "path": "pepys/7333808663684546093_4200-h-27.htm.xhtml#pgepubid00086",
+    "locator": "3rd. About four",
+    "end": "4th. Up by break"
+  },
+  {
+    "id": "diary-04",
+    "edition": "pg-4200",
+    "label": "Samuel Pepys, diary entry for 4 September 1666",
+    "path": "pepys/7333808663684546093_4200-h-27.htm.xhtml#pgepubid00086",
+    "locator": "4th. Up by break",
+    "end": "5th. I lay"
+  },
+  {
+    "id": "coventry-letter",
+    "edition": "pg-4200",
+    "label": "Samuel Pepys to Sir William Coventry, 4 September 1666, transcribed in an editorial note",
+    "path": "pepys/7333808663684546093_4200-h-27.htm.xhtml#pgepubid00086",
+    "locator": "“SIR, The fire is now",
+    "end": "5th. I lay"
+  }
+]
