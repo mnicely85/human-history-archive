@@ -1,0 +1,47 @@
+{
+  "id": "caesars-gaul",
+  "title": "Gaul in three parts",
+  "subtitle": "The opening of Caesar’s account of conquest",
+  "author": "Julius Caesar",
+  "date": "Gallic Wars",
+  "period": "Ancient World",
+  "locations": [
+    "place-a001"
+  ],
+  "events": [
+    "event-a001"
+  ],
+  "subjects": [
+    "firsthand"
+  ],
+  "books": [
+    "pg-10657"
+  ],
+  "related": [],
+  "citations": [
+    "caesars-gaul-source"
+  ],
+  "intro": "Selected passage. Heading added by the archive. […] marks omitted text. Original note numbers refer to the linked edition.",
+  "published": null,
+  "revised": "2026-12-15",
+  "status": "review",
+  "verification": "Selected with AI assistance and checked against the supplied text. The account reflects its author’s perspective. Editorial review pending.",
+  "rights": "Project Gutenberg identifies the supplied text as public domain in the US. Check local law elsewhere.",
+  "rightsChecked": true,
+  "jurisdiction": "US",
+  "format": "first-person",
+  "sections": [
+    {
+      "heading": "Gallic Wars",
+      "citation": "caesars-gaul-source",
+      "passages": [
+        [
+          "I.—All Gaul is divided into three parts, one of which the Belgae inhabit, the Aquitani another, those who in their own language are called Celts, in ours Gauls, the third. All these differ from each other in language, customs and laws. The river Garonne separates the Gauls from the Aquitani; the Marne and the Seine separate them from the Belgae. Of all these, the Belgae are the bravest, because they are farthest from the civilisation and refinement of [our] Province, and merchants least frequently resort to them and import those things which tend to effeminate the mind; and they are the nearest to the Germans, who dwell beyond the Rhine, with whom they are continually waging war; for which reason the Helvetii also surpass the rest of the Gauls in valour, as they contend with the Germans in almost daily battles, when they either repel them from their own territories, or themselves wage war on their frontiers. One part of these, which it has been said that the Gauls occupy, takes its beginning at the river Rhone: it is bounded by the river Garonne, the ocean, and the territories of the Belgae: it borders, too, on the side of the Sequani and the Helvetii, upon the river Rhine, and stretches towards the north. The Belgae rise from the extreme frontier of Gaul, extend to the lower part of the river Rhine; and look towards the north and the rising sun. Aquitania extends from the river Garonne to the Pyrenaean mountains and to that part of the ocean which is near Spain: it looks between the setting of the sun and the north star."
+        ]
+      ],
+      "cutAfter": true
+    }
+  ],
+  "year": null,
+  "dateNote": "No precise year assigned to this selection."
+}

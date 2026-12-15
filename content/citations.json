@@ -30,5 +30,77 @@
     "path": "pepys/7333808663684546093_4200-h-27.htm.xhtml#pgepubid00086",
     "locator": "“SIR, The fire is now",
     "end": "5th. I lay"
+  },
+  {
+    "id": "the-sea-source",
+    "edition": "pg-1170",
+    "path": "pages/pg-1170.html#part-4",
+    "label": "Xenophon, Anabasis · Retreat of the Ten Thousand",
+    "locator": "On the fifth day they reached the mountain, the name o",
+    "paragraphs": true
+  },
+  {
+    "id": "what-i-learned-source",
+    "edition": "pg-2680",
+    "path": "pages/pg-2680.html#part-4",
+    "label": "Marcus Aurelius, Meditations · Second century CE",
+    "locator": "I. Of my grandfather Verus I have learned to be gentle",
+    "paragraphs": true
+  },
+  {
+    "id": "road-from-kerman-source",
+    "edition": "pg-10636",
+    "path": "pages/pg-10636.html#part-19",
+    "label": "Marco Polo and Rustichello of Pisa, The Travels of Marco Polo · Volume I · Medieval Asia",
+    "locator": "On departing from the city of Kerman you find the road",
+    "paragraphs": true
+  },
+  {
+    "id": "born-a-freeman-source",
+    "edition": "pg-45631",
+    "path": "pages/pg-45631.html#part-2",
+    "label": "Solomon Northup, Twelve Years a Slave · 1853",
+    "locator": "Having been born a freeman, and for more than thirty y",
+    "paragraphs": true
+  },
+  {
+    "id": "last-day-on-endurance-source",
+    "edition": "pg-5199",
+    "path": "pages/pg-5199.html#part-8",
+    "label": "Ernest Shackleton, South! · 27 October 1915",
+    "locator": "Then came a fateful day—Wednesday, October 27. The pos",
+    "paragraphs": true
+  },
+  {
+    "id": "printers-apprentice-source",
+    "edition": "pg-20203",
+    "path": "franklin/5451490480939787148_20203-h-0.htm.xhtml#pgepubid00010",
+    "label": "Benjamin Franklin, Autobiography of Benjamin Franklin · Early life in Boston",
+    "locator": "This bookish inclination at length determined my fathe",
+    "paragraphs": true
+  },
+  {
+    "id": "mother-seacole-source",
+    "edition": "pg-23031",
+    "path": "seacole/2174013241395520862_23031-h-1.htm.xhtml#pgepubid00144",
+    "label": "Mary Seacole, Wonderful Adventures of Mrs. Seacole in Many Lands · Crimean War",
+    "locator": "Then their calling me “mother” was not, I think, altog",
+    "paragraphs": true
+  },
+  {
+    "id": "learning-to-read-source",
+    "edition": "pg-23",
+    "path": "douglass/4859935759385833727_23-h-10.htm.xhtml#pgepubid00011",
+    "label": "Frederick Douglass, Narrative of the Life of Frederick Douglass, an American Slave · Childhood in slavery",
+    "locator": "From this time I was most narrowly watched. If I was i",
+    "paragraphs": true
+  },
+  {
+    "id": "caesars-gaul-source",
+    "edition": "pg-10657",
+    "path": "caesar/6967141728863710961_10657-0-0.txt.xhtml#id00058",
+    "label": "Julius Caesar, \"De Bello Gallico\" and Other Commentaries · Gallic Wars",
+    "locator": "I.—All Gaul is divided into three parts, one of which ",
+    "paragraphs": true
   }
 ]

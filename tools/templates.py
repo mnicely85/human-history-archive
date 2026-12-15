@@ -1,11 +1,14 @@
 """HTML for static, independently addressable library items."""
 
+import os
 import json
 import re
 import xml.etree.ElementTree as ET
 from html import escape as h
 
-SITE = "https://profound-fudge-383fc8.netlify.app"
+SITE = os.environ.get("ARCHIVE_URL", "https://profound-fudge-383fc8.netlify.app").rstrip("/")
+if not re.fullmatch(r"https://[A-Za-z0-9.-]+", SITE):
+    raise ValueError("ARCHIVE_URL must be an HTTPS origin")
 NAME = "The Human History Archive"
 
 
@@ -39,7 +42,7 @@ def page(item, body, nav, preview):
         schema.update(datePublished=item["published"], dateModified=item["revised"])
     extra = (
         '<meta name="robots" content="noindex,nofollow">'
-        if preview
+        if preview or item["id"] == "shelf"
         else f'<link rel="canonical" href="{canonical}">'
     )
     if item.get("socialImage"):
@@ -47,18 +50,22 @@ def page(item, body, nav, preview):
         extra += f'<meta property="og:image" content="{h(schema["image"])}">'
     structured = json.dumps(schema, ensure_ascii=False).replace("<", "\\u003c")
     label = " · Review copy" if item.get("status") == "review" else ""
+    reader = ""
+    if item["kind"] in ("Article", "Document", "Book"):
+        reader = f' data-work="{h(item["id"])}" data-title="{title}" data-kind="{item["kind"]}"'
     return f'''<!doctype html>
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="icon" href="../archive-icon.svg">
 <title>{title} | {NAME}</title>
 <meta name="description" content="{summary}">
+<meta name="twitter:card" content="summary"><meta property="og:site_name" content="{NAME}">
 <meta property="og:title" content="{title}"><meta property="og:description" content="{summary}">
 <meta property="og:type" content="{"article" if item["schema"] == "Article" else "website"}">
 <meta property="og:url" content="{canonical}">{extra}
 <script type="application/ld+json">{structured}</script>
 <link rel="stylesheet" href="../publishing.css"><script defer src="../reading.js"></script>
-</head><body class="edition">
+</head><body class="edition"{reader}>
 <a class="skip" href="#text">Skip to text</a>
 <header><a href="../index.html">{NAME}</a><nav aria-label="Archive">{nav}</nav></header>
 <main id="text"><article>
@@ -86,7 +93,7 @@ def attribution(row):
 
 
 def edition_notice(ed):
-    terms = link("../" + ed["licensePath"] + "#pg-footer-heading", "Full Project Gutenberg License")
+    terms = link("../" + ed["licensePath"] + "#" + ed.get("licenseAnchor","pg-footer-heading"), "Full Project Gutenberg License")
     copy = link(ed["source"], "Get the source eBook free")
     notice = h(ed["notice"]).replace(
         "www.gutenberg.org", link("https://www.gutenberg.org", "www.gutenberg.org")
@@ -105,7 +112,7 @@ def story(row, citations, images, editions):
     if row["kind"] == "Document":
         paragraphs = re.split(r"\n[ \t]*\n", row["text"])
         text = "".join("<p>" + h(p) + "</p>" for p in paragraphs)
-        body = attribution(row) + intro + f'<div class="transcript">{text}</div>'
+        body = attribution(row) + f'<p class="label">{row["minutes"]} min read</p>' + intro + f'<div class="transcript">{text}</div>'
     else:
         firsthand = row.get("format") == "first-person"
         body = f'<p class="standfirst">{h(row["subtitle"])}</p>'
@@ -139,11 +146,12 @@ def story(row, citations, images, editions):
             if section.get("image"):
                 body += figure(images[section["image"]])
         if firsthand:
+            label = "Read the diary in this edition →" if row["id"]=="fire-and-household" else "Read the source passage →"
             body += (
                 '<p class="label">'
                 + link(
                     "../" + citations[row["citations"][0]]["path"],
-                    "Read the diary in this edition →",
+                    label,
                 )
                 + "</p>"
             )
@@ -181,7 +189,7 @@ def contents(chapters):
             + ("<ul>" + jumps + "</ul>" if jumps else "")
             + "</li>"
         )
-    return "<h2>Contents</h2><ol>" + "".join(entries) + "</ol>"
+    return '<h2 id="contents">Contents</h2><ol>'  + "".join(entries) + "</ol>"
 
 
 def book(row):
@@ -192,28 +200,36 @@ def book(row):
             + link("../" + row["path"] + "/index.html", "Open the original contents page")
             + "</p>"
         )
-    text += "<aside>" + link(row["source"], row["institution"]) + " · " + h(row["editionDate"])
+    text += '<aside id="sources">' + link(row["source"], row["institution"]) + " · " + h(row["editionDate"])
     for role in ("editors", "translators"):
         if row.get(role):
             text += f"<p>{role.title()} · {h(', '.join(row[role]))}</p>"
     text += "<p>" + h(row["rights"]) + " · " + h(row["verification"]) + "</p></aside>"
+    if row.get("withheldImages"):
+        text += '<p class="label">'+link("#"+row["licenseAnchor"],"Full Project Gutenberg License")+'</p>'
+        text += '<p class="label">'+h(row["notice"])+'</p>'
     text += contents(row["chapters"])
     if not row.get("path"):
-        for chapter in row["chapters"]:
+        for i, chapter in enumerate(row["chapters"]):
             if "markup" in chapter:
                 part = ET.tostring(
                     ET.fromstring(chapter["markup"]), encoding="unicode", method="html"
                 )
             else:
                 part = "<pre>" + h(chapter["text"]) + "</pre>"
-            text += f'<section id="{chapter["id"]}">{part}<p>{link("#text", "Back to contents")}</p></section>'
+            jumps = [link("#contents", "Back to contents")]
+            if i:
+                jumps.insert(0, link(row["chapters"][i-1]["href"], "Previous part"))
+            if i+1 < len(row["chapters"]):
+                jumps.append(link(row["chapters"][i+1]["href"], "Next part"))
+            text += f'<section class="imported" id="{chapter["id"]}"><nav>{" ".join(jumps)}</nav>{part}<nav>{" ".join(jumps)}</nav></section>'
         text += "".join(figure(img) for img in row["images"])
     return text
 
 
 def listings(rows):
     return "".join(
-        f"""<section class="teaser"><div class="kicker">{h(x["period"])} · {h(x["author"])}</div>
+        f"""<section class="teaser"><div class="kicker">{h(x["period"])} · {h(x["author"])}{" · Review copy" if x["status"]=="review" else ""}</div>
 <h2>{link(x["url"].split("/")[-1], x["title"])}</h2><p>{h(x["summary"])}</p></section>"""
         for x in rows
     )

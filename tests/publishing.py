@@ -85,7 +85,7 @@ class Safeguards(TestCase):
                 output.mkdir()
                 with patch.object(build, "CONTENT", source):
                     counts = build.assemble(output, preview)
-                self.assertEqual(counts["articles"], int(preview))
+                self.assertEqual(counts["articles"], 10 if preview else 0)
                 self.assertEqual(counts["documents"], int(preview))
                 for name in ("fire-and-household", "pepys-to-coventry"):
                     page = output / f"pages/{name}.html"
@@ -112,18 +112,52 @@ class Safeguards(TestCase):
             self.assertEqual(
                 counts,
                 dict(
-                    articles=1,
+                    articles=10 if folder=="preview" else 1,
                     documents=1,
-                    completeWorks=7,
-                    editions=7,
+                    completeWorks=12 if folder=="preview" else 7,
+                    editions=13 if folder=="preview" else 7,
                     collections=29,
                     records=102,
                     excerpts=2,
                 ),
             )
             chapters = json.loads(Path(folder + "/pages/chapters.json").read_text())
-            self.assertEqual(sum(map(len, chapters.values())), 393)
-            self.assertEqual(len(chapters), 7)
+            self.assertEqual(sum(map(len, chapters.values())), 537 if folder=="preview" else 393)
+            self.assertEqual(len(chapters), 13 if folder=="preview" else 7)
+
+    def test_review_inventory(self):
+        production = Path("dist/pages/data.js").read_text()
+        preview = Path("preview/pages/data.js").read_text()
+        sitemap = Path("dist/sitemap.xml").read_text()
+        for path in [*Path("content/articles").glob("*.json"),
+                     *Path("content/imports").glob("*/book.json")]:
+            item = json.loads(path.read_text())
+            if item["status"] != "review":
+                continue
+            href = "pages/" + item["id"] + ".html"
+            self.assertNotIn(href, production)
+            self.assertNotIn(href, sitemap)
+            self.assertFalse((Path("dist") / href).exists())
+            self.assertIn(href, preview)
+            page = (Path("preview") / href).read_text()
+            self.assertIn("Review copy", page)
+            self.assertIn("noindex", page)
+            self.assertIn("Project Gutenberg", page)
+        for root in ("dist", "preview"):
+            self.assertFalse(list(Path(root).rglob("northup-frontispiece.jpg")))
+
+    def test_calendar_evidence(self):
+        from datetime import date, datetime
+
+        production = Path("dist/pages/data.js").read_text()
+        preview = Path("preview/pages/data.js").read_text()
+        for row in read("calendar"):
+            stamp = re.sub(r"(?<=\d)(st|nd|rd|th)\b", "", row["locator"])
+            stamp = stamp.replace(" of ", " ").replace(",", "")
+            fmt = "%d %B %Y" if stamp[0].isdigit() else "%B %d %Y"
+            self.assertEqual(datetime.strptime(stamp, fmt).date(), date.fromisoformat(row["date"]))
+            self.assertIn(row["id"], preview)
+            self.assertEqual(row["id"] in production, row["status"] == "approved")
 
     def test_pepys_attribution(self):
         from lxml import html
@@ -203,7 +237,7 @@ class Safeguards(TestCase):
 
     def test_search_and_seo(self):
         rows = json.loads(Path("preview/pages/search.json").read_text())
-        self.assertEqual(len(rows), 9)
+        self.assertEqual(len(rows), 24)
         for item in rows:
             page = (Path("preview") / item["url"]).read_text()
             self.assertIn("application/ld+json", page)
