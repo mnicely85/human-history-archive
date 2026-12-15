@@ -8,7 +8,8 @@ python3 tools/build.py --preview
 python3 tests/content.py
 python3 tests/publishing.py
 TEST_SITE=dist python3 tests/interactions.py
-python3 tests/discovery.py
+TEST_SITE=dist python3 tests/discovery.py
+TEST_SITE=preview python3 tests/discovery.py
 TEST_SITE=dist python3 tests/layout.py
 TEST_SITE=preview python3 tests/layout.py
 git diff --check

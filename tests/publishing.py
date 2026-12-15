@@ -2,14 +2,17 @@
 
 import json
 import re
+import shutil
 import sys
 import xml.etree.ElementTree as ET
 from pathlib import Path
 from tempfile import TemporaryDirectory
 from unittest import TestCase, main
+from unittest.mock import patch
 from zipfile import ZipFile
 
 sys.path.insert(0, str(Path("tools").resolve()))
+import build
 from build import imported
 from import_book import stage
 from templates import book
@@ -29,19 +32,9 @@ from validate import (
 
 class Safeguards(TestCase):
     def test_simulated_release(self):
-        # Temporary copies only. A simulated editorial decision cannot touch the real data.
-        import shutil
-        from unittest.mock import patch
-
-        import build
-
         with TemporaryDirectory() as tmp:
             source = Path(tmp) / "editorial"
             shutil.copytree("content", source)
-            for path in [*source.glob("articles/*.json"), *source.glob("documents/*.json")]:
-                row = json.loads(path.read_text())
-                row.update(status="approved", approvedBy="Test fixture", published="2000-01-01")
-                path.write_text(json.dumps(row))
             path = Path(tmp) / "new.txt"
             path.write_text("Chapter I\nHello\nChapter II\nEnd")
             folder = source / "imports" / "test"
@@ -78,22 +71,49 @@ class Safeguards(TestCase):
             self.assertIn("Chapter II", (output / "pages/test.html").read_text())
             self.assertIn("fire-and-household.html", (output / "sitemap.xml").read_text())
 
+    def test_review_copies_stay_private(self):
+        with TemporaryDirectory() as tmp:
+            source = Path(tmp) / "editorial"
+            shutil.copytree("content", source)
+            for path in [*source.glob("articles/*.json"), *source.glob("documents/*.json")]:
+                row = json.loads(path.read_text())
+                row.update(status="review", published=None)
+                row.pop("approvedBy", None)
+                path.write_text(json.dumps(row))
+            for preview in (False, True):
+                output = Path(tmp) / ("preview" if preview else "dist")
+                output.mkdir()
+                with patch.object(build, "CONTENT", source):
+                    counts = build.assemble(output, preview)
+                self.assertEqual(counts["articles"], int(preview))
+                self.assertEqual(counts["documents"], int(preview))
+                for name in ("fire-and-household", "pepys-to-coventry"):
+                    page = output / f"pages/{name}.html"
+                    self.assertEqual(page.exists(), preview)
+                    self.assertNotIn(name, (output / "sitemap.xml").read_text())
+                    for index in ("data.js", "search.json"):
+                        self.assertEqual(name in (output / "pages" / index).read_text(), preview)
+                    if preview:
+                        self.assertIn("Review copy", page.read_text())
+
     def test_release_boundary(self):
-        for name in ("fire-and-household", "pepys-to-coventry"):
-            self.assertFalse(Path(f"dist/pages/{name}.html").exists())
-            self.assertNotIn(name, Path("dist/pages/data.js").read_text())
-            html = Path(f"preview/pages/{name}.html").read_text()
-            self.assertIn("noindex", html)
-            self.assertIn("Review copy", html)
         self.assertFalse(Path("dist/content").exists())
         self.assertFalse(Path("dist/.git").exists())
-        for folder, expected in [("preview", 1), ("dist", 0)]:
+        for folder in ("preview", "dist"):
+            for name in ("fire-and-household", "pepys-to-coventry"):
+                url = f"pages/{name}.html"
+                html = (Path(folder) / url).read_text()
+                self.assertEqual("noindex" in html, folder == "preview")
+                self.assertNotIn("Review copy", html)
+                self.assertNotIn("Independent review pending", html)
+                self.assertIn(url, (Path(folder) / "sitemap.xml").read_text())
+                self.assertIn(url, (Path(folder) / "pages/search.json").read_text())
             counts = json.loads(Path(folder + "/pages/statistics.json").read_text())
             self.assertEqual(
                 counts,
                 dict(
-                    articles=expected,
-                    documents=expected,
+                    articles=1,
+                    documents=1,
                     completeWorks=7,
                     editions=7,
                     collections=29,
@@ -105,14 +125,33 @@ class Safeguards(TestCase):
             self.assertEqual(sum(map(len, chapters.values())), 393)
             self.assertEqual(len(chapters), 7)
 
+    def test_pepys_attribution(self):
+        from lxml import html
+
+        edition = unique(read("editions"))["pg-4200"]
+        footer = ET.parse(edition["licensePath"]).find(".//{*}footer")
+        terms = list(footer)
+        start = terms.index(footer.find('./*[@id="project-gutenberg-license"]'))
+        full = " ".join("".join(el.itertext()) for el in terms[start:])
+        notice = "".join(footer.find("{*}blockquote").itertext())
+        for name in ("fire-and-household", "pepys-to-coventry"):
+            page = html.fromstring(Path(f"dist/pages/{name}.html").read_text())
+            source, = page.xpath('//aside[@class="source-notice"]')
+            self.assertIn(edition["sourceCredit"], source.text_content())
+            self.assertIn(compact(notice), compact(source.xpath("./p")[-1].text_content()))
+            self.assertEqual(compact(full), compact(source.find("details/div").text_content()))
+            links = source.xpath(".//a/@href")
+            self.assertIn(edition["source"], links)
+            self.assertIn("../" + edition["licensePath"] + "#pg-footer-heading", links)
+
     def test_approval(self):
         row = read("articles/fire-and-household")
-        self.assertFalse(release(row, False))
-        self.assertTrue(release(row, True))
+        self.assertTrue(release(row, False))
         self.assertFalse(release(dict(row, status="draft"), True))
         for change in [
-            dict(status="approved"),
-            dict(status="approved", approvedBy="Test", published="2026-02-30"),
+            dict(approvedBy=""),
+            dict(published=None),
+            dict(published="2026-02-30"),
             dict(rightsChecked=False),
             dict(rights=""),
             dict(jurisdiction=""),

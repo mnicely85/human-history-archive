@@ -30,11 +30,11 @@
   ],
   "featuredImage": null,
   "images": [],
-  "published": null,
+  "published": "2026-12-15",
   "revised": "2026-12-15",
-  "status": "review",
-  "verification": "Selected by The Human History Archive with AI assistance. The date headings and paragraph breaks are editorial. Each passage is checked against the text of the supplied edition, which itself omits some material. No comparison with the original manuscript has been made. Independent review pending.",
-  "rights": "Diary text from the 1893 edition edited by Henry B. Wheatley, transcribed from Pepys’s shorthand by Mynors Bright. Project Gutenberg 4200 identifies this edition as public domain in the USA. Check other jurisdictions before reuse.",
+  "status": "approved",
+  "verification": "Selected by The Human History Archive with AI assistance. The headings and paragraph breaks are editorial. All eight selections match the dated entries in the supplied edition. The editors report omissions. The text has not been compared with the shorthand manuscript.",
+  "rights": "Project Gutenberg eBook #4200 identifies the source text as public domain in the United States. Rights elsewhere depend on local law.",
   "jurisdiction": "US",
   "sections": [
     {
@@ -97,5 +97,6 @@
     }
   ],
   "rightsChecked": true,
-  "format": "first-person"
+  "format": "first-person",
+  "approvedBy": "Archive owner"
 }

@@ -85,6 +85,21 @@ def attribution(row):
     return f"""<p class="byline">{byline}<br>{published} · Revised {h(row["revised"])}</p>"""
 
 
+def edition_notice(ed):
+    terms = link("../" + ed["licensePath"] + "#pg-footer-heading", "Full Project Gutenberg License")
+    copy = link(ed["source"], "Get the source eBook free")
+    notice = h(ed["notice"]).replace(
+        "www.gutenberg.org", link("https://www.gutenberg.org", "www.gutenberg.org")
+    )
+    return f"""<aside class="source-notice">
+<h2>Source edition and licence</h2>
+<p>{h(ed["sourceCredit"])}</p>
+<p><strong>{terms}</strong> · {copy}</p>
+<p>{notice}</p>
+<details><summary>Read the full licence here</summary>
+<div style="white-space:pre-wrap">{h(ed["licenseText"])}</div></details></aside>"""
+
+
 def story(row, citations, images, editions):
     intro = f'<p class="standfirst">{h(row["intro"])}</p>'
     if row["kind"] == "Document":
@@ -136,7 +151,11 @@ def story(row, citations, images, editions):
         body += '<p class="label">' + h(" · ".join(row["regions"] + row["categories"])) + "</p>"
     for ident in row.get("images", []):
         body += figure(images[ident])
-    body += "<aside><h2>Sources and editorial notes</h2><ol>"
+    sources = dict.fromkeys(citations[k].get("edition") for k in row["citations"])
+    notices = [editions[k] for k in sources if k and editions[k].get("licensePath")]
+    if notices:
+        body = '<p class="label"><a href="#reading-sources">Sources and licence</a></p>' + body
+    body += '<aside id="reading-sources"><h2>Sources and editorial notes</h2><ol>'
     for key in row["citations"]:
         c = citations[key]
         pointer = "../" + c["path"] if c.get("path") else c["source"]
@@ -145,7 +164,8 @@ def story(row, citations, images, editions):
             edition = editions[c["edition"]]
             body += " · " + link(edition["source"], edition["institution"] + " " + edition["id"])
         body += "</li>"
-    return body + f"</ol><p>{h(row['verification'])}</p><p>{h(row['rights'])}</p></aside>"
+    body += f"</ol><p>{h(row['verification'])}</p><p>{h(row['rights'])}</p></aside>"
+    return body + "".join(edition_notice(ed) for ed in notices)
 
 
 def contents(chapters):

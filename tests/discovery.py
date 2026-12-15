@@ -1,4 +1,4 @@
-"""Browser journeys unique to the editorial preview."""
+"""Browser journeys for published readings and the editorial preview."""
 
 import os
 import unittest
@@ -31,6 +31,20 @@ class Discovery(BrowserCase):
                 p.click('a[href$="#pgepubid00086"]')
                 self.assertEqual(p.inner_text(":target").strip(), "SEPTEMBER 1666")
 
+    def test_source_access(self):
+        for width in (320, 390, 1280):
+            p = self.open_site(width)
+            for name in ("fire-and-household", "pepys-to-coventry"):
+                with self.subTest(width=width, name=name):
+                    p.goto(self.base + f"pages/{name}.html")
+                    p.get_by_text("Sources and licence", exact=True).click()
+                    self.assertTrue(p.url.endswith("#reading-sources"))
+                    p.locator(".source-notice summary").click()
+                    self.assertTrue(p.locator(".source-notice details div").is_visible())
+                    self.assertTrue(p.evaluate("document.documentElement.scrollWidth <= innerWidth"))
+                    p.get_by_role("link", name="Full Project Gutenberg License").click()
+                    p.wait_for_selector("#pg-footer-heading:target")
+
     def test_discovery(self):
         p = self.page
         p.fill("#q", "great fire")
@@ -48,7 +62,8 @@ class Discovery(BrowserCase):
 
     def test_static_accessibility(self):
         p = self.page
-        for path in sorted(Path("preview/pages").glob("*.html")):
+        pages = Path(os.environ.get("TEST_SITE", "dist")) / "pages"
+        for path in sorted(pages.glob("*.html")):
             p.goto(self.base + "pages/" + path.name)
             self.assertTrue(p.title())
             self.assertEqual(p.locator("main h1").count(), 1)
@@ -61,9 +76,9 @@ class Discovery(BrowserCase):
             p.keyboard.press("Tab")
             self.assertEqual(p.evaluate("document.activeElement.className"), "skip")
             p.keyboard.press("Enter")
-            self.assertTrue(p.url.endswith("#text"))
+            p.wait_for_url("**#text")
 
 
 if __name__ == "__main__":
-    os.environ["TEST_SITE"] = "preview"
+    os.environ.setdefault("TEST_SITE", "preview")
     unittest.main(verbosity=2)
