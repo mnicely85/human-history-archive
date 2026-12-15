@@ -11,7 +11,8 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 
 from import_book import RASTER, TAGS
-from templates import SITE, book, link, listings, page, story
+from seo import NAME, SITE, book_metadata, crawl_files, metadata, public_build
+from templates import book, link, listings, page, story
 from validate import (
     COMPLETE,
     CONTENT,
@@ -124,12 +125,14 @@ def assemble(dest, preview):
     ):
         shutil.copyfile(ROOT / file, dest / file)
     home = dest / "index.html"
-    metadata = '<meta name="robots" content="noindex,nofollow">' if preview else f'<link rel="canonical" href="{SITE}/">'
-    metadata += f'''<meta property="og:title" content="The Human History Archive">
-<meta property="og:description" content="History, told by those who lived it. Read firsthand accounts for free.">
-<meta property="og:url" content="{SITE}/"><meta property="og:type" content="website">
-<script type="application/ld+json">{{"@context":"https://schema.org","@type":"WebSite","name":"The Human History Archive","url":"{SITE}/"}}</script>'''
-    home.write_text(home.read_text().replace("</head>",metadata+"</head>"))
+    public = public_build(preview)
+    site = metadata({
+        "@context": "https://schema.org", "@type": "WebSite", "name": NAME,
+        "description": "History, told by those who lived it. Read firsthand accounts for free.",
+        "url": SITE + "/",
+    }, public)
+    home.write_text(home.read_text().replace("</head>", site + "</head>"))
+    chapters = []
     # Existing archive material keeps its URLs and its unresolved notices.
     # New catalogue entries and calendar data need an explicit sign-off.
     baseline = read("legacy-ids")
@@ -258,6 +261,7 @@ def assemble(dest, preview):
             out = target / safe(name)
             out.parent.mkdir(parents=True, exist_ok=True)
             shutil.copyfile(folder / name, out)
+        chapters.extend(book_metadata(dest, ed, public))
 
     evidence = {}
     for key, item in unique(read("calendar")).items():
@@ -422,6 +426,12 @@ def assemble(dest, preview):
                     members=sorted(rows, key=lambda x: x.get("published") or "", reverse=True),
                 )
             )
+    # Provide ordinary crawlable links even before discovery.js runs.
+    directory = " · ".join(link(hub["url"], hub["title"]) for hub in hubs)
+    home.write_text(home.read_text().replace(
+        '<footer class="footer">',
+        '<footer class="footer"><nav aria-label="Reading collections">' + directory + '</nav>',
+    ))
     nav = " ".join(link(hub["id"] + ".html", hub["title"]) for hub in hubs)
     nav += " " + link("../index.html#archive", "Archive")
     nav += " " + link("shelf.html", "My shelf") + " " + link("about.html", "About")
@@ -431,9 +441,9 @@ def assemble(dest, preview):
     ]:
         entry = dict(id=key,title=title,url="pages/"+key+".html",schema=schema,kind="Archive",
                      summary=title+" · The Human History Archive")
-        (dest / entry["url"]).write_text(page(entry,body,nav,preview))
+        (dest / entry["url"]).write_text(page(entry,body,nav,not public))
     for hub in hubs:
-        (dest / hub["url"]).write_text(page(hub, listings(hub["members"]), nav, preview))
+        (dest / hub["url"]).write_text(page(hub, listings(hub["members"]), nav, not public))
     for row in all_items.values():
         body = book(row) if row["kind"] == "Book" else story(row, citations, images, editions)
         related = []
@@ -458,7 +468,7 @@ def assemble(dest, preview):
                 + "".join("<p>" + a + "</p>" for a in links)
                 + "</aside>"
             )
-        (dest / row["url"]).write_text(page(row, body, nav, preview))
+        (dest / row["url"]).write_text(page(row, body, nav, not public))
 
     summaries = [
         {
@@ -523,10 +533,7 @@ def assemble(dest, preview):
         },
     )
     paths = ["", "pages/about.html"] + [x["url"] for x in [*hubs, *all_items.values()] if x.get("status") != "review"]
-    sitemap = ET.Element("urlset", xmlns="http://www.sitemaps.org/schemas/sitemap/0.9")
-    for path in paths:
-        ET.SubElement(ET.SubElement(sitemap, "url"), "loc").text = SITE + "/" + path
-    ET.ElementTree(sitemap).write(dest / "sitemap.xml", encoding="utf-8", xml_declaration=True)
+    crawl_files(dest, paths + chapters, public)
     check_links(dest)
     return counts
 

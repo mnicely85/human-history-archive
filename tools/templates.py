@@ -1,15 +1,10 @@
 """HTML for static, independently addressable library items."""
 
-import os
-import json
 import re
 import xml.etree.ElementTree as ET
 from html import escape as h
 
-SITE = os.environ.get("ARCHIVE_URL", "https://profound-fudge-383fc8.netlify.app").rstrip("/")
-if not re.fullmatch(r"https://[A-Za-z0-9.-]+", SITE):
-    raise ValueError("ARCHIVE_URL must be an HTTPS origin")
-NAME = "The Human History Archive"
+from seo import NAME, SITE, metadata
 
 
 def link(path, label):
@@ -40,15 +35,10 @@ def page(item, body, nav, preview):
         schema["isBasedOn"] = item["source"]
     if item.get("published"):
         schema.update(datePublished=item["published"], dateModified=item["revised"])
-    extra = (
-        '<meta name="robots" content="noindex,nofollow">'
-        if preview or item["id"] == "shelf"
-        else f'<link rel="canonical" href="{canonical}">'
-    )
     if item.get("socialImage"):
         schema["image"] = SITE + "/" + item["socialImage"]
-        extra += f'<meta property="og:image" content="{h(schema["image"])}">'
-    structured = json.dumps(schema, ensure_ascii=False).replace("<", "\\u003c")
+    public = not preview and item["id"] != "shelf" and item.get("status") != "review"
+    extra = metadata(schema, public, "article" if item["schema"] == "Article" else "website")
     label = " · Review copy" if item.get("status") == "review" else ""
     reader = ""
     if item["kind"] in ("Article", "Document", "Book"):
@@ -59,11 +49,7 @@ def page(item, body, nav, preview):
 <link rel="icon" href="../archive-icon.svg">
 <title>{title} | {NAME}</title>
 <meta name="description" content="{summary}">
-<meta name="twitter:card" content="summary"><meta property="og:site_name" content="{NAME}">
-<meta property="og:title" content="{title}"><meta property="og:description" content="{summary}">
-<meta property="og:type" content="{"article" if item["schema"] == "Article" else "website"}">
-<meta property="og:url" content="{canonical}">{extra}
-<script type="application/ld+json">{structured}</script>
+{extra}
 <link rel="stylesheet" href="../publishing.css"><script defer src="../reading.js"></script>
 </head><body class="edition"{reader}>
 <a class="skip" href="#text">Skip to text</a>

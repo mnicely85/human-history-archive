@@ -66,6 +66,23 @@ The headings are editorial. Passages retain the voices and grammatical persons o
 ## Preservation, discovery and limitations
 
 - Babur’s 1494 start and the 1937 Nanjing event now use date-specific timeline periods. The catalogue records span broader periods and retain their original classifications. The two John Boston records still share an exhibit link without a conclusive item identifier. Both remain flagged. No unsupported map locations were restored.
-- Set the Netlify build variable `ARCHIVE_URL` to the HTTPS origin when a domain is chosen. Generated canonical links, JSON-LD, social URLs and the production sitemap follow it. Legacy files remain byte-preserved. The sitemap indexes edition landing pages, public readings and About. My shelf stays out of indexing.
+- The custom domain is [humanhistoryarchive.com](https://humanhistoryarchive.com/). The production build generates canonical links, JSON-LD, sharing metadata, robots.txt and the sitemap from the origin in tools/seo.py. The previous ARCHIVE_URL setting no longer applies. Metadata is inserted into generated copies only. The source books remain unchanged.
 - New volumes are single HTML pages. The largest Polo pages are several megabytes and may take longer on older phones. Search covers metadata, summaries and existing indexed excerpts. No claim of full-text indexing or physical Safari certification is made.
 - Run `sh tools/check.sh` from a full checkout. It builds both sites, checks editorial gates, citations, links and original assets, exercises keyboard and touch journeys and sweeps every page at 320, 390 and 1280 pixels. Browser journeys also include 375 and 768 pixels.
+
+
+## Custom domain and Search Console
+
+The production sitemap is [https://humanhistoryarchive.com/sitemap.xml](https://humanhistoryarchive.com/sitemap.xml). It contains the homepage, About, three collections, seven book editions, both approved Pepys readings and 84 book sections. These are 98 discoverable URLs. Google decides which to index. Alternate contents pages point to their edition as canonical. My shelf, image wrappers, publication navigation files and licence-only sections stay out of the sitemap.
+
+The production build generates forced 301 rules for the HTTP and HTTPS forms of profound-fudge-383fc8.netlify.app. Netlify passes the wildcard path to the custom domain and normally forwards query parameters. Keep the old hostname attached to this Netlify site. The explicit HTML paths in existing links are retained.
+
+The normal build on Netlify deploy previews and branch deployments keeps the release gate in force. Only an explicit private review build includes review material. Nonproduction builds omit the sitemap and legacy redirects. They use both page-level noindex and Netlify X-Robots-Tag headers. Their robots.txt permits fetching so crawlers can see noindex. Indexing controls are not access controls. Never deploy the review folder publicly. The public GitHub repository is outside the website’s indexing policy.
+
+### After an approved production deployment
+
+1. Check that /robots.txt and /sitemap.xml return HTTP 200 from the new origin and show the custom domain.
+2. Verify an old Netlify deep link such as /pages/fire-and-household.html redirects permanently to the same path. Verify the target returns HTTP 200 with its own canonical and no noindex response header. Check one XHTML section and the approved letter as well.
+3. In Google Search Console select humanhistoryarchive.com and open **Sitemaps**.
+4. Submit the full sitemap URL above. If Google already displays the site prefix, enter only `sitemap.xml`.
+5. Check the sitemap status and use URL Inspection on a representative book and article. Investigate redirects, fetch errors or a different selected canonical before requesting further indexing.
