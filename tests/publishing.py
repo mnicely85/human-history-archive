@@ -90,7 +90,10 @@ class Safeguards(TestCase):
                 for name in ("fire-and-household", "pepys-to-coventry"):
                     page = output / f"pages/{name}.html"
                     self.assertEqual(page.exists(), preview)
-                    self.assertNotIn(name, (output / "sitemap.xml").read_text())
+                    if preview:
+                        self.assertFalse((output / "sitemap.xml").exists())
+                    else:
+                        self.assertNotIn(name, (output / "sitemap.xml").read_text())
                     for index in ("data.js", "search.json"):
                         self.assertEqual(name in (output / "pages" / index).read_text(), preview)
                     if preview:
@@ -106,7 +109,8 @@ class Safeguards(TestCase):
                 self.assertEqual("noindex" in html, folder == "preview")
                 self.assertNotIn("Review copy", html)
                 self.assertNotIn("Independent review pending", html)
-                self.assertIn(url, (Path(folder) / "sitemap.xml").read_text())
+                if folder == "dist":
+                    self.assertIn(url, (Path(folder) / "sitemap.xml").read_text())
                 self.assertIn(url, (Path(folder) / "pages/search.json").read_text())
             counts = json.loads(Path(folder + "/pages/statistics.json").read_text())
             self.assertEqual(
@@ -210,7 +214,14 @@ class Safeguards(TestCase):
         for opf in Path(".").glob("*/content.opf"):
             for path in opf.parent.iterdir():
                 if path.is_file():
-                    self.assertEqual(path.read_bytes(), (Path("dist") / path).read_bytes(), path)
+                    for folder in ("dist", "preview"):
+                        output = (Path(folder) / path).read_bytes()
+                        if path.suffix in (".html", ".xhtml"):
+                            head, sep, body = output.partition(b"<body")
+                            head, count = re.subn(b"<!--archive-seo-->.*?<!--/archive-seo-->", b"", head, flags=re.S)
+                            self.assertEqual(count, 1)
+                            output = head + sep + body
+                        self.assertEqual(path.read_bytes(), output, path)
 
     def test_quotations(self):
         c = unique(read("citations"))["diary-04"]
