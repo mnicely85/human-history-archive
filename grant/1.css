@@ -1,0 +1,68 @@
+body {
+    text-align: justify
+    }
+@media screen {
+    body {
+        margin-left: 10%;
+        margin-right: 10%
+        }
+    }
+.pagedjs_page_content > div {
+    margin-left: 10%;
+    margin-right: 10%
+    }
+p {
+    text-indent: 1em;
+    margin-top: 0.25em;
+    margin-bottom: 0.25em
+    }
+h1, h2, h3, h4, h5, h6, .h3 {
+    text-align: center;
+    margin-left: 15%;
+    margin-right: 15%
+    }
+hr {
+    width: 50%;
+    text-align: center
+    }
+blockquote {
+    font-size: 97%;
+    font-style: italic;
+    margin-left: 10%;
+    margin-right: 10%
+    }
+pre {
+    font-style: italic;
+    font-size: 90%;
+    margin-left: 10%
+    }
+div.fig {
+    display: block;
+    margin: 0 auto;
+    text-align: center;
+    margin-top: 1em;
+    margin-bottom: 1em
+    }
+a:link {
+    color: blue;
+    text-decoration: none
+    }
+a:visited {
+    color: blue;
+    text-decoration: none
+    }
+a:hover {
+    color: red
+    }
+.h3 {
+    font-size: 1.17em;
+    margin-top: 1em;
+    margin-bottom: 1em
+    }
+body {
+    background: initial;
+    color: initial
+    }
+a[href] {
+    text-decoration: underline
+    }

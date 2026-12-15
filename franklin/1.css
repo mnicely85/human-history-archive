@@ -1,0 +1,380 @@
+@media screen {
+    body {
+        margin-left: 10%;
+        margin-right: 10%
+        }
+    }
+.pagedjs_page_content > div {
+    margin-left: 10%;
+    margin-right: 10%
+    }
+p {
+    margin-top: 0.75em;
+    text-align: justify;
+    margin-bottom: 0.75em
+    }
+p.new {
+    margin-left: 1em;
+    text-align: justify;
+    vertical-align: top;
+    text-indent: -1em;
+    margin-top: 0;
+    margin-bottom: 0;
+    font-size: 0.95em
+    }
+p.new3 {
+    margin-left: 1em;
+    text-align: justify;
+    vertical-align: top;
+    margin-top: 0;
+    margin-bottom: 0;
+    font-size: 0.85em
+    }
+p.new2 {
+    font-size: 0.9em;
+    text-align: right;
+    vertical-align: top;
+    margin-left: 1em;
+    text-indent: -1em;
+    margin-top: 0;
+    margin-bottom: 0
+    }
+p.new1 {
+    margin-left: 5%;
+    text-align: left;
+    vertical-align: top;
+    margin-top: 0;
+    margin-bottom: 0
+    }
+p.one {
+    text-indent: 1em;
+    font-size: 0.95em
+    }
+p.two {
+    margin-left: 5%;
+    margin-right: 5%;
+    text-indent: 1em;
+    text-align: justify
+    }
+p.two_small {
+    font-size: 0.85em;
+    margin-left: 5%;
+    margin-right: 5%;
+    text-indent: 1em;
+    text-align: justify
+    }
+p.three {
+    margin-left: 30%
+    }
+p.four {
+    text-align: justify;
+    font-size: 90%;
+    text-indent: 0
+    }
+p.right {
+    text-align: right;
+    margin-right: 1em
+    }
+h1, h2, h3, h4, h5, h6 {
+    text-align: center;
+    clear: both
+    }
+hr {
+    width: 33%;
+    margin-top: 2em;
+    margin-bottom: 2em;
+    margin-left: auto;
+    margin-right: auto;
+    clear: both
+    }
+img {
+    border: 0
+    }
+table {
+    margin-left: auto;
+    margin-right: auto
+    }
+table.one {
+    margin-left: 20%;
+    margin-right: auto
+    }
+table.inline {
+    margin-left: 0;
+    margin-right: 0;
+    display: inline;
+    width: 100%;
+    border: 0
+    }
+td.cell_lt {
+    vertical-align: top;
+    width: 15%;
+    text-align: right
+    }
+td.cell_mid {
+    vertical-align: top;
+    width: 75%;
+    text-align: left
+    }
+td.cell_rt {
+    vertical-align: bottom;
+    width: 5%;
+    text-align: right
+    }
+td.cell_lt1 {
+    vertical-align: top;
+    width: 90%
+    }
+td.cell_empty {
+    width: 16%
+    }
+td.cell_lt10 {
+    vertical-align: top;
+    width: 74%
+    }
+td.cell_lt1 {
+    vertical-align: top;
+    width: 90%
+    }
+td.cell_lt1a {
+    vertical-align: top;
+    width: 10%;
+    text-align: left
+    }
+td.cell_lt0 {
+    vertical-align: top;
+    width: 10%;
+    text-align: right
+    }
+td.cell_mid0 {
+    vertical-align: top;
+    width: 85%;
+    text-align: left
+    }
+td.cell_rt0 {
+    vertical-align: bottom;
+    width: 5%;
+    text-align: right
+    }
+td.cell_ltc8 {
+    vertical-align: middle;
+    width: 12.5%;
+    text-align: center
+    }
+td.cell_para1 {
+    width: 47%;
+    text-align: center
+    }
+td.cell_para2 {
+    width: 2%;
+    text-align: center
+    }
+td.cell_para3 {
+    width: 2%;
+    text-align: center
+    }
+td.cell_para4 {
+    width: 47%;
+    text-align: left
+    }
+td.cell_si {
+    vertical-align: top;
+    width: 50%;
+    text-align: left
+    }
+td.cell_poor {
+    vertical-align: top;
+    width: 50%;
+    text-align: center
+    }
+.blockquot {
+    margin-left: 10%;
+    margin-right: 10%;
+    text-align: justify;
+    font-size: 0.85em
+    }
+.pagenum {
+    font-size: smaller;
+    text-align: right
+    }
+.bb {
+    border-bottom: solid 2px
+    }
+.bl {
+    border-left: solid 2px
+    }
+.bt {
+    border-top: solid 2px
+    }
+.br {
+    border-right: solid 2px
+    }
+.bbox {
+    border: solid 2px
+    }
+.center {
+    text-align: center
+    }
+.center_small {
+    text-align: center;
+    font-size: 0.75em
+    }
+.center_small2 {
+    text-align: center;
+    font-size: 90%
+    }
+.center_medium1 {
+    text-align: center;
+    font-size: 1em
+    }
+.center_medium {
+    text-align: center;
+    font-size: 1.25em
+    }
+.center_big {
+    text-align: center;
+    font-size: 1.4em
+    }
+.center_caption {
+    margin-top: 0.75em;
+    text-align: center;
+    margin-left: 10%;
+    margin-right: 10%;
+    font-size: 90%
+    }
+.smcap {
+    font-variant: small-caps
+    }
+.smcap2 {
+    font-variant: small-caps;
+    font-size: 90%
+    }
+.smcapi {
+    font-variant: small-caps;
+    font-weight: bold;
+    display: inline
+    }
+img.floatLeft {
+    float: left;
+    height: 4.5em;
+    margin-right: 0.2em
+    }
+img.float {
+    float: left
+    }
+img.border {
+    border: 3px;
+    border: solid;
+    border-color: gray
+    }
+.figcenter {
+    margin: auto;
+    text-align: center
+    }
+.figleft {
+    float: left;
+    clear: left;
+    margin-left: 0;
+    margin-bottom: 0;
+    margin-top: 0;
+    margin-right: 0.3em;
+    padding: 0;
+    text-align: center
+    }
+.figright {
+    float: right;
+    clear: right;
+    margin-left: 1em;
+    margin-bottom: 1em;
+    margin-top: 0;
+    margin-right: 0;
+    padding: 0;
+    text-align: center
+    }
+.footnotes {
+    border: dashed 1px
+    }
+.footnote {
+    margin-left: 10%;
+    margin-right: 10%;
+    font-size: 90%
+    }
+.footnote .label {
+    text-align: right;
+    text-decoration: none;
+    font-size: 90%
+    }
+.fnanchor {
+    vertical-align: super;
+    font-size: 90%
+    }
+div.poem {
+    text-align: left;
+    margin-left: 5%;
+    width: 90%;
+    font-size: 90%
+    }
+div.poem2 {
+    text-align: left;
+    margin-left: 5%;
+    width: 90%;
+    font-size: 1em
+    }
+.poem h4 {
+    text-align: left;
+    margin-left: 5em;
+    text-decoration: none
+    }
+.poem .stanza {
+    margin-top: 1em
+    }
+.stanza div {
+    line-height: 1.5em;
+    margin-left: 2em;
+    text-indent: -1.5em
+    }
+.poem span {
+    display: block;
+    margin: 0;
+    padding-left: 3em;
+    text-indent: -3em
+    }
+.poem .i0 {
+    display: block;
+    margin-left: 1em
+    }
+.poem .i0b {
+    display: block;
+    margin-left: 1.5em
+    }
+.poem .i2 {
+    display: block;
+    margin-left: 4em
+    }
+.poem .i2b {
+    display: block;
+    margin-left: 5em
+    }
+.poem2 .i2 {
+    display: block;
+    margin-left: 4em
+    }
+.poem2 .i2b {
+    display: block;
+    margin-left: 5em
+    }
+.poem .i2a {
+    display: block;
+    margin-left: 4.5em
+    }
+.poem .i4 {
+    display: block;
+    margin-left: 6em;
+    font-size: 1em
+    }
+body {
+    background: initial;
+    color: initial
+    }
+a[href] {
+    text-decoration: underline
+    }

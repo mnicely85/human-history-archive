@@ -1,0 +1,334 @@
+<?xml version='1.0' encoding='UTF-8'?>
+
+<package xmlns:opf="http://www.idpf.org/2007/opf" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:dcterms="http://purl.org/dc/terms/" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns="http://www.idpf.org/2007/opf" version="3.0" unique-identifier="id" xml:lang="en">
+  <metadata>
+    <dc:rights>Public domain in the USA.</dc:rights>
+    <dc:identifier id="id">http://www.gutenberg.org/4367</dc:identifier>
+    <dc:creator id="author_0">Ulysses S. Grant</dc:creator>
+    <meta property="file-as" refines="#author_0">Grant, Ulysses S. (Ulysses Simpson)</meta>
+    <meta property="role" refines="#author_0" scheme="marc:relators">aut</meta>
+    <dc:title>Personal Memoirs of U. S. Grant, Complete</dc:title>
+    <dc:language>en</dc:language>
+    <dc:subject>Generals -- United States -- Biography</dc:subject>
+    <dc:subject>Grant, Ulysses S. (Ulysses Simpson), 1822-1885</dc:subject>
+    <dc:subject>United States -- History -- Civil War, 1861-1865 -- Campaigns</dc:subject>
+    <dc:subject>Mexican War, 1846-1848 -- Personal narratives</dc:subject>
+    <dc:subject>Presidents -- United States -- Biography</dc:subject>
+    <dc:subject>United States. Army -- Biography</dc:subject>
+    <dc:date>2004-06-01</dc:date>
+    <meta property="dcterms:modified">2026-11-02T15:24:52Z</meta>
+    <dc:source>https://www.gutenberg.org/files/4367/4367-h/4367-h.htm</dc:source>
+    <meta property="schema:accessMode">textual</meta>
+    <meta property="schema:accessibilityFeature">readingOrder</meta>
+    <meta property="schema:accessibilityHazard">none</meta>
+    <meta property="schema:accessModeSufficient">textual,visual</meta>
+    <meta property="schema:accessibilitySummary">This publication may not have complete alternative text descriptions.</meta>
+    <meta name="cover" content="id-3550107502086635000"/>
+  </metadata>
+  <manifest>
+    <!--Image: 988 x 1404 size=254077 q=70-->
+    <item href="1297926304808930041_cover.jpg" id="id-3550107502086635000" media-type="image/jpeg" properties="cover-image"/>
+    <!--Image: 637 x 1477 size=120635 -->
+    <item href="1297926304808930041_spines.jpg" id="img_images_spines.jpg" media-type="image/jpeg"/>
+    <!--Image: 685 x 935 size=66984 -->
+    <item href="1297926304808930041_frontpiece.jpg" id="img_images_frontpiece.jpg" media-type="image/jpeg"/>
+    <!--Image: 617 x 977 size=22287 -->
+    <item href="1297926304808930041_titlepage.jpg" id="img_images_titlepage.jpg" media-type="image/jpeg"/>
+    <!--Image: 671 x 533 size=21143 -->
+    <item href="1297926304808930041_dedication.jpg" id="img_images_dedication.jpg" media-type="image/jpeg"/>
+    <!--Image: 641 x 867 size=44541 -->
+    <item href="1297926304808930041_firstpage.jpg" id="img_images_firstpage.jpg" media-type="image/jpeg"/>
+    <!--Image: 1055 x 759 size=117050 -->
+    <item href="1297926304808930041_birthplace.jpg" id="img_images_birthplace.jpg" media-type="image/jpeg"/>
+    <!--Image: 72 x 23 size=1472 -->
+    <item href="1297926304808930041_enlarge.jpg" id="img_images_enlarge.jpg" media-type="image/jpeg"/>
+    <!--Image: 1440 x 2265 size=245096 q=50-->
+    <item href="1297926304808930041_p114.jpg" id="img_images_p114.jpg" media-type="image/jpeg"/>
+    <!--Image: 685 x 1121 size=142651 -->
+    <item href="1297926304808930041_p160.jpg" id="img_images_p160.jpg" media-type="image/jpeg"/>
+    <!--Image: 789 x 641 size=46756 -->
+    <item href="1297926304808930041_p275.jpg" id="img_images_p275.jpg" media-type="image/jpeg"/>
+    <!--Image: 879 x 647 size=62716 -->
+    <item href="1297926304808930041_p289.jpg" id="img_images_p289.jpg" media-type="image/jpeg"/>
+    <!--Image: 581 x 955 size=59481 -->
+    <item href="1297926304808930041_p297.jpg" id="img_images_p297.jpg" media-type="image/jpeg"/>
+    <!--Image: 901 x 1047 size=78068 -->
+    <item href="1297926304808930041_p313a.jpg" id="img_images_p313a.jpg" media-type="image/jpeg"/>
+    <!--Image: 1057 x 961 size=70352 -->
+    <item href="1297926304808930041_p313b.jpg" id="img_images_p313b.jpg" media-type="image/jpeg"/>
+    <!--Image: 909 x 939 size=58996 -->
+    <item href="1297926304808930041_p313c.jpg" id="img_images_p313c.jpg" media-type="image/jpeg"/>
+    <!--Image: 1121 x 689 size=95019 -->
+    <item href="1297926304808930041_p341.jpg" id="img_images_p341.jpg" media-type="image/jpeg"/>
+    <!--Image: 577 x 961 size=99833 -->
+    <item href="1297926304808930041_p375.jpg" id="img_images_p375.jpg" media-type="image/jpeg"/>
+    <!--Image: 949 x 573 size=55233 -->
+    <item href="1297926304808930041_p409.jpg" id="img_images_p409.jpg" media-type="image/jpeg"/>
+    <!--Image: 1171 x 699 size=118984 -->
+    <item href="1297926304808930041_p467.jpg" id="img_images_p467.jpg" media-type="image/jpeg"/>
+    <!--Image: 927 x 551 size=71406 -->
+    <item href="1297926304808930041_p479.jpg" id="img_images_p479.jpg" media-type="image/jpeg"/>
+    <!--Image: 899 x 589 size=78994 -->
+    <item href="1297926304808930041_p502.jpg" id="img_images_p502.jpg" media-type="image/jpeg"/>
+    <!--Image: 945 x 567 size=49020 -->
+    <item href="1297926304808930041_p514.jpg" id="img_images_p514.jpg" media-type="image/jpeg"/>
+    <!--Image: 679 x 733 size=53289 -->
+    <item href="1297926304808930041_p525.jpg" id="img_images_p525.jpg" media-type="image/jpeg"/>
+    <!--Image: 663 x 1155 size=142738 -->
+    <item href="1297926304808930041_p539.jpg" id="img_images_p539.jpg" media-type="image/jpeg"/>
+    <!--Image: 567 x 939 size=62594 -->
+    <item href="1297926304808930041_p550.jpg" id="img_images_p550.jpg" media-type="image/jpeg"/>
+    <!--Image: 671 x 1097 size=102304 -->
+    <item href="1297926304808930041_frontpiece2.jpg" id="img_images_frontpiece2.jpg" media-type="image/jpeg"/>
+    <!--Image: 1095 x 625 size=106293 -->
+    <item href="1297926304808930041_b023.jpg" id="img_images_b023.jpg" media-type="image/jpeg"/>
+    <!--Image: 1105 x 615 size=103993 -->
+    <item href="1297926304808930041_b033.jpg" id="img_images_b033.jpg" media-type="image/jpeg"/>
+    <!--Image: 675 x 1061 size=97587 -->
+    <item href="1297926304808930041_b065.jpg" id="img_images_b065.jpg" media-type="image/jpeg"/>
+    <!--Image: 585 x 1067 size=125630 -->
+    <item href="1297926304808930041_b111.jpg" id="img_images_b111.jpg" media-type="image/jpeg"/>
+    <!--Image: 1065 x 651 size=148191 -->
+    <item href="1297926304808930041_b149.jpg" id="img_images_b149.jpg" media-type="image/jpeg"/>
+    <!--Image: 635 x 1085 size=114842 -->
+    <item href="1297926304808930041_b161.jpg" id="img_images_b161.jpg" media-type="image/jpeg"/>
+    <!--Image: 1089 x 641 size=101649 -->
+    <item href="1297926304808930041_b173.jpg" id="img_images_b173.jpg" media-type="image/jpeg"/>
+    <!--Image: 633 x 1075 size=125714 -->
+    <item href="1297926304808930041_b179.jpg" id="img_images_b179.jpg" media-type="image/jpeg"/>
+    <!--Image: 653 x 1079 size=145888 -->
+    <item href="1297926304808930041_b189.jpg" id="img_images_b189.jpg" media-type="image/jpeg"/>
+    <!--Image: 631 x 1077 size=109623 -->
+    <item href="1297926304808930041_b209.jpg" id="img_images_b209.jpg" media-type="image/jpeg"/>
+    <!--Image: 1103 x 645 size=143751 -->
+    <item href="1297926304808930041_b219.jpg" id="img_images_b219.jpg" media-type="image/jpeg"/>
+    <!--Image: 1089 x 655 size=107561 -->
+    <item href="1297926304808930041_b247.jpg" id="img_images_b247.jpg" media-type="image/jpeg"/>
+    <!--Image: 639 x 1081 size=120735 -->
+    <item href="1297926304808930041_b257.jpg" id="img_images_b257.jpg" media-type="image/jpeg"/>
+    <!--Image: 667 x 853 size=128181 -->
+    <item href="1297926304808930041_b261.jpg" id="img_images_b261.jpg" media-type="image/jpeg"/>
+    <!--Image: 1089 x 633 size=108334 -->
+    <item href="1297926304808930041_b267.jpg" id="img_images_b267.jpg" media-type="image/jpeg"/>
+    <!--Image: 1087 x 657 size=174223 -->
+    <item href="1297926304808930041_b309.jpg" id="img_images_b309.jpg" media-type="image/jpeg"/>
+    <!--Image: 617 x 1075 size=127927 -->
+    <item href="1297926304808930041_b332.jpg" id="img_images_b332.jpg" media-type="image/jpeg"/>
+    <!--Image: 1107 x 643 size=118747 -->
+    <item href="1297926304808930041_b362.jpg" id="img_images_b362.jpg" media-type="image/jpeg"/>
+    <!--Image: 637 x 1109 size=121747 -->
+    <item href="1297926304808930041_b381.jpg" id="img_images_b381.jpg" media-type="image/jpeg"/>
+    <!--Image: 633 x 943 size=78347 -->
+    <item href="1297926304808930041_b389.jpg" id="img_images_b389.jpg" media-type="image/jpeg"/>
+    <!--Image: 1103 x 659 size=153198 -->
+    <item href="1297926304808930041_b407.jpg" id="img_images_b407.jpg" media-type="image/jpeg"/>
+    <!--Image: 1087 x 659 size=176035 -->
+    <item href="1297926304808930041_b441.jpg" id="img_images_b441.jpg" media-type="image/jpeg"/>
+    <!--Image: 1101 x 663 size=136389 -->
+    <item href="1297926304808930041_b457.jpg" id="img_images_b457.jpg" media-type="image/jpeg"/>
+    <!--Image: 1089 x 653 size=148266 -->
+    <item href="1297926304808930041_b471.jpg" id="img_images_b471.jpg" media-type="image/jpeg"/>
+    <!--Image: 1081 x 647 size=122184 -->
+    <item href="1297926304808930041_b475.jpg" id="img_images_b475.jpg" media-type="image/jpeg"/>
+    <!--Image: 659 x 1069 size=127232 -->
+    <item href="1297926304808930041_b487.jpg" id="img_images_b487.jpg" media-type="image/jpeg"/>
+    <!--Image: 791 x 669 size=63018 -->
+    <item href="1297926304808930041_b489.jpg" id="img_images_b489.jpg" media-type="image/jpeg"/>
+    <!--Image: 981 x 1273 size=109578 -->
+    <item href="1297926304808930041_b497a.jpg" id="img_images_b497a.jpg" media-type="image/jpeg"/>
+    <!--Image: 993 x 1273 size=128130 -->
+    <item href="1297926304808930041_b497b.jpg" id="img_images_b497b.jpg" media-type="image/jpeg"/>
+    <!--Image: 901 x 647 size=100473 -->
+    <item href="1297926304808930041_b520.jpg" id="img_images_b520.jpg" media-type="image/jpeg"/>
+    <!--Image: 1303 x 905 size=220765 -->
+    <item href="1297926304808930041_b632.jpg" id="img_images_b632.jpg" media-type="image/jpeg"/>
+    <!--Image: 961 x 1449 size=188786 -->
+    <item href="1297926304808930041_backcover1.jpg" id="img_images_backcover1.jpg" media-type="image/jpeg"/>
+    <item href="pgepub.css" id="item1" media-type="text/css"/>
+    <item href="0.css" id="item2" media-type="text/css"/>
+    <item href="1.css" id="item3" media-type="text/css"/>
+    <item href="2.css" id="item4" media-type="text/css"/>
+    <item href="3.css" id="item5" media-type="text/css"/>
+    <item href="4.css" id="item6" media-type="text/css"/>
+    <item href="5.css" id="item7" media-type="text/css"/>
+    <item href="6.css" id="item8" media-type="text/css"/>
+    <item href="7.css" id="item9" media-type="text/css"/>
+    <item href="8.css" id="item10" media-type="text/css"/>
+    <item href="9.css" id="item11" media-type="text/css"/>
+    <item href="10.css" id="item12" media-type="text/css"/>
+    <item href="11.css" id="item13" media-type="text/css"/>
+    <item href="12.css" id="item14" media-type="text/css"/>
+    <item href="13.css" id="item15" media-type="text/css"/>
+    <item href="14.css" id="item16" media-type="text/css"/>
+    <item href="15.css" id="item17" media-type="text/css"/>
+    <item href="16.css" id="item18" media-type="text/css"/>
+    <item href="17.css" id="item19" media-type="text/css"/>
+    <item href="18.css" id="item20" media-type="text/css"/>
+    <item href="19.css" id="item21" media-type="text/css"/>
+    <item href="20.css" id="item22" media-type="text/css"/>
+    <item href="21.css" id="item23" media-type="text/css"/>
+    <item href="22.css" id="item24" media-type="text/css"/>
+    <item href="23.css" id="item25" media-type="text/css"/>
+    <item href="24.css" id="item26" media-type="text/css"/>
+    <item href="25.css" id="item27" media-type="text/css"/>
+    <item href="26.css" id="item28" media-type="text/css"/>
+    <item href="27.css" id="item29" media-type="text/css"/>
+    <item href="28.css" id="item30" media-type="text/css"/>
+    <item href="29.css" id="item31" media-type="text/css"/>
+    <item href="30.css" id="item32" media-type="text/css"/>
+    <item href="31.css" id="item33" media-type="text/css"/>
+    <item href="32.css" id="item34" media-type="text/css"/>
+    <item href="33.css" id="item35" media-type="text/css"/>
+    <item href="34.css" id="item36" media-type="text/css"/>
+    <item href="35.css" id="item37" media-type="text/css"/>
+    <item href="36.css" id="item38" media-type="text/css"/>
+    <item href="37.css" id="item39" media-type="text/css"/>
+    <!--Chunk: size=175674 Split on div-->
+    <item href="8598460694089293322_4367-h-0.htm.xhtml" id="pg-header" media-type="application/xhtml+xml"/>
+    <!--Chunk: size=220556 Split on h2-->
+    <item href="8598460694089293322_4367-h-1.htm.xhtml" id="item40" media-type="application/xhtml+xml"/>
+    <!--Chunk: size=154831 Split on div-->
+    <item href="8598460694089293322_4367-h-2.htm.xhtml" id="item41" media-type="application/xhtml+xml"/>
+    <!--Chunk: size=185973 Split on div-->
+    <item href="8598460694089293322_4367-h-3.htm.xhtml" id="item42" media-type="application/xhtml+xml"/>
+    <!--Chunk: size=189658 Split on div-->
+    <item href="8598460694089293322_4367-h-4.htm.xhtml" id="item43" media-type="application/xhtml+xml"/>
+    <!--Chunk: size=159946 Split on div-->
+    <item href="8598460694089293322_4367-h-5.htm.xhtml" id="item44" media-type="application/xhtml+xml"/>
+    <!--Chunk: size=191064 Split on div-->
+    <item href="8598460694089293322_4367-h-6.htm.xhtml" id="item45" media-type="application/xhtml+xml"/>
+    <!--Chunk: size=190751 Split on div-->
+    <item href="8598460694089293322_4367-h-7.htm.xhtml" id="item46" media-type="application/xhtml+xml"/>
+    <!--Chunk: size=246508 Split on p-->
+    <item href="8598460694089293322_4367-h-8.htm.xhtml" id="item47" media-type="application/xhtml+xml"/>
+    <!--Chunk: size=140255 Split on footer-->
+    <item href="8598460694089293322_4367-h-9.htm.xhtml" id="item48" media-type="application/xhtml+xml"/>
+    <!--Chunk: size=19633-->
+    <item href="8598460694089293322_4367-h-10.htm.xhtml" id="pg-footer" media-type="application/xhtml+xml"/>
+    <!--Chunk: size=375-->
+    <item href="1297926304808930041_birthplace.jpg.id-2052675491357801068.wrap-0.html.xhtml" id="item49" media-type="application/xhtml+xml"/>
+    <!--Chunk: size=369-->
+    <item href="1297926304808930041_p275.jpg.id-6315447734340613852.wrap-0.html.xhtml" id="item50" media-type="application/xhtml+xml"/>
+    <!--Chunk: size=369-->
+    <item href="1297926304808930041_p289.jpg.id-3196959544128438420.wrap-0.html.xhtml" id="item51" media-type="application/xhtml+xml"/>
+    <!--Chunk: size=370-->
+    <item href="1297926304808930041_p313a.jpg.id-1916027596199238492.wrap-0.html.xhtml" id="item52" media-type="application/xhtml+xml"/>
+    <!--Chunk: size=370-->
+    <item href="1297926304808930041_p313b.jpg.id-3286509189013122974.wrap-0.html.xhtml" id="item53" media-type="application/xhtml+xml"/>
+    <!--Chunk: size=369-->
+    <item href="1297926304808930041_p313c.jpg.id-119580563030107789.wrap-0.html.xhtml" id="item54" media-type="application/xhtml+xml"/>
+    <!--Chunk: size=369-->
+    <item href="1297926304808930041_p341.jpg.id-2220367181576999191.wrap-0.html.xhtml" id="item55" media-type="application/xhtml+xml"/>
+    <!--Chunk: size=369-->
+    <item href="1297926304808930041_p409.jpg.id-8753677677829875474.wrap-0.html.xhtml" id="item56" media-type="application/xhtml+xml"/>
+    <!--Chunk: size=369-->
+    <item href="1297926304808930041_p467.jpg.id-8649972223120157235.wrap-0.html.xhtml" id="item57" media-type="application/xhtml+xml"/>
+    <!--Chunk: size=369-->
+    <item href="1297926304808930041_p479.jpg.id-4737500002191313735.wrap-0.html.xhtml" id="item58" media-type="application/xhtml+xml"/>
+    <!--Chunk: size=369-->
+    <item href="1297926304808930041_p502.jpg.id-1718042302880492757.wrap-0.html.xhtml" id="item59" media-type="application/xhtml+xml"/>
+    <!--Chunk: size=368-->
+    <item href="1297926304808930041_p514.jpg.id-280571495309130245.wrap-0.html.xhtml" id="item60" media-type="application/xhtml+xml"/>
+    <!--Chunk: size=368-->
+    <item href="1297926304808930041_p525.jpg.id-395445497335689170.wrap-0.html.xhtml" id="item61" media-type="application/xhtml+xml"/>
+    <!--Chunk: size=369-->
+    <item href="1297926304808930041_p539.jpg.id-4239290668642051390.wrap-0.html.xhtml" id="item62" media-type="application/xhtml+xml"/>
+    <!--Chunk: size=369-->
+    <item href="1297926304808930041_b023.jpg.id-7581358958239172353.wrap-0.html.xhtml" id="item63" media-type="application/xhtml+xml"/>
+    <!--Chunk: size=369-->
+    <item href="1297926304808930041_b033.jpg.id-8081148419299101938.wrap-0.html.xhtml" id="item64" media-type="application/xhtml+xml"/>
+    <!--Chunk: size=369-->
+    <item href="1297926304808930041_b065.jpg.id-3747907661583898106.wrap-0.html.xhtml" id="item65" media-type="application/xhtml+xml"/>
+    <!--Chunk: size=369-->
+    <item href="1297926304808930041_b149.jpg.id-7049920236401333261.wrap-0.html.xhtml" id="item66" media-type="application/xhtml+xml"/>
+    <!--Chunk: size=369-->
+    <item href="1297926304808930041_b173.jpg.id-2117482408018988972.wrap-0.html.xhtml" id="item67" media-type="application/xhtml+xml"/>
+    <!--Chunk: size=369-->
+    <item href="1297926304808930041_b219.jpg.id-6385575699492636416.wrap-0.html.xhtml" id="item68" media-type="application/xhtml+xml"/>
+    <!--Chunk: size=369-->
+    <item href="1297926304808930041_b247.jpg.id-7764931515755125796.wrap-0.html.xhtml" id="item69" media-type="application/xhtml+xml"/>
+    <!--Chunk: size=369-->
+    <item href="1297926304808930041_b261.jpg.id-2248377546101714072.wrap-0.html.xhtml" id="item70" media-type="application/xhtml+xml"/>
+    <!--Chunk: size=369-->
+    <item href="1297926304808930041_b267.jpg.id-5363028356940682769.wrap-0.html.xhtml" id="item71" media-type="application/xhtml+xml"/>
+    <!--Chunk: size=369-->
+    <item href="1297926304808930041_b309.jpg.id-4621497761041831220.wrap-0.html.xhtml" id="item72" media-type="application/xhtml+xml"/>
+    <!--Chunk: size=369-->
+    <item href="1297926304808930041_b362.jpg.id-7253348527405296231.wrap-0.html.xhtml" id="item73" media-type="application/xhtml+xml"/>
+    <!--Chunk: size=369-->
+    <item href="1297926304808930041_b407.jpg.id-2863510527845768669.wrap-0.html.xhtml" id="item74" media-type="application/xhtml+xml"/>
+    <!--Chunk: size=369-->
+    <item href="1297926304808930041_b441.jpg.id-4446638666801864263.wrap-0.html.xhtml" id="item75" media-type="application/xhtml+xml"/>
+    <!--Chunk: size=369-->
+    <item href="1297926304808930041_b457.jpg.id-8003492674159058929.wrap-0.html.xhtml" id="item76" media-type="application/xhtml+xml"/>
+    <!--Chunk: size=369-->
+    <item href="1297926304808930041_b471.jpg.id-2711047995967713406.wrap-0.html.xhtml" id="item77" media-type="application/xhtml+xml"/>
+    <!--Chunk: size=368-->
+    <item href="1297926304808930041_b475.jpg.id-981794467423535473.wrap-0.html.xhtml" id="item78" media-type="application/xhtml+xml"/>
+    <!--Chunk: size=369-->
+    <item href="1297926304808930041_b489.jpg.id-8565630123040993985.wrap-0.html.xhtml" id="item79" media-type="application/xhtml+xml"/>
+    <!--Chunk: size=370-->
+    <item href="1297926304808930041_b497a.jpg.id-5004179199735776385.wrap-0.html.xhtml" id="item80" media-type="application/xhtml+xml"/>
+    <!--Chunk: size=370-->
+    <item href="1297926304808930041_b497b.jpg.id-8687343050856808755.wrap-0.html.xhtml" id="item81" media-type="application/xhtml+xml"/>
+    <!--Chunk: size=375-->
+    <item href="1297926304808930041_birthplace.jpg.id-3293206285938740389.wrap-0.html.xhtml" id="item82" media-type="application/xhtml+xml"/>
+    <!--Chunk: size=369-->
+    <item href="1297926304808930041_b520.jpg.id-7814404225508212345.wrap-0.html.xhtml" id="item83" media-type="application/xhtml+xml"/>
+    <!--Chunk: size=369-->
+    <item href="1297926304808930041_b632.jpg.id-5993148201999890478.wrap-0.html.xhtml" id="item84" media-type="application/xhtml+xml"/>
+    <item href="toc.xhtml" id="ncx" media-type="application/xhtml+xml" properties="nav"/>
+    <item href="toc.ncx" id="ncx2" media-type="application/x-dtbncx+xml"/>
+    <item href="wrap0000.xhtml" id="coverpage-wrapper" media-type="application/xhtml+xml" properties="svg"/>
+  </manifest>
+  <spine toc="ncx2">
+    <itemref idref="coverpage-wrapper"/>
+    <itemref idref="pg-header"/>
+    <itemref idref="item40"/>
+    <itemref idref="item41"/>
+    <itemref idref="item42"/>
+    <itemref idref="item43"/>
+    <itemref idref="item44"/>
+    <itemref idref="item45"/>
+    <itemref idref="item46"/>
+    <itemref idref="item47"/>
+    <itemref idref="item48"/>
+    <itemref idref="pg-footer"/>
+    <itemref idref="item49"/>
+    <itemref idref="item50"/>
+    <itemref idref="item51"/>
+    <itemref idref="item52"/>
+    <itemref idref="item53"/>
+    <itemref idref="item54"/>
+    <itemref idref="item55"/>
+    <itemref idref="item56"/>
+    <itemref idref="item57"/>
+    <itemref idref="item58"/>
+    <itemref idref="item59"/>
+    <itemref idref="item60"/>
+    <itemref idref="item61"/>
+    <itemref idref="item62"/>
+    <itemref idref="item63"/>
+    <itemref idref="item64"/>
+    <itemref idref="item65"/>
+    <itemref idref="item66"/>
+    <itemref idref="item67"/>
+    <itemref idref="item68"/>
+    <itemref idref="item69"/>
+    <itemref idref="item70"/>
+    <itemref idref="item71"/>
+    <itemref idref="item72"/>
+    <itemref idref="item73"/>
+    <itemref idref="item74"/>
+    <itemref idref="item75"/>
+    <itemref idref="item76"/>
+    <itemref idref="item77"/>
+    <itemref idref="item78"/>
+    <itemref idref="item79"/>
+    <itemref idref="item80"/>
+    <itemref idref="item81"/>
+    <itemref idref="item82"/>
+    <itemref idref="item83"/>
+    <itemref idref="item84"/>
+  </spine>
+</package>

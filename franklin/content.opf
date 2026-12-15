@@ -1,0 +1,282 @@
+<?xml version='1.0' encoding='UTF-8'?>
+
+<package xmlns:opf="http://www.idpf.org/2007/opf" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:dcterms="http://purl.org/dc/terms/" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns="http://www.idpf.org/2007/opf" version="3.0" unique-identifier="id" xml:lang="en">
+  <metadata>
+    <dc:rights>Public domain in the USA.</dc:rights>
+    <dc:identifier id="id">http://www.gutenberg.org/20203</dc:identifier>
+    <dc:creator id="author_0">Benjamin Franklin</dc:creator>
+    <meta property="file-as" refines="#author_0">Franklin, Benjamin</meta>
+    <meta property="role" refines="#author_0" scheme="marc:relators">aut</meta>
+    <dc:contributor id="author_1">Frank Woodworth Pine</dc:contributor>
+    <meta property="file-as" refines="#author_1">Pine, Frank Woodworth</meta>
+    <meta property="role" refines="#author_1" scheme="marc:relators">edt</meta>
+    <dc:contributor id="author_2">E. Boyd Smith</dc:contributor>
+    <meta property="file-as" refines="#author_2">Smith, E. Boyd (Elmer Boyd)</meta>
+    <meta property="role" refines="#author_2" scheme="marc:relators">ill</meta>
+    <dc:title>Autobiography of Benjamin Franklin</dc:title>
+    <dc:language>en</dc:language>
+    <dc:subject>Franklin, Benjamin, 1706-1790</dc:subject>
+    <dc:subject>Statesmen -- United States -- Biography</dc:subject>
+    <dc:date>2006-12-28</dc:date>
+    <meta property="dcterms:modified">2026-11-08T23:57:23Z</meta>
+    <dc:source>https://www.gutenberg.org/files/20203/20203-h/20203-h.htm</dc:source>
+    <meta property="schema:accessMode">textual</meta>
+    <meta property="schema:accessibilityFeature">readingOrder</meta>
+    <meta property="schema:accessibilityHazard">none</meta>
+    <meta property="schema:accessModeSufficient">textual,visual</meta>
+    <meta property="schema:accessibilitySummary">This publication may not have complete alternative text descriptions.</meta>
+    <meta name="cover" content="id-2273554475896333849"/>
+  </metadata>
+  <manifest>
+    <!--Image: 315 x 500 size=16835 -->
+    <item href="6770424149265143465_imgcover.jpg" id="id-2273554475896333849" media-type="image/jpeg" properties="cover-image"/>
+    <!--Image: 353 x 517 size=55261 -->
+    <item href="6770424149265143465_img001.jpg" id="img_images_img001.jpg" media-type="image/jpeg"/>
+    <!--Image: 308 x 394 size=32856 -->
+    <item href="6770424149265143465_img002.jpg" id="img_images_img002.jpg" media-type="image/jpeg"/>
+    <!--Image: 855 x 1200 size=150081 -->
+    <item href="6770424149265143465_illus-003-red.jpg" id="id-7948678753205027229" media-type="image/jpeg"/>
+    <!--Image: 285 x 400 size=21626 -->
+    <item href="6770424149265143465_illus-003thumb.jpg" id="img_images_illus-003thumb.jpg" media-type="image/jpeg"/>
+    <!--Image: 389 x 481 size=18646 -->
+    <item href="6770424149265143465_illus-004-red.jpg" id="img_images_illus-004-red.jpg" media-type="image/jpeg"/>
+    <!--Image: 976 x 1200 size=136437 -->
+    <item href="6770424149265143465_illus-005-red.jpg" id="id-956852370641090870" media-type="image/jpeg"/>
+    <!--Image: 325 x 400 size=14800 -->
+    <item href="6770424149265143465_illus-005thumb.jpg" id="img_images_illus-005thumb.jpg" media-type="image/jpeg"/>
+    <!--Image: 754 x 400 size=27722 -->
+    <item href="6770424149265143465_signature.jpg" id="img_images_signature.jpg" media-type="image/jpeg"/>
+    <!--Image: 160 x 160 size=17077 -->
+    <item href="6770424149265143465_block-w.jpg" id="img_images_block-w.jpg" media-type="image/jpeg"/>
+    <!--Image: 801 x 1200 size=173604 -->
+    <item href="6770424149265143465_028-red.jpg" id="id-6087630495048155878" media-type="image/jpeg"/>
+    <!--Image: 196 x 300 size=14255 -->
+    <item href="6770424149265143465_028thumb.jpg" id="img_images_028thumb.jpg" media-type="image/jpeg"/>
+    <!--Image: 776 x 1200 size=183110 -->
+    <item href="6770424149265143465_029-red.jpg" id="id-517678663075808722" media-type="image/jpeg"/>
+    <!--Image: 193 x 300 size=14036 -->
+    <item href="6770424149265143465_029thumb.jpg" id="img_images_029thumb.jpg" media-type="image/jpeg"/>
+    <!--Image: 160 x 160 size=17262 -->
+    <item href="6770424149265143465_block-d.jpg" id="img_images_block-d.jpg" media-type="image/jpeg"/>
+    <!--Image: 884 x 534 size=43400 -->
+    <item href="6770424149265143465_illus-006-red.jpg" id="img_images_illus-006-red.jpg" media-type="image/jpeg"/>
+    <!--Image: 160 x 160 size=17108 -->
+    <item href="6770424149265143465_block-f.jpg" id="img_images_block-f.jpg" media-type="image/jpeg"/>
+    <!--Image: 715 x 1200 size=180050 -->
+    <item href="6770424149265143465_062-red.jpg" id="id-8040474124744617564" media-type="image/jpeg"/>
+    <!--Image: 238 x 400 size=26067 -->
+    <item href="6770424149265143465_062thumb.jpg" id="img_images_062thumb.jpg" media-type="image/jpeg"/>
+    <!--Image: 880 x 1200 size=143620 -->
+    <item href="6770424149265143465_illus-007-red.jpg" id="id-3587836790614418083" media-type="image/jpeg"/>
+    <!--Image: 293 x 400 size=20747 -->
+    <item href="6770424149265143465_illus-007thumb.jpg" id="img_images_illus-007thumb.jpg" media-type="image/jpeg"/>
+    <!--Image: 2213 x 1263 size=107964 -->
+    <item href="6770424149265143465_illus-008-red.jpg" id="img_images_illus-008-red.jpg" media-type="image/jpeg"/>
+    <!--Image: 160 x 160 size=16318 -->
+    <item href="6770424149265143465_block-m.jpg" id="img_images_block-m.jpg" media-type="image/jpeg"/>
+    <!--Image: 2068 x 1314 size=165718 -->
+    <item href="6770424149265143465_illus-009-red.jpg" id="img_images_illus-009-red.jpg" media-type="image/jpeg"/>
+    <!--Image: 760 x 1200 size=128397 -->
+    <item href="6770424149265143465_illus-010-red.jpg" id="id-5287381426466551284" media-type="image/jpeg"/>
+    <!--Image: 253 x 400 size=18591 -->
+    <item href="6770424149265143465_illus-010thumb.jpg" id="img_images_illus-010thumb.jpg" media-type="image/jpeg"/>
+    <!--Image: 160 x 160 size=17705 -->
+    <item href="6770424149265143465_block-s.jpg" id="img_images_block-s.jpg" media-type="image/jpeg"/>
+    <!--Image: 1882 x 1273 size=120877 -->
+    <item href="6770424149265143465_illus-011-red.jpg" id="img_images_illus-011-red.jpg" media-type="image/jpeg"/>
+    <!--Image: 160 x 160 size=16711 -->
+    <item href="6770424149265143465_block-k.jpg" id="img_images_block-k.jpg" media-type="image/jpeg"/>
+    <!--Image: 2244 x 1304 size=155231 -->
+    <item href="6770424149265143465_illus-012-red.jpg" id="img_images_illus-012-red.jpg" media-type="image/jpeg"/>
+    <!--Image: 160 x 160 size=15865 -->
+    <item href="6770424149265143465_block-t.jpg" id="img_images_block-t.jpg" media-type="image/jpeg"/>
+    <!--Image: 2182 x 1314 size=161489 -->
+    <item href="6770424149265143465_illus-013-red.jpg" id="img_images_illus-013-red.jpg" media-type="image/jpeg"/>
+    <!--Image: 754 x 1200 size=153150 -->
+    <item href="6770424149265143465_illus-014-red.jpg" id="id-5762725513361130975" media-type="image/jpeg"/>
+    <!--Image: 251 x 400 size=19108 -->
+    <item href="6770424149265143465_illus-014thumb.jpg" id="img_images_illus-014thumb.jpg" media-type="image/jpeg"/>
+    <!--Image: 1510 x 1180 size=92471 -->
+    <item href="6770424149265143465_illus-015-red.jpg" id="img_images_illus-015-red.jpg" media-type="image/jpeg"/>
+    <!--Image: 798 x 1200 size=131496 -->
+    <item href="6770424149265143465_illus-016-red.jpg" id="id-2463164286131962465" media-type="image/jpeg"/>
+    <!--Image: 266 x 400 size=15041 -->
+    <item href="6770424149265143465_illus-016thumb.jpg" id="img_images_illus-016thumb.jpg" media-type="image/jpeg"/>
+    <!--Image: 160 x 160 size=18028 -->
+    <item href="6770424149265143465_block-a.jpg" id="img_images_block-a.jpg" media-type="image/jpeg"/>
+    <!--Image: 564 x 507 size=16414 -->
+    <item href="6770424149265143465_illus-018-red.jpg" id="img_images_illus-018-red.jpg" media-type="image/jpeg"/>
+    <!--Image: 160 x 160 size=16796 -->
+    <item href="6770424149265143465_block-i.jpg" id="img_images_block-i.jpg" media-type="image/jpeg"/>
+    <!--Image: 20 x 151 size=1142 -->
+    <item href="6770424149265143465_para.jpg" id="img_images_para.jpg" media-type="image/jpeg"/>
+    <!--Image: 20 x 151 size=1202 -->
+    <item href="6770424149265143465_para2.jpg" id="img_images_para2.jpg" media-type="image/jpeg"/>
+    <!--Image: 20 x 86 size=1041 -->
+    <item href="6770424149265143465_para3.jpg" id="img_images_para3.jpg" media-type="image/jpeg"/>
+    <!--Image: 20 x 42 size=877 -->
+    <item href="6770424149265143465_para4l.jpg" id="img_images_para4l.jpg" media-type="image/jpeg"/>
+    <!--Image: 20 x 42 size=910 -->
+    <item href="6770424149265143465_para4.jpg" id="img_images_para4.jpg" media-type="image/jpeg"/>
+    <!--Image: 20 x 86 size=1026 -->
+    <item href="6770424149265143465_para3l.jpg" id="img_images_para3l.jpg" media-type="image/jpeg"/>
+    <!--Image: 1200 x 1035 size=79384 -->
+    <item href="6770424149265143465_illus-020-red.jpg" id="img_images_illus-020-red.jpg" media-type="image/jpeg"/>
+    <!--Image: 500 x 856 size=122143 -->
+    <item href="6770424149265143465_209-june.jpg" id="id-7001633641866785629" media-type="image/jpeg"/>
+    <!--Image: 174 x 300 size=16310 -->
+    <item href="6770424149265143465_209-junethumb.jpg" id="img_images_209-junethumb.jpg" media-type="image/jpeg"/>
+    <!--Image: 480 x 878 size=121144 -->
+    <item href="6770424149265143465_210-july.jpg" id="id-7414355759815389694" media-type="image/jpeg"/>
+    <!--Image: 163 x 300 size=14523 -->
+    <item href="6770424149265143465_210-julythumb.jpg" id="img_images_210-julythumb.jpg" media-type="image/jpeg"/>
+    <!--Image: 1303 x 1004 size=82240 -->
+    <item href="6770424149265143465_illus-021-red.jpg" id="img_images_illus-021-red.jpg" media-type="image/jpeg"/>
+    <!--Image: 1000 x 516 size=28751 -->
+    <item href="6770424149265143465_illus-022-red.jpg" id="img_images_illus-022-red.jpg" media-type="image/jpeg"/>
+    <!--Image: 1313 x 1242 size=96932 -->
+    <item href="6770424149265143465_illus-023-red.jpg" id="img_images_illus-023-red.jpg" media-type="image/jpeg"/>
+    <!--Image: 756 x 1200 size=103458 -->
+    <item href="6770424149265143465_illus-024-red.jpg" id="id-2896490409702374731" media-type="image/jpeg"/>
+    <!--Image: 252 x 400 size=13122 -->
+    <item href="6770424149265143465_illus-024thumb.jpg" id="img_images_illus-024thumb.jpg" media-type="image/jpeg"/>
+    <!--Image: 160 x 160 size=17651 -->
+    <item href="6770424149265143465_block-p.jpg" id="img_images_block-p.jpg" media-type="image/jpeg"/>
+    <!--Image: 757 x 1200 size=114279 -->
+    <item href="6770424149265143465_illus-025-red.jpg" id="id-776133218934075957" media-type="image/jpeg"/>
+    <!--Image: 252 x 400 size=16714 -->
+    <item href="6770424149265143465_illus-025thumb.jpg" id="img_images_illus-025thumb.jpg" media-type="image/jpeg"/>
+    <!--Image: 1665 x 1097 size=81006 -->
+    <item href="6770424149265143465_illus-026-red.jpg" id="img_images_illus-026-red.jpg" media-type="image/jpeg"/>
+    <!--Image: 1293 x 911 size=68408 -->
+    <item href="6770424149265143465_illus-027-red.jpg" id="img_images_illus-027-red.jpg" media-type="image/jpeg"/>
+    <!--Image: 1365 x 1169 size=78422 -->
+    <item href="6770424149265143465_illus-028-red.jpg" id="img_images_illus-028-red.jpg" media-type="image/jpeg"/>
+    <!--Image: 800 x 454 size=31385 -->
+    <item href="6770424149265143465_illus-029-red.jpg" id="img_images_illus-029-red.jpg" media-type="image/jpeg"/>
+    <!--Image: 800 x 437 size=33283 -->
+    <item href="6770424149265143465_illus-030-red.jpg" id="img_images_illus-030-red.jpg" media-type="image/jpeg"/>
+    <!--Image: 793 x 1200 size=133998 -->
+    <item href="6770424149265143465_illus-031-red.jpg" id="id-6958357072190833318" media-type="image/jpeg"/>
+    <!--Image: 264 x 400 size=20273 -->
+    <item href="6770424149265143465_illus-031thumb.jpg" id="img_images_illus-031thumb.jpg" media-type="image/jpeg"/>
+    <!--Image: 160 x 160 size=16634 -->
+    <item href="6770424149265143465_block-b.jpg" id="img_images_block-b.jpg" media-type="image/jpeg"/>
+    <!--Image: 626 x 305 size=16511 -->
+    <item href="6770424149265143465_illus-032-red.jpg" id="img_images_illus-032-red.jpg" media-type="image/jpeg"/>
+    <!--Image: 160 x 160 size=15972 -->
+    <item href="6770424149265143465_block-o.jpg" id="img_images_block-o.jpg" media-type="image/jpeg"/>
+    <!--Image: 800 x 449 size=21978 -->
+    <item href="6770424149265143465_illus-034-red.jpg" id="img_images_illus-034-red.jpg" media-type="image/jpeg"/>
+    <!--Image: 836 x 1200 size=144565 -->
+    <item href="6770424149265143465_illus-035-red.jpg" id="id-8746008191196685360" media-type="image/jpeg"/>
+    <!--Image: 278 x 400 size=22310 -->
+    <item href="6770424149265143465_illus-035thumb.jpg" id="img_images_illus-035thumb.jpg" media-type="image/jpeg"/>
+    <!--Image: 501 x 507 size=23069 -->
+    <item href="6770424149265143465_illus-036-red.jpg" id="img_images_illus-036-red.jpg" media-type="image/jpeg"/>
+    <!--Image: 757 x 1200 size=115886 -->
+    <item href="6770424149265143465_illus-037-red.jpg" id="id-8093564650347608037" media-type="image/jpeg"/>
+    <!--Image: 252 x 400 size=16650 -->
+    <item href="6770424149265143465_illus-037thumb.jpg" id="img_images_illus-037thumb.jpg" media-type="image/jpeg"/>
+    <!--Image: 716 x 1200 size=246569 -->
+    <item href="6770424149265143465_img038.jpg" id="id-7770716669307821905" media-type="image/jpeg"/>
+    <!--Image: 239 x 400 size=36780 -->
+    <item href="6770424149265143465_img038tb.jpg" id="img_images_img038tb.jpg" media-type="image/jpeg"/>
+    <!--Image: 203 x 225 size=10455 -->
+    <item href="6770424149265143465_img039.jpg" id="img_images_img039.jpg" media-type="image/jpeg"/>
+    <!--Image: 203 x 225 size=9518 -->
+    <item href="6770424149265143465_img040.jpg" id="img_images_img040.jpg" media-type="image/jpeg"/>
+    <item href="pgepub.css" id="item1" media-type="text/css"/>
+    <item href="0.css" id="item2" media-type="text/css"/>
+    <item href="1.css" id="item3" media-type="text/css"/>
+    <item href="2.css" id="item4" media-type="text/css"/>
+    <item href="3.css" id="item5" media-type="text/css"/>
+    <item href="4.css" id="item6" media-type="text/css"/>
+    <item href="5.css" id="item7" media-type="text/css"/>
+    <item href="6.css" id="item8" media-type="text/css"/>
+    <item href="7.css" id="item9" media-type="text/css"/>
+    <item href="8.css" id="item10" media-type="text/css"/>
+    <item href="9.css" id="item11" media-type="text/css"/>
+    <item href="10.css" id="item12" media-type="text/css"/>
+    <item href="11.css" id="item13" media-type="text/css"/>
+    <item href="12.css" id="item14" media-type="text/css"/>
+    <item href="13.css" id="item15" media-type="text/css"/>
+    <item href="14.css" id="item16" media-type="text/css"/>
+    <item href="15.css" id="item17" media-type="text/css"/>
+    <item href="16.css" id="item18" media-type="text/css"/>
+    <item href="17.css" id="item19" media-type="text/css"/>
+    <item href="18.css" id="item20" media-type="text/css"/>
+    <!--Chunk: size=155222 Split on div-->
+    <item href="5451490480939787148_20203-h-0.htm.xhtml" id="pg-header" media-type="application/xhtml+xml"/>
+    <!--Chunk: size=155254 Split on div-->
+    <item href="5451490480939787148_20203-h-1.htm.xhtml" id="item21" media-type="application/xhtml+xml"/>
+    <!--Chunk: size=153843 Split on div-->
+    <item href="5451490480939787148_20203-h-2.htm.xhtml" id="item22" media-type="application/xhtml+xml"/>
+    <!--Chunk: size=110964 Split on footer-->
+    <item href="5451490480939787148_20203-h-3.htm.xhtml" id="item23" media-type="application/xhtml+xml"/>
+    <!--Chunk: size=19626-->
+    <item href="5451490480939787148_20203-h-4.htm.xhtml" id="pg-footer" media-type="application/xhtml+xml"/>
+    <!--Chunk: size=383-->
+    <item href="6770424149265143465_illus-003-red.jpg.id-7948678753205027229.wrap-0.html.xhtml" id="item24" media-type="application/xhtml+xml"/>
+    <!--Chunk: size=382-->
+    <item href="6770424149265143465_illus-005-red.jpg.id-956852370641090870.wrap-0.html.xhtml" id="item25" media-type="application/xhtml+xml"/>
+    <!--Chunk: size=377-->
+    <item href="6770424149265143465_028-red.jpg.id-6087630495048155878.wrap-0.html.xhtml" id="item26" media-type="application/xhtml+xml"/>
+    <!--Chunk: size=376-->
+    <item href="6770424149265143465_029-red.jpg.id-517678663075808722.wrap-0.html.xhtml" id="item27" media-type="application/xhtml+xml"/>
+    <!--Chunk: size=377-->
+    <item href="6770424149265143465_062-red.jpg.id-8040474124744617564.wrap-0.html.xhtml" id="item28" media-type="application/xhtml+xml"/>
+    <!--Chunk: size=383-->
+    <item href="6770424149265143465_illus-007-red.jpg.id-3587836790614418083.wrap-0.html.xhtml" id="item29" media-type="application/xhtml+xml"/>
+    <!--Chunk: size=383-->
+    <item href="6770424149265143465_illus-010-red.jpg.id-5287381426466551284.wrap-0.html.xhtml" id="item30" media-type="application/xhtml+xml"/>
+    <!--Chunk: size=383-->
+    <item href="6770424149265143465_illus-014-red.jpg.id-5762725513361130975.wrap-0.html.xhtml" id="item31" media-type="application/xhtml+xml"/>
+    <!--Chunk: size=383-->
+    <item href="6770424149265143465_illus-016-red.jpg.id-2463164286131962465.wrap-0.html.xhtml" id="item32" media-type="application/xhtml+xml"/>
+    <!--Chunk: size=378-->
+    <item href="6770424149265143465_209-june.jpg.id-7001633641866785629.wrap-0.html.xhtml" id="item33" media-type="application/xhtml+xml"/>
+    <!--Chunk: size=378-->
+    <item href="6770424149265143465_210-july.jpg.id-7414355759815389694.wrap-0.html.xhtml" id="item34" media-type="application/xhtml+xml"/>
+    <!--Chunk: size=383-->
+    <item href="6770424149265143465_illus-024-red.jpg.id-2896490409702374731.wrap-0.html.xhtml" id="item35" media-type="application/xhtml+xml"/>
+    <!--Chunk: size=382-->
+    <item href="6770424149265143465_illus-025-red.jpg.id-776133218934075957.wrap-0.html.xhtml" id="item36" media-type="application/xhtml+xml"/>
+    <!--Chunk: size=383-->
+    <item href="6770424149265143465_illus-031-red.jpg.id-6958357072190833318.wrap-0.html.xhtml" id="item37" media-type="application/xhtml+xml"/>
+    <!--Chunk: size=383-->
+    <item href="6770424149265143465_illus-035-red.jpg.id-8746008191196685360.wrap-0.html.xhtml" id="item38" media-type="application/xhtml+xml"/>
+    <!--Chunk: size=383-->
+    <item href="6770424149265143465_illus-037-red.jpg.id-8093564650347608037.wrap-0.html.xhtml" id="item39" media-type="application/xhtml+xml"/>
+    <!--Chunk: size=376-->
+    <item href="6770424149265143465_img038.jpg.id-7770716669307821905.wrap-0.html.xhtml" id="item40" media-type="application/xhtml+xml"/>
+    <item href="toc.xhtml" id="ncx" media-type="application/xhtml+xml" properties="nav"/>
+    <item href="toc.ncx" id="ncx2" media-type="application/x-dtbncx+xml"/>
+    <item href="wrap0000.xhtml" id="coverpage-wrapper" media-type="application/xhtml+xml" properties="svg"/>
+  </manifest>
+  <spine toc="ncx2">
+    <itemref idref="coverpage-wrapper"/>
+    <itemref idref="pg-header"/>
+    <itemref idref="item21"/>
+    <itemref idref="item22"/>
+    <itemref idref="item23"/>
+    <itemref idref="pg-footer"/>
+    <itemref idref="item24"/>
+    <itemref idref="item25"/>
+    <itemref idref="item26"/>
+    <itemref idref="item27"/>
+    <itemref idref="item28"/>
+    <itemref idref="item29"/>
+    <itemref idref="item30"/>
+    <itemref idref="item31"/>
+    <itemref idref="item32"/>
+    <itemref idref="item33"/>
+    <itemref idref="item34"/>
+    <itemref idref="item35"/>
+    <itemref idref="item36"/>
+    <itemref idref="item37"/>
+    <itemref idref="item38"/>
+    <itemref idref="item39"/>
+    <itemref idref="item40"/>
+  </spine>
+</package>

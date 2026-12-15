@@ -1,0 +1,934 @@
+<?xml version='1.0' encoding='UTF-8'?>
+
+<ncx xmlns="http://www.daisy.org/z3986/2005/ncx/" version="2005-1" xml:lang="en">
+  <head>
+    <meta name="dtb:uid" content="http://www.gutenberg.org/4367"/>
+    <meta name="dtb:depth" content="2"/>
+    <meta name="dtb:generator" content="Ebookmaker 0.14.6 by Project Gutenberg"/>
+    <meta name="dtb:totalPageCount" content="0"/>
+    <meta name="dtb:maxPageNumber" content="0"/>
+  </head>
+  <docTitle>
+    <text>Personal Memoirs of U. S. Grant, Complete</text>
+  </docTitle>
+  <navMap>
+    <navPoint id="np-1" playOrder="1">
+      <navLabel>
+        <text>PERSONAL MEMOIRS OF U. S. GRANT</text>
+      </navLabel>
+      <content src="8598460694089293322_4367-h-0.htm.xhtml#pgepubid00000"/>
+    </navPoint>
+    <navPoint id="np-2" playOrder="2">
+      <navLabel>
+        <text>PREFACE.</text>
+      </navLabel>
+      <content src="8598460694089293322_4367-h-0.htm.xhtml#pgepubid00001"/>
+    </navPoint>
+    <navPoint id="np-3" playOrder="3">
+      <navLabel>
+        <text>CONTENTS</text>
+      </navLabel>
+      <content src="8598460694089293322_4367-h-0.htm.xhtml#pgepubid00002"/>
+      <navPoint id="np-4" playOrder="4">
+        <navLabel>
+          <text>VOLUME I.</text>
+        </navLabel>
+        <content src="8598460694089293322_4367-h-0.htm.xhtml#pgepubid00003"/>
+      </navPoint>
+      <navPoint id="np-5" playOrder="5">
+        <navLabel>
+          <text>VOLUME II.</text>
+        </navLabel>
+        <content src="8598460694089293322_4367-h-0.htm.xhtml#pgepubid00004"/>
+      </navPoint>
+    </navPoint>
+    <navPoint id="np-6" playOrder="6">
+      <navLabel>
+        <text>MAPS AND ILLUSTRATIONS</text>
+      </navLabel>
+      <content src="8598460694089293322_4367-h-0.htm.xhtml#pgepubid00005"/>
+    </navPoint>
+    <navPoint id="np-7" playOrder="7">
+      <navLabel>
+        <text>CHAPTER I.</text>
+      </navLabel>
+      <content src="8598460694089293322_4367-h-0.htm.xhtml#pgepubid00006"/>
+      <navPoint id="np-8" playOrder="8">
+        <navLabel>
+          <text>ANCESTRY—BIRTH—BOYHOOD.</text>
+        </navLabel>
+        <content src="8598460694089293322_4367-h-0.htm.xhtml#pgepubid00007"/>
+      </navPoint>
+    </navPoint>
+    <navPoint id="np-9" playOrder="9">
+      <navLabel>
+        <text>CHAPTER II.</text>
+      </navLabel>
+      <content src="8598460694089293322_4367-h-0.htm.xhtml#pgepubid00008"/>
+      <navPoint id="np-10" playOrder="10">
+        <navLabel>
+          <text>WEST POINT—GRADUATION.</text>
+        </navLabel>
+        <content src="8598460694089293322_4367-h-0.htm.xhtml#pgepubid00009"/>
+      </navPoint>
+    </navPoint>
+    <navPoint id="np-11" playOrder="11">
+      <navLabel>
+        <text>CHAPTER III.</text>
+      </navLabel>
+      <content src="8598460694089293322_4367-h-0.htm.xhtml#pgepubid00010"/>
+      <navPoint id="np-12" playOrder="12">
+        <navLabel>
+          <text>ARMY LIFE—CAUSES OF THE MEXICAN WAR—CAMP SALUBRITY.</text>
+        </navLabel>
+        <content src="8598460694089293322_4367-h-0.htm.xhtml#pgepubid00011"/>
+      </navPoint>
+    </navPoint>
+    <navPoint id="np-13" playOrder="13">
+      <navLabel>
+        <text>CHAPTER IV.</text>
+      </navLabel>
+      <content src="8598460694089293322_4367-h-0.htm.xhtml#pgepubid00012"/>
+      <navPoint id="np-14" playOrder="14">
+        <navLabel>
+          <text>CORPUS CHRISTI—MEXICAN SMUGGLING—SPANISH RULE IN MEXICO—SUPPLYING TRANSPORTATION.</text>
+        </navLabel>
+        <content src="8598460694089293322_4367-h-0.htm.xhtml#pgepubid00013"/>
+      </navPoint>
+    </navPoint>
+    <navPoint id="np-15" playOrder="15">
+      <navLabel>
+        <text>CHAPTER V.</text>
+      </navLabel>
+      <content src="8598460694089293322_4367-h-0.htm.xhtml#pgepubid00014"/>
+      <navPoint id="np-16" playOrder="16">
+        <navLabel>
+          <text>TRIP TO AUSTIN—PROMOTION TO FULL SECOND LIEUTENANT—ARMY OF OCCUPATION.</text>
+        </navLabel>
+        <content src="8598460694089293322_4367-h-0.htm.xhtml#pgepubid00015"/>
+      </navPoint>
+    </navPoint>
+    <navPoint id="np-17" playOrder="17">
+      <navLabel>
+        <text>CHAPTER VI.</text>
+      </navLabel>
+      <content src="8598460694089293322_4367-h-0.htm.xhtml#pgepubid00016"/>
+      <navPoint id="np-18" playOrder="18">
+        <navLabel>
+          <text>ADVANCE OF THE ARMY—CROSSING THE COLORADO—THE RIO GRANDE.</text>
+        </navLabel>
+        <content src="8598460694089293322_4367-h-0.htm.xhtml#pgepubid00017"/>
+      </navPoint>
+    </navPoint>
+    <navPoint id="np-19" playOrder="19">
+      <navLabel>
+        <text>CHAPTER VII.</text>
+      </navLabel>
+      <content src="8598460694089293322_4367-h-0.htm.xhtml#pgepubid00018"/>
+      <navPoint id="np-20" playOrder="20">
+        <navLabel>
+          <text>THE MEXICAN WAR—THE BATTLE OF PALO ALTO—THE BATTLE OF RESACA DE LA PALMA—ARMY OF INVASION—GENERAL TAYLOR—MOVEMENT ON CAMARGO.</text>
+        </navLabel>
+        <content src="8598460694089293322_4367-h-0.htm.xhtml#pgepubid00019"/>
+      </navPoint>
+    </navPoint>
+    <navPoint id="np-21" playOrder="21">
+      <navLabel>
+        <text>CHAPTER VIII.</text>
+      </navLabel>
+      <content src="8598460694089293322_4367-h-0.htm.xhtml#pgepubid00020"/>
+      <navPoint id="np-22" playOrder="22">
+        <navLabel>
+          <text>ADVANCE ON MONTEREY—THE BLACK FORT—THE BATTLE OF MONTEREY—SURRENDER OF THE CITY.</text>
+        </navLabel>
+        <content src="8598460694089293322_4367-h-0.htm.xhtml#pgepubid00021"/>
+      </navPoint>
+    </navPoint>
+    <navPoint id="np-23" playOrder="23">
+      <navLabel>
+        <text>CHAPTER IX.</text>
+      </navLabel>
+      <content src="8598460694089293322_4367-h-1.htm.xhtml#pgepubid00022"/>
+      <navPoint id="np-24" playOrder="24">
+        <navLabel>
+          <text>POLITICAL INTRIGUE—BUENA VISTA—MOVEMENT AGAINST VERA CRUZ—SIEGE AND CAPTURE OF VERA CRUZ.</text>
+        </navLabel>
+        <content src="8598460694089293322_4367-h-1.htm.xhtml#pgepubid00023"/>
+      </navPoint>
+    </navPoint>
+    <navPoint id="np-25" playOrder="25">
+      <navLabel>
+        <text>CHAPTER X.</text>
+      </navLabel>
+      <content src="8598460694089293322_4367-h-1.htm.xhtml#pgepubid00024"/>
+      <navPoint id="np-26" playOrder="26">
+        <navLabel>
+          <text>MARCH TO JALAPA—BATTLE OF CERRO GORDO—PEROTE—PUEBLA—SCOTT AND TAYLOR.</text>
+        </navLabel>
+        <content src="8598460694089293322_4367-h-1.htm.xhtml#pgepubid00025"/>
+      </navPoint>
+    </navPoint>
+    <navPoint id="np-27" playOrder="27">
+      <navLabel>
+        <text>CHAPTER XI.</text>
+      </navLabel>
+      <content src="8598460694089293322_4367-h-1.htm.xhtml#pgepubid00026"/>
+      <navPoint id="np-28" playOrder="28">
+        <navLabel>
+          <text>ADVANCE ON THE CITY OF MEXICO—BATTLE OF CONTRERAS—ASSAULT AT CHURUBUSCO—NEGOTIATIONS FOR PEACE—BATTLE OF MOLINO DEL REY—STORMING OF CHAPULTEPEC—SAN COSME—EVACUATION OF THE CITY—HALLS OF THE MONTEZUMAS.</text>
+        </navLabel>
+        <content src="8598460694089293322_4367-h-1.htm.xhtml#pgepubid00027"/>
+      </navPoint>
+    </navPoint>
+    <navPoint id="np-29" playOrder="29">
+      <navLabel>
+        <text>CHAPTER XII.</text>
+      </navLabel>
+      <content src="8598460694089293322_4367-h-1.htm.xhtml#pgepubid00028"/>
+      <navPoint id="np-30" playOrder="30">
+        <navLabel>
+          <text>PROMOTION TO FIRST LIEUTENANT—CAPTURE OF THE CITY OF MEXICO—THE ARMY—MEXICAN SOLDIERS—PEACE NEGOTIATIONS.</text>
+        </navLabel>
+        <content src="8598460694089293322_4367-h-1.htm.xhtml#pgepubid00029"/>
+      </navPoint>
+    </navPoint>
+    <navPoint id="np-31" playOrder="31">
+      <navLabel>
+        <text>CHAPTER XIII.</text>
+      </navLabel>
+      <content src="8598460694089293322_4367-h-1.htm.xhtml#pgepubid00030"/>
+      <navPoint id="np-32" playOrder="32">
+        <navLabel>
+          <text>TREATY OF PEACE—MEXICAN BULL FIGHTS—REGIMENTAL QUARTERMASTER—TRIP TO POPOCATAPETL—TRIP TO THE CAVES OF MEXICO.</text>
+        </navLabel>
+        <content src="8598460694089293322_4367-h-1.htm.xhtml#pgepubid00031"/>
+      </navPoint>
+    </navPoint>
+    <navPoint id="np-33" playOrder="33">
+      <navLabel>
+        <text>CHAPTER XIV.</text>
+      </navLabel>
+      <content src="8598460694089293322_4367-h-1.htm.xhtml#pgepubid00032"/>
+      <navPoint id="np-34" playOrder="34">
+        <navLabel>
+          <text>RETURN OF THE ARMY—MARRIAGE—ORDERED TO THE PACIFIC COAST—CROSSING THE ISTHMUS—ARRIVAL AT SAN FRANCISCO.</text>
+        </navLabel>
+        <content src="8598460694089293322_4367-h-1.htm.xhtml#pgepubid00033"/>
+      </navPoint>
+    </navPoint>
+    <navPoint id="np-35" playOrder="35">
+      <navLabel>
+        <text>CHAPTER XV.</text>
+      </navLabel>
+      <content src="8598460694089293322_4367-h-1.htm.xhtml#pgepubid00034"/>
+      <navPoint id="np-36" playOrder="36">
+        <navLabel>
+          <text>SAN FRANCISCO—EARLY CALIFORNIA EXPERIENCES—LIFE ON THE PACIFIC COAST—PROMOTED CAPTAIN—FLUSH TIMES IN CALIFORNIA.</text>
+        </navLabel>
+        <content src="8598460694089293322_4367-h-1.htm.xhtml#pgepubid00035"/>
+      </navPoint>
+    </navPoint>
+    <navPoint id="np-37" playOrder="37">
+      <navLabel>
+        <text>CHAPTER XVI.</text>
+      </navLabel>
+      <content src="8598460694089293322_4367-h-1.htm.xhtml#pgepubid00036"/>
+      <navPoint id="np-38" playOrder="38">
+        <navLabel>
+          <text>RESIGNATION—PRIVATE LIFE—LIFE AT GALENA—THE COMING CRISIS.</text>
+        </navLabel>
+        <content src="8598460694089293322_4367-h-1.htm.xhtml#pgepubid00037"/>
+      </navPoint>
+    </navPoint>
+    <navPoint id="np-39" playOrder="39">
+      <navLabel>
+        <text>CHAPTER XVII.</text>
+      </navLabel>
+      <content src="8598460694089293322_4367-h-1.htm.xhtml#pgepubid00038"/>
+      <navPoint id="np-40" playOrder="40">
+        <navLabel>
+          <text>OUTBREAK OF THE REBELLION—PRESIDING AT A UNION MEETING—MUSTERING OFFICER OF STATE TROOPS—LYON AT CAMP JACKSON—SERVICES TENDERED TO THE GOVERNMENT.</text>
+        </navLabel>
+        <content src="8598460694089293322_4367-h-1.htm.xhtml#pgepubid00039"/>
+      </navPoint>
+    </navPoint>
+    <navPoint id="np-41" playOrder="41">
+      <navLabel>
+        <text>CHAPTER XVIII.</text>
+      </navLabel>
+      <content src="8598460694089293322_4367-h-1.htm.xhtml#pgepubid00040"/>
+      <navPoint id="np-42" playOrder="42">
+        <navLabel>
+          <text>APPOINTED COLONEL OF THE 21ST ILLINOIS—PERSONNEL OF THE REGIMENT—GENERAL LOGAN—MARCH TO MISSOURI—MOVEMENT AGAINST HARRIS AT FLORIDA, MO.—GENERAL POPE IN COMMAND—STATIONED AT MEXICO, MO.</text>
+        </navLabel>
+        <content src="8598460694089293322_4367-h-1.htm.xhtml#pgepubid00041"/>
+      </navPoint>
+    </navPoint>
+    <navPoint id="np-43" playOrder="43">
+      <navLabel>
+        <text>CHAPTER XIX.</text>
+      </navLabel>
+      <content src="8598460694089293322_4367-h-1.htm.xhtml#pgepubid00042"/>
+      <navPoint id="np-44" playOrder="44">
+        <navLabel>
+          <text>COMMISSIONED BRIGADIER-GENERAL—COMMAND AT IRONTON, MO.—JEFFERSON CITY—CAPE GIRARDEAU—GENERAL PRENTISS—SEIZURE OF PADUCAH—HEADQUARTERS AT CAIRO.</text>
+        </navLabel>
+        <content src="8598460694089293322_4367-h-1.htm.xhtml#pgepubid00043"/>
+      </navPoint>
+    </navPoint>
+    <navPoint id="np-45" playOrder="45">
+      <navLabel>
+        <text>CHAPTER XX.</text>
+      </navLabel>
+      <content src="8598460694089293322_4367-h-2.htm.xhtml#pgepubid00044"/>
+      <navPoint id="np-46" playOrder="46">
+        <navLabel>
+          <text>GENERAL FREMONT IN COMMAND—MOVEMENT AGAINST BELMONT—BATTLE OF BELMONT—A NARROW ESCAPE—AFTER THE BATTLE.</text>
+        </navLabel>
+        <content src="8598460694089293322_4367-h-2.htm.xhtml#pgepubid00045"/>
+      </navPoint>
+    </navPoint>
+    <navPoint id="np-47" playOrder="47">
+      <navLabel>
+        <text>CHAPTER XXI.</text>
+      </navLabel>
+      <content src="8598460694089293322_4367-h-2.htm.xhtml#pgepubid00046"/>
+      <navPoint id="np-48" playOrder="48">
+        <navLabel>
+          <text>GENERAL HALLECK IN COMMAND—COMMANDING THE DISTRICT OF CAIRO—MOVEMENT ON FORT HENRY—CAPTURE OF FORT HENRY.</text>
+        </navLabel>
+        <content src="8598460694089293322_4367-h-2.htm.xhtml#pgepubid00047"/>
+      </navPoint>
+    </navPoint>
+    <navPoint id="np-49" playOrder="49">
+      <navLabel>
+        <text>CHAPTER XXII.</text>
+      </navLabel>
+      <content src="8598460694089293322_4367-h-2.htm.xhtml#pgepubid00048"/>
+      <navPoint id="np-50" playOrder="50">
+        <navLabel>
+          <text>INVESTMENT OF FORT DONELSON—THE NAVAL OPERATIONS—ATTACK OF THE ENEMY—ASSAULTING THE WORKS—SURRENDER OF THE FORT.</text>
+        </navLabel>
+        <content src="8598460694089293322_4367-h-2.htm.xhtml#pgepubid00049"/>
+      </navPoint>
+    </navPoint>
+    <navPoint id="np-51" playOrder="51">
+      <navLabel>
+        <text>CHAPTER XXIII.</text>
+      </navLabel>
+      <content src="8598460694089293322_4367-h-2.htm.xhtml#pgepubid00050"/>
+      <navPoint id="np-52" playOrder="52">
+        <navLabel>
+          <text>PROMOTED MAJOR-GENERAL OF VOLUNTEERS—UNOCCUPIED TERRITORY—ADVANCE UPON NASHVILLE—SITUATION OF THE TROOPS—CONFEDERATE RETREAT—RELIEVED OF THE COMMAND—RESTORED TO THE COMMAND—GENERAL SMITH.</text>
+        </navLabel>
+        <content src="8598460694089293322_4367-h-2.htm.xhtml#pgepubid00051"/>
+      </navPoint>
+    </navPoint>
+    <navPoint id="np-53" playOrder="53">
+      <navLabel>
+        <text>CHAPTER XXIV.</text>
+      </navLabel>
+      <content src="8598460694089293322_4367-h-2.htm.xhtml#pgepubid00052"/>
+      <navPoint id="np-54" playOrder="54">
+        <navLabel>
+          <text>THE ARMY AT PITTSBURG LANDING—INJURED BY A FALL—THE CONFEDERATE ATTACK AT SHILOH—THE FIRST DAY'S FIGHT AT SHILOH—GENERAL SHERMAN—CONDITION OF THE ARMY—CLOSE OF THE FIRST DAY'S FIGHT—THE SECOND DAY'S FIGHT—RETREAT AND DEFEAT OF THE CONFEDERATES.</text>
+        </navLabel>
+        <content src="8598460694089293322_4367-h-2.htm.xhtml#pgepubid00053"/>
+      </navPoint>
+    </navPoint>
+    <navPoint id="np-55" playOrder="55">
+      <navLabel>
+        <text>CHAPTER XXV.</text>
+      </navLabel>
+      <content src="8598460694089293322_4367-h-2.htm.xhtml#pgepubid00054"/>
+      <navPoint id="np-56" playOrder="56">
+        <navLabel>
+          <text>STRUCK BY A BULLET—PRECIPITATE RETREAT OF THE CONFEDERATES—INTRENCHMENTS AT SHILOH—GENERAL BUELL—GENERAL JOHNSTON—REMARKS ON SHILOH.</text>
+        </navLabel>
+        <content src="8598460694089293322_4367-h-2.htm.xhtml#pgepubid00055"/>
+      </navPoint>
+    </navPoint>
+    <navPoint id="np-57" playOrder="57">
+      <navLabel>
+        <text>CHAPTER XXVI.</text>
+      </navLabel>
+      <content src="8598460694089293322_4367-h-2.htm.xhtml#pgepubid00056"/>
+      <navPoint id="np-58" playOrder="58">
+        <navLabel>
+          <text>HALLECK ASSUMES COMMAND IN THE FIELD—THE ADVANCE UPON CORINTH—OCCUPATION OF CORINTH—THE ARMY SEPARATED.</text>
+        </navLabel>
+        <content src="8598460694089293322_4367-h-2.htm.xhtml#pgepubid00057"/>
+      </navPoint>
+    </navPoint>
+    <navPoint id="np-59" playOrder="59">
+      <navLabel>
+        <text>CHAPTER XXVII.</text>
+      </navLabel>
+      <content src="8598460694089293322_4367-h-3.htm.xhtml#pgepubid00058"/>
+      <navPoint id="np-60" playOrder="60">
+        <navLabel>
+          <text>HEADQUARTERS MOVED TO MEMPHIS—ON THE ROAD TO MEMPHIS—ESCAPING JACKSON—COMPLAINTS AND REQUESTS—HALLECK APPOINTED COMMANDER-IN-CHIEF—RETURN TO CORINTH—MOVEMENTS OF BRAGG—SURRENDER OF CLARKSVILLE—THE ADVANCE UPON CHATTANOOGA—SHERIDAN COLONEL OF A MICHIGAN REGIMENT.</text>
+        </navLabel>
+        <content src="8598460694089293322_4367-h-3.htm.xhtml#pgepubid00059"/>
+      </navPoint>
+    </navPoint>
+    <navPoint id="np-61" playOrder="61">
+      <navLabel>
+        <text>CHAPTER XXVIII.</text>
+      </navLabel>
+      <content src="8598460694089293322_4367-h-3.htm.xhtml#pgepubid00060"/>
+      <navPoint id="np-62" playOrder="62">
+        <navLabel>
+          <text>ADVANCE OF VAN DORN AND PRICE—PRICE ENTERS IUKA—BATTLE OF IUKA.</text>
+        </navLabel>
+        <content src="8598460694089293322_4367-h-3.htm.xhtml#pgepubid00061"/>
+      </navPoint>
+    </navPoint>
+    <navPoint id="np-63" playOrder="63">
+      <navLabel>
+        <text>CHAPTER XXIX.</text>
+      </navLabel>
+      <content src="8598460694089293322_4367-h-3.htm.xhtml#pgepubid00062"/>
+      <navPoint id="np-64" playOrder="64">
+        <navLabel>
+          <text>VAN DORN'S MOVEMENTS—BATTLE OF CORINTH—COMMAND OF THE DEPARTMENT OF THE TENNESSEE.</text>
+        </navLabel>
+        <content src="8598460694089293322_4367-h-3.htm.xhtml#pgepubid00063"/>
+      </navPoint>
+    </navPoint>
+    <navPoint id="np-65" playOrder="65">
+      <navLabel>
+        <text>CHAPTER XXX.</text>
+      </navLabel>
+      <content src="8598460694089293322_4367-h-3.htm.xhtml#pgepubid00064"/>
+      <navPoint id="np-66" playOrder="66">
+        <navLabel>
+          <text>THE CAMPAIGN AGAINST VICKSBURG—EMPLOYING THE FREEDMEN—OCCUPATION OF HOLLY SPRINGS—SHERMAN ORDERED TO MEMPHIS—SHERMAN'S MOVEMENTS DOWN THE MISSISSIPPI—VAN DORN CAPTURES HOLLY SPRINGS—COLLECTING FORAGE AND FOOD.</text>
+        </navLabel>
+        <content src="8598460694089293322_4367-h-3.htm.xhtml#pgepubid00065"/>
+      </navPoint>
+    </navPoint>
+    <navPoint id="np-67" playOrder="67">
+      <navLabel>
+        <text>CHAPTER XXXI.</text>
+      </navLabel>
+      <content src="8598460694089293322_4367-h-3.htm.xhtml#pgepubid00066"/>
+      <navPoint id="np-68" playOrder="68">
+        <navLabel>
+          <text>HEADQUARTERS MOVED TO HOLLY SPRINGS—GENERAL M'CLERNAND IN COMMAND—ASSUMING COMMAND AT YOUNG'S POINT—OPERATIONS ABOVE VICKSBURG—FORTIFICATIONS ABOUT VICKSBURG—THE CANAL—LAKE PROVIDENCE—OPERATIONS AT YAZOO PASS.</text>
+        </navLabel>
+        <content src="8598460694089293322_4367-h-3.htm.xhtml#pgepubid00067"/>
+      </navPoint>
+    </navPoint>
+    <navPoint id="np-69" playOrder="69">
+      <navLabel>
+        <text>CHAPTER XXXII.</text>
+      </navLabel>
+      <content src="8598460694089293322_4367-h-3.htm.xhtml#pgepubid00068"/>
+      <navPoint id="np-70" playOrder="70">
+        <navLabel>
+          <text>THE BAYOUS WEST OF THE MISSISSIPPI—CRITICISMS OF THE NORTHERN PRESS—RUNNING THE BATTERIES—LOSS OF THE INDIANOLA—DISPOSITION OF THE TROOPS.</text>
+        </navLabel>
+        <content src="8598460694089293322_4367-h-3.htm.xhtml#pgepubid00069"/>
+      </navPoint>
+    </navPoint>
+    <navPoint id="np-71" playOrder="71">
+      <navLabel>
+        <text>CHAPTER XXXIII.</text>
+      </navLabel>
+      <content src="8598460694089293322_4367-h-3.htm.xhtml#pgepubid00070"/>
+      <navPoint id="np-72" playOrder="72">
+        <navLabel>
+          <text>ATTACK ON GRAND GULF—OPERATIONS BELOW VICKSBURG.</text>
+        </navLabel>
+        <content src="8598460694089293322_4367-h-3.htm.xhtml#pgepubid00071"/>
+      </navPoint>
+    </navPoint>
+    <navPoint id="np-73" playOrder="73">
+      <navLabel>
+        <text>CHAPTER XXXIV.</text>
+      </navLabel>
+      <content src="8598460694089293322_4367-h-3.htm.xhtml#pgepubid00072"/>
+      <navPoint id="np-74" playOrder="74">
+        <navLabel>
+          <text>CAPTURE OF PORT GIBSON—GRIERSON'S RAID—OCCUPATION OF GRAND GULF—MOVEMENT UP THE BIG BLACK—BATTLE OF RAYMOND.</text>
+        </navLabel>
+        <content src="8598460694089293322_4367-h-3.htm.xhtml#pgepubid00073"/>
+      </navPoint>
+    </navPoint>
+    <navPoint id="np-75" playOrder="75">
+      <navLabel>
+        <text>CHAPTER XXXV.</text>
+      </navLabel>
+      <content src="8598460694089293322_4367-h-3.htm.xhtml#pgepubid00074"/>
+      <navPoint id="np-76" playOrder="76">
+        <navLabel>
+          <text>MOVEMENT AGAINST JACKSON—FALL OF JACKSON—INTERCEPTING THE ENEMY—BATTLE OF CHAMPION'S HILL.</text>
+        </navLabel>
+        <content src="8598460694089293322_4367-h-3.htm.xhtml#pgepubid00075"/>
+      </navPoint>
+    </navPoint>
+    <navPoint id="np-77" playOrder="77">
+      <navLabel>
+        <text>CHAPTER XXXVI.</text>
+      </navLabel>
+      <content src="8598460694089293322_4367-h-4.htm.xhtml#pgepubid00076"/>
+      <navPoint id="np-78" playOrder="78">
+        <navLabel>
+          <text>BATTLE OF BLACK RIVER BRIDGE—CROSSING THE BIG BLACK—INVESTMENT OF VICKSBURG—ASSAULTING THE WORKS.</text>
+        </navLabel>
+        <content src="8598460694089293322_4367-h-4.htm.xhtml#pgepubid00077"/>
+      </navPoint>
+    </navPoint>
+    <navPoint id="np-79" playOrder="79">
+      <navLabel>
+        <text>CHAPTER XXXVII.</text>
+      </navLabel>
+      <content src="8598460694089293322_4367-h-4.htm.xhtml#pgepubid00078"/>
+      <navPoint id="np-80" playOrder="80">
+        <navLabel>
+          <text>SIEGE OF VICKSBURG.</text>
+        </navLabel>
+        <content src="8598460694089293322_4367-h-4.htm.xhtml#pgepubid00079"/>
+      </navPoint>
+    </navPoint>
+    <navPoint id="np-81" playOrder="81">
+      <navLabel>
+        <text>CHAPTER XXXVIII.</text>
+      </navLabel>
+      <content src="8598460694089293322_4367-h-4.htm.xhtml#pgepubid00080"/>
+      <navPoint id="np-82" playOrder="82">
+        <navLabel>
+          <text>JOHNSTON'S MOVEMENTS—FORTIFICATIONS AT HAINES' BLUFF—EXPLOSION OF THE MINE—EXPLOSION OF THE SECOND MINE—PREPARING FOR THE ASSAULT—THE FLAG OF TRUCE—MEETING WITH PEMBERTON—NEGOTIATIONS FOR SURRENDER—ACCEPTING THE TERMS—SURRENDER OF VICKSBURG.</text>
+        </navLabel>
+        <content src="8598460694089293322_4367-h-4.htm.xhtml#pgepubid00081"/>
+      </navPoint>
+    </navPoint>
+    <navPoint id="np-83" playOrder="83">
+      <navLabel>
+        <text>CHAPTER XXXIX.</text>
+      </navLabel>
+      <content src="8598460694089293322_4367-h-4.htm.xhtml#pgepubid00082"/>
+      <navPoint id="np-84" playOrder="84">
+        <navLabel>
+          <text>RETROSPECT OF THE CAMPAIGN—SHERMAN'S MOVEMENTS—PROPOSED MOVEMENT UPON MOBILE—A PAINFUL ACCIDENT—ORDERED TO REPORT AT CAIRO.</text>
+        </navLabel>
+        <content src="8598460694089293322_4367-h-4.htm.xhtml#pgepubid00083"/>
+      </navPoint>
+    </navPoint>
+    <navPoint id="np-85" playOrder="85">
+      <navLabel>
+        <text>VOLUME II.</text>
+      </navLabel>
+      <content src="8598460694089293322_4367-h-4.htm.xhtml#pgepubid00084"/>
+    </navPoint>
+    <navPoint id="np-86" playOrder="86">
+      <navLabel>
+        <text>CHAPTER XL.</text>
+      </navLabel>
+      <content src="8598460694089293322_4367-h-4.htm.xhtml#pgepubid00085"/>
+      <navPoint id="np-87" playOrder="87">
+        <navLabel>
+          <text>FIRST MEETING WITH SECRETARY STANTON—GENERAL ROSECRANS—COMMANDING MILITARY DIVISION OF MISSISSIPPI— ANDREW JOHNSON'S ADDRESS—ARRIVAL AT CHATTANOOGA.</text>
+        </navLabel>
+        <content src="8598460694089293322_4367-h-4.htm.xhtml#pgepubid00086"/>
+      </navPoint>
+    </navPoint>
+    <navPoint id="np-88" playOrder="88">
+      <navLabel>
+        <text>CHAPTER XLI.</text>
+      </navLabel>
+      <content src="8598460694089293322_4367-h-4.htm.xhtml#pgepubid00087"/>
+      <navPoint id="np-89" playOrder="89">
+        <navLabel>
+          <text>ASSUMING THE COMMAND AT CHATTANOOGA—OPENING A LINE OF SUPPLIES—BATTLE OF WAUHATCHIE—ON THE PICKET LINE.</text>
+        </navLabel>
+        <content src="8598460694089293322_4367-h-4.htm.xhtml#pgepubid00088"/>
+      </navPoint>
+    </navPoint>
+    <navPoint id="np-90" playOrder="90">
+      <navLabel>
+        <text>CHAPTER XLII.</text>
+      </navLabel>
+      <content src="8598460694089293322_4367-h-4.htm.xhtml#pgepubid00089"/>
+      <navPoint id="np-91" playOrder="91">
+        <navLabel>
+          <text>CONDITION OF THE ARMY—REBUILDING THE RAILROAD—GENERAL BURNSIDE'S SITUATION—ORDERS FOR BATTLE—PLANS FOR THE ATTACK—HOOKER'S POSITION—SHERMAN'S MOVEMENTS.</text>
+        </navLabel>
+        <content src="8598460694089293322_4367-h-4.htm.xhtml#pgepubid00090"/>
+      </navPoint>
+    </navPoint>
+    <navPoint id="np-92" playOrder="92">
+      <navLabel>
+        <text>CHAPTER XLIII.</text>
+      </navLabel>
+      <content src="8598460694089293322_4367-h-4.htm.xhtml#pgepubid00091"/>
+      <navPoint id="np-93" playOrder="93">
+        <navLabel>
+          <text>PREPARATIONS FOR BATTLE—THOMAS CARRIES THE FIRST LINE OF THE ENEMY—SHERMAN CARRIES MISSIONARY RIDGE—BATTLE OF LOOKOUT MOUNTAIN—GENERAL HOOKER'S FIGHT.</text>
+        </navLabel>
+        <content src="8598460694089293322_4367-h-4.htm.xhtml#pgepubid00092"/>
+      </navPoint>
+    </navPoint>
+    <navPoint id="np-94" playOrder="94">
+      <navLabel>
+        <text>CHAPTER XLIV.</text>
+      </navLabel>
+      <content src="8598460694089293322_4367-h-5.htm.xhtml#pgepubid00093"/>
+      <navPoint id="np-95" playOrder="95">
+        <navLabel>
+          <text>BATTLE OF CHATTANOOGA—A GALLANT CHARGE—COMPLETE ROUT OF THE ENEMY—PURSUIT OF THE CONFEDERATES—GENERAL BRAGG—REMARKS ON CHATTANOOGA.</text>
+        </navLabel>
+        <content src="8598460694089293322_4367-h-5.htm.xhtml#pgepubid00094"/>
+      </navPoint>
+    </navPoint>
+    <navPoint id="np-96" playOrder="96">
+      <navLabel>
+        <text>CHAPTER XLV.</text>
+      </navLabel>
+      <content src="8598460694089293322_4367-h-5.htm.xhtml#pgepubid00095"/>
+      <navPoint id="np-97" playOrder="97">
+        <navLabel>
+          <text>THE RELIEF OF KNOXVILLE—HEADQUARTERS MOVED TO NASHVILLE —VISITING KNOXVILLE—CIPHER DISPATCHES—WITHHOLDING ORDERS.</text>
+        </navLabel>
+        <content src="8598460694089293322_4367-h-5.htm.xhtml#pgepubid00096"/>
+      </navPoint>
+    </navPoint>
+    <navPoint id="np-98" playOrder="98">
+      <navLabel>
+        <text>CHAPTER XLVI.</text>
+      </navLabel>
+      <content src="8598460694089293322_4367-h-5.htm.xhtml#pgepubid00097"/>
+      <navPoint id="np-99" playOrder="99">
+        <navLabel>
+          <text>OPERATIONS IN MISSISSIPPI—LONGSTREET IN EAST TENNESSEE—COMMISSIONED LIEUTENANT-GENERAL—COMMANDING THE ARMIES OF THE UNITED STATES—FIRST INTERVIEW WITH PRESIDENT LINCOLN.</text>
+        </navLabel>
+        <content src="8598460694089293322_4367-h-5.htm.xhtml#pgepubid00098"/>
+      </navPoint>
+    </navPoint>
+    <navPoint id="np-100" playOrder="100">
+      <navLabel>
+        <text>CHAPTER XLVII.</text>
+      </navLabel>
+      <content src="8598460694089293322_4367-h-5.htm.xhtml#pgepubid00099"/>
+      <navPoint id="np-101" playOrder="101">
+        <navLabel>
+          <text>THE MILITARY SITUATION—PLANS FOR THE CAMPAIGN—SHERIDAN ASSIGNED TO COMMAND OF THE CAVALRY—FLANK MOVEMENTS—FORREST AT FORT PILLOW—GENERAL BANKS'S EXPEDITION—COLONEL MOSBY—AN INCIDENT OF THE WILDERNESS CAMPAIGN.</text>
+        </navLabel>
+        <content src="8598460694089293322_4367-h-5.htm.xhtml#pgepubid00100"/>
+      </navPoint>
+    </navPoint>
+    <navPoint id="np-102" playOrder="102">
+      <navLabel>
+        <text>CHAPTER XLVIII.</text>
+      </navLabel>
+      <content src="8598460694089293322_4367-h-5.htm.xhtml#pgepubid00101"/>
+      <navPoint id="np-103" playOrder="103">
+        <navLabel>
+          <text>COMMENCEMENT OF THE GRAND CAMPAIGN—GENERAL BUTLER'S POSITION—SHERIDAN'S FIRST RAID.</text>
+        </navLabel>
+        <content src="8598460694089293322_4367-h-5.htm.xhtml#pgepubid00102"/>
+      </navPoint>
+    </navPoint>
+    <navPoint id="np-104" playOrder="104">
+      <navLabel>
+        <text>CHAPTER XLIX.</text>
+      </navLabel>
+      <content src="8598460694089293322_4367-h-5.htm.xhtml#pgepubid00103"/>
+      <navPoint id="np-105" playOrder="105">
+        <navLabel>
+          <text>SHERMAN'S CAMPAIGN IN GEORGIA—SIEGE OF ATLANTA—DEATH OF GENERAL MCPHERSON—ATTEMPT TO CAPTURE ANDERSONVILLE—CAPTURE OF ATLANTA.</text>
+        </navLabel>
+        <content src="8598460694089293322_4367-h-5.htm.xhtml#pgepubid00104"/>
+      </navPoint>
+    </navPoint>
+    <navPoint id="np-106" playOrder="106">
+      <navLabel>
+        <text>CHAPTER L.</text>
+      </navLabel>
+      <content src="8598460694089293322_4367-h-6.htm.xhtml#pgepubid00105"/>
+      <navPoint id="np-107" playOrder="107">
+        <navLabel>
+          <text>GRAND MOVEMENT OF THE ARMY OF THE POTOMAC—CROSSING THE RAPIDAN—ENTERING THE WILDERNESS—BATTLE OF THE WILDERNESS.</text>
+        </navLabel>
+        <content src="8598460694089293322_4367-h-6.htm.xhtml#pgepubid00106"/>
+      </navPoint>
+    </navPoint>
+    <navPoint id="np-108" playOrder="108">
+      <navLabel>
+        <text>CHAPTER LI.</text>
+      </navLabel>
+      <content src="8598460694089293322_4367-h-6.htm.xhtml#pgepubid00107"/>
+      <navPoint id="np-109" playOrder="109">
+        <navLabel>
+          <text>AFTER THE BATTLE—TELEGRAPH AND SIGNAL SERVICE—MOVEMENT BY THE LEFT FLANK.</text>
+        </navLabel>
+        <content src="8598460694089293322_4367-h-6.htm.xhtml#pgepubid00108"/>
+      </navPoint>
+    </navPoint>
+    <navPoint id="np-110" playOrder="110">
+      <navLabel>
+        <text>CHAPTER LII.</text>
+      </navLabel>
+      <content src="8598460694089293322_4367-h-6.htm.xhtml#pgepubid00109"/>
+      <navPoint id="np-111" playOrder="111">
+        <navLabel>
+          <text>BATTLE OF SPOTTSYLVANIA—HANCOCK'S POSITION—ASSAULT OF WARREN'S AND WRIGHT'S CORPS—UPTON PROMOTED ON THE FIELD—GOOD NEWS FROM BUTLER AND SHERIDAN.</text>
+        </navLabel>
+        <content src="8598460694089293322_4367-h-6.htm.xhtml#pgepubid00110"/>
+      </navPoint>
+    </navPoint>
+    <navPoint id="np-112" playOrder="112">
+      <navLabel>
+        <text>CHAPTER LIII.</text>
+      </navLabel>
+      <content src="8598460694089293322_4367-h-6.htm.xhtml#pgepubid00111"/>
+      <navPoint id="np-113" playOrder="113">
+        <navLabel>
+          <text>HANCOCK'S ASSAULT—LOSSES OF THE CONFEDERATES—PROMOTIONS RECOMMENDED—DISCOMFITURE OF THE ENEMY—EWELL'S ATTACK—REDUCING THE ARTILLERY.</text>
+        </navLabel>
+        <content src="8598460694089293322_4367-h-6.htm.xhtml#pgepubid00112"/>
+      </navPoint>
+    </navPoint>
+    <navPoint id="np-114" playOrder="114">
+      <navLabel>
+        <text>CHAPTER LIV.</text>
+      </navLabel>
+      <content src="8598460694089293322_4367-h-6.htm.xhtml#pgepubid00113"/>
+      <navPoint id="np-115" playOrder="115">
+        <navLabel>
+          <text>MOVEMENT BY THE LEFT FLANK—BATTLE OF NORTH ANNA—AN INCIDENT OF THE MARCH—MOVING ON RICHMOND—SOUTH OF THE PAMUNKEY—POSITION OF THE NATIONAL ARMY.</text>
+        </navLabel>
+        <content src="8598460694089293322_4367-h-6.htm.xhtml#pgepubid00114"/>
+      </navPoint>
+    </navPoint>
+    <navPoint id="np-116" playOrder="116">
+      <navLabel>
+        <text>CHAPTER LV.</text>
+      </navLabel>
+      <content src="8598460694089293322_4367-h-6.htm.xhtml#pgepubid00115"/>
+      <navPoint id="np-117" playOrder="117">
+        <navLabel>
+          <text>ADVANCE ON COLD HARBOR—AN ANECDOTE OF THE WAR—BATTLE OF COLD HARBOR—CORRESPONDENCE WITH LEE—RETROSPECTIVE.</text>
+        </navLabel>
+        <content src="8598460694089293322_4367-h-6.htm.xhtml#pgepubid00116"/>
+      </navPoint>
+    </navPoint>
+    <navPoint id="np-118" playOrder="118">
+      <navLabel>
+        <text>CHAPTER LVI.</text>
+      </navLabel>
+      <content src="8598460694089293322_4367-h-6.htm.xhtml#pgepubid00117"/>
+      <navPoint id="np-119" playOrder="119">
+        <navLabel>
+          <text>LEFT FLANK MOVEMENT ACROSS THE CHICKAHOMINY AND JAMES—GENERAL LEE—VISIT TO BUTLER—THE MOVEMENT ON PETERSBURG—THE INVESTMENT OF PETERSBURG.</text>
+        </navLabel>
+        <content src="8598460694089293322_4367-h-6.htm.xhtml#pgepubid00118"/>
+      </navPoint>
+    </navPoint>
+    <navPoint id="np-120" playOrder="120">
+      <navLabel>
+        <text>CHAPTER LVII.</text>
+      </navLabel>
+      <content src="8598460694089293322_4367-h-6.htm.xhtml#pgepubid00119"/>
+      <navPoint id="np-121" playOrder="121">
+        <navLabel>
+          <text>RAID ON THE VIRGINIA CENTRAL RAILROAD—RAID ON THE WELDON RAILROAD—EARLY'S MOVEMENT UPON WASHINGTON—MINING THE WORKS BEFORE PETERSBURG—EXPLOSION OF THE MINE BEFORE PETERSBURG—CAMPAIGN IN THE SHENANDOAH VALLEY—CAPTURE OF THE WELDON RAILROAD.</text>
+        </navLabel>
+        <content src="8598460694089293322_4367-h-6.htm.xhtml#pgepubid00120"/>
+      </navPoint>
+    </navPoint>
+    <navPoint id="np-122" playOrder="122">
+      <navLabel>
+        <text>CHAPTER LVIII.</text>
+      </navLabel>
+      <content src="8598460694089293322_4367-h-7.htm.xhtml#pgepubid00121"/>
+      <navPoint id="np-123" playOrder="123">
+        <navLabel>
+          <text>SHERIDAN'S ADVANCE—VISIT TO SHERIDAN—SHERIDAN'S VICTORY IN THE SHENANDOAH—SHERIDAN'S RIDE TO WINCHESTER—CLOSE OF THE CAMPAIGN FOR THE WINTER.</text>
+        </navLabel>
+        <content src="8598460694089293322_4367-h-7.htm.xhtml#pgepubid00122"/>
+      </navPoint>
+    </navPoint>
+    <navPoint id="np-124" playOrder="124">
+      <navLabel>
+        <text>CHAPTER LIX.</text>
+      </navLabel>
+      <content src="8598460694089293322_4367-h-7.htm.xhtml#pgepubid00123"/>
+      <navPoint id="np-125" playOrder="125">
+        <navLabel>
+          <text>THE CAMPAIGN IN GEORGIA—SHERMAN'S MARCH TO THE SEA—WAR ANECDOTES—THE MARCH ON SAVANNAH—INVESTMENT OF SAVANNAH—CAPTURE OF SAVANNAH.</text>
+        </navLabel>
+        <content src="8598460694089293322_4367-h-7.htm.xhtml#pgepubid00124"/>
+      </navPoint>
+    </navPoint>
+    <navPoint id="np-126" playOrder="126">
+      <navLabel>
+        <text>CHAPTER LX.</text>
+      </navLabel>
+      <content src="8598460694089293322_4367-h-7.htm.xhtml#pgepubid00125"/>
+      <navPoint id="np-127" playOrder="127">
+        <navLabel>
+          <text>THE BATTLE OF FRANKLIN—THE BATTLE OF NASHVILLE.</text>
+        </navLabel>
+        <content src="8598460694089293322_4367-h-7.htm.xhtml#pgepubid00126"/>
+      </navPoint>
+    </navPoint>
+    <navPoint id="np-128" playOrder="128">
+      <navLabel>
+        <text>CHAPTER LXI.</text>
+      </navLabel>
+      <content src="8598460694089293322_4367-h-7.htm.xhtml#pgepubid00127"/>
+      <navPoint id="np-129" playOrder="129">
+        <navLabel>
+          <text>EXPEDITION AGAINST FORT FISHER—ATTACK ON THE FORT—FAILURE OF THE EXPEDITION—SECOND EXPEDITION AGAINST THE FORT—CAPTURE OF FORT FISHER.</text>
+        </navLabel>
+        <content src="8598460694089293322_4367-h-7.htm.xhtml#pgepubid00128"/>
+      </navPoint>
+    </navPoint>
+    <navPoint id="np-130" playOrder="130">
+      <navLabel>
+        <text>CHAPTER LXII.</text>
+      </navLabel>
+      <content src="8598460694089293322_4367-h-7.htm.xhtml#pgepubid00129"/>
+      <navPoint id="np-131" playOrder="131">
+        <navLabel>
+          <text>SHERMAN'S MARCH NORTH—SHERIDAN ORDERED TO LYNCHBURG—CANBY ORDERED TO MOVE AGAINST MOBILE—MOVEMENTS OF SCHOFIELD AND THOMAS—CAPTURE OF COLUMBIA, SOUTH CAROLINA—SHERMAN IN THE CAROLINAS.</text>
+        </navLabel>
+        <content src="8598460694089293322_4367-h-7.htm.xhtml#pgepubid00130"/>
+      </navPoint>
+    </navPoint>
+    <navPoint id="np-132" playOrder="132">
+      <navLabel>
+        <text>CHAPTER LXIII.</text>
+      </navLabel>
+      <content src="8598460694089293322_4367-h-7.htm.xhtml#pgepubid00131"/>
+      <navPoint id="np-133" playOrder="133">
+        <navLabel>
+          <text>ARRIVAL OF THE PEACE COMMISSIONERS—LINCOLN AND THE PEACE COMMISSIONERS—AN ANECDOTE OF LINCOLN—THE WINTER BEFORE PETERSBURG—SHERIDAN DESTROYS THE RAILROAD—GORDON CARRIES THE PICKET LINE—PARKE RECAPTURES THE LINE—THE LINE OF BATTLE OF WHITE OAK ROAD.</text>
+        </navLabel>
+        <content src="8598460694089293322_4367-h-7.htm.xhtml#pgepubid00132"/>
+      </navPoint>
+    </navPoint>
+    <navPoint id="np-134" playOrder="134">
+      <navLabel>
+        <text>CHAPTER LXIV.</text>
+      </navLabel>
+      <content src="8598460694089293322_4367-h-7.htm.xhtml#pgepubid00133"/>
+      <navPoint id="np-135" playOrder="135">
+        <navLabel>
+          <text>INTERVIEW WITH SHERIDAN—GRAND MOVEMENT OF THE ARMY OF THE POTOMAC—SHERIDAN'S ADVANCE ON FIVE FORKS—BATTLE OF FIVE FORKS—PARKE AND WRIGHT STORM THE ENEMY'S LINE—BATTLES BEFORE PETERSBURG.</text>
+        </navLabel>
+        <content src="8598460694089293322_4367-h-7.htm.xhtml#pgepubid00134"/>
+      </navPoint>
+    </navPoint>
+    <navPoint id="np-136" playOrder="136">
+      <navLabel>
+        <text>CHAPTER LXV.</text>
+      </navLabel>
+      <content src="8598460694089293322_4367-h-8.htm.xhtml#pgepubid00135"/>
+      <navPoint id="np-137" playOrder="137">
+        <navLabel>
+          <text>THE CAPTURE OF PETERSBURG—MEETING PRESIDENT LINCOLN IN PETERSBURG—THE CAPTURE OF RICHMOND—PURSUING THE ENEMY—VISIT TO SHERIDAN AND MEADE.</text>
+        </navLabel>
+        <content src="8598460694089293322_4367-h-8.htm.xhtml#pgepubid00136"/>
+      </navPoint>
+    </navPoint>
+    <navPoint id="np-138" playOrder="138">
+      <navLabel>
+        <text>CHAPTER LXVI.</text>
+      </navLabel>
+      <content src="8598460694089293322_4367-h-8.htm.xhtml#pgepubid00137"/>
+      <navPoint id="np-139" playOrder="139">
+        <navLabel>
+          <text>BATTLE OF SAILOR'S CREEK—ENGAGEMENT AT FARMVILLE—CORRESPONDENCE WITH GENERAL LEE—SHERIDAN INTERCEPTS THE ENEMY.&gt;</text>
+        </navLabel>
+        <content src="8598460694089293322_4367-h-8.htm.xhtml#pgepubid00138"/>
+      </navPoint>
+    </navPoint>
+    <navPoint id="np-140" playOrder="140">
+      <navLabel>
+        <text>CHAPTER LXVII.</text>
+      </navLabel>
+      <content src="8598460694089293322_4367-h-8.htm.xhtml#pgepubid00139"/>
+      <navPoint id="np-141" playOrder="141">
+        <navLabel>
+          <text>NEGOTIATIONS AT APPOMATTOX—INTERVIEW WITH LEE AT MCLEAN'S HOUSE—THE TERMS OF SURRENDER—LEE'S SURRENDER—INTERVIEW WITH LEE AFTER THE SURRENDER.</text>
+        </navLabel>
+        <content src="8598460694089293322_4367-h-8.htm.xhtml#pgepubid00140"/>
+      </navPoint>
+    </navPoint>
+    <navPoint id="np-142" playOrder="142">
+      <navLabel>
+        <text>CHAPTER LXVIII.</text>
+      </navLabel>
+      <content src="8598460694089293322_4367-h-8.htm.xhtml#pgepubid00141"/>
+      <navPoint id="np-143" playOrder="143">
+        <navLabel>
+          <text>MORALE OF THE TWO ARMIES—RELATIVE CONDITIONS OF THE NORTH AND SOUTH—PRESIDENT LINCOLN VISITS RICHMOND—ARRIVAL AT WASHINGTON—PRESIDENT LINCOLN'S ASSASSINATION—PRESIDENT JOHNSON'S POLICY.</text>
+        </navLabel>
+        <content src="8598460694089293322_4367-h-8.htm.xhtml#pgepubid00142"/>
+      </navPoint>
+    </navPoint>
+    <navPoint id="np-144" playOrder="144">
+      <navLabel>
+        <text>CHAPTER LXIX.</text>
+      </navLabel>
+      <content src="8598460694089293322_4367-h-8.htm.xhtml#pgepubid00143"/>
+      <navPoint id="np-145" playOrder="145">
+        <navLabel>
+          <text>SHERMAN AND JOHNSTON—JOHNSTON'S SURRENDER TO SHERMAN—CAPTURE OF MOBILE—WILSON'S EXPEDITION—CAPTURE OF JEFFERSON DAVIS—GENERAL THOMAS'S QUALITIES—ESTIMATE OF GENERAL CANBY.</text>
+        </navLabel>
+        <content src="8598460694089293322_4367-h-8.htm.xhtml#pgepubid00144"/>
+      </navPoint>
+    </navPoint>
+    <navPoint id="np-146" playOrder="146">
+      <navLabel>
+        <text>CHAPTER LXX.</text>
+      </navLabel>
+      <content src="8598460694089293322_4367-h-8.htm.xhtml#pgepubid00145"/>
+      <navPoint id="np-147" playOrder="147">
+        <navLabel>
+          <text>THE END OF THE WAR—THE MARCH TO WASHINGTON—ONE OF LINCOLN'S ANECDOTES—GRAND REVIEW AT WASHINGTON—CHARACTERISTICS OF LINCOLN AND STANTON—ESTIMATE OF THE DIFFERENT CORPS COMMANDERS.</text>
+        </navLabel>
+        <content src="8598460694089293322_4367-h-8.htm.xhtml#pgepubid00146"/>
+      </navPoint>
+    </navPoint>
+    <navPoint id="np-148" playOrder="148">
+      <navLabel>
+        <text>CONCLUSION.</text>
+      </navLabel>
+      <content src="8598460694089293322_4367-h-8.htm.xhtml#pgepubid00147"/>
+    </navPoint>
+    <navPoint id="np-149" playOrder="149">
+      <navLabel>
+        <text>APPENDIX</text>
+      </navLabel>
+      <content src="8598460694089293322_4367-h-8.htm.xhtml#pgepubid00148"/>
+      <navPoint id="np-150" playOrder="150">
+        <navLabel>
+          <text>REPORT OF LIEUTENANT-GENERAL U. S. GRANT, OF THE UNITED STATES ARMIES 1864-65.</text>
+        </navLabel>
+        <content src="8598460694089293322_4367-h-8.htm.xhtml#pgepubid00149"/>
+      </navPoint>
+    </navPoint>
+    <navPoint id="np-151" playOrder="151">
+      <navLabel>
+        <text>FOOTNOTE</text>
+      </navLabel>
+      <content src="8598460694089293322_4367-h-9.htm.xhtml#pgepubid00150"/>
+      <navPoint id="np-152" playOrder="152">
+        <navLabel>
+          <text>ORGANIZATION CHARTS—UNION AND CONFEDERATE</text>
+        </navLabel>
+        <content src="8598460694089293322_4367-h-9.htm.xhtml#pgepubid00151"/>
+      </navPoint>
+    </navPoint>
+    <navPoint id="np-153" playOrder="153">
+      <navLabel>
+        <text>THE FULL PROJECT GUTENBERG™ LICENSE</text>
+      </navLabel>
+      <content src="8598460694089293322_4367-h-10.htm.xhtml#pg-footer-heading"/>
+    </navPoint>
+  </navMap>
+</ncx>

@@ -1,0 +1,61 @@
+<?xml version='1.0' encoding='UTF-8'?>
+
+<package xmlns:opf="http://www.idpf.org/2007/opf" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:dcterms="http://purl.org/dc/terms/" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns="http://www.idpf.org/2007/opf" version="3.0" unique-identifier="id" xml:lang="en">
+  <metadata>
+    <dc:rights>Public domain in the USA.</dc:rights>
+    <dc:identifier id="id">http://www.gutenberg.org/10657</dc:identifier>
+    <dc:creator id="author_0">Julius Caesar</dc:creator>
+    <meta property="file-as" refines="#author_0">Caesar, Julius</meta>
+    <meta property="role" refines="#author_0" scheme="marc:relators">aut</meta>
+    <dc:contributor id="author_1">Thomas De Quincey</dc:contributor>
+    <meta property="file-as" refines="#author_1">De Quincey, Thomas</meta>
+    <meta property="role" refines="#author_1" scheme="marc:relators">aui</meta>
+    <dc:contributor id="author_2">W. A. McDevitte</dc:contributor>
+    <meta property="file-as" refines="#author_2">McDevitte, W. A. (William Alexander)</meta>
+    <meta property="role" refines="#author_2" scheme="marc:relators">trl</meta>
+    <dc:title>"De Bello Gallico" and Other Commentaries</dc:title>
+    <dc:language>en</dc:language>
+    <dc:subject>Gaul -- History -- Gallic Wars, 58-51 B.C.</dc:subject>
+    <dc:subject>Rome -- History -- Civil War, 49-48 B.C.</dc:subject>
+    <dc:date>2004-01-01</dc:date>
+    <meta property="dcterms:modified">2026-11-05T09:19:26Z</meta>
+    <dc:source>https://www.gutenberg.org/files/10657/10657-0.txt</dc:source>
+    <meta property="schema:accessMode">textual</meta>
+    <meta property="schema:accessibilityFeature">readingOrder</meta>
+    <meta property="schema:accessibilityHazard">none</meta>
+    <meta property="schema:accessModeSufficient">textual,visual</meta>
+    <meta property="schema:accessibilitySummary">This publication may not have complete alternative text descriptions.</meta>
+    <meta name="cover" content="item1"/>
+  </metadata>
+  <manifest>
+    <!--Image: 1600 x 2400 size=67750 -->
+    <item href="7983737152708062276_10657-cover.png" id="item1" media-type="image/png" properties="cover-image"/>
+    <item href="pgepub.css" id="item2" media-type="text/css"/>
+    <item href="0.css" id="item3" media-type="text/css"/>
+    <item href="1.css" id="item4" media-type="text/css"/>
+    <!--Chunk: size=246420 Split on p-->
+    <item href="6967141728863710961_10657-0-0.txt.xhtml" id="pg-header" media-type="application/xhtml+xml"/>
+    <!--Chunk: size=246318 Split on p-->
+    <item href="6967141728863710961_10657-0-1.txt.xhtml" id="id00203" media-type="application/xhtml+xml"/>
+    <!--Chunk: size=246743 Split on p-->
+    <item href="6967141728863710961_10657-0-2.txt.xhtml" id="id00388" media-type="application/xhtml+xml"/>
+    <!--Chunk: size=248902 Split on p-->
+    <item href="6967141728863710961_10657-0-3.txt.xhtml" id="id00583" media-type="application/xhtml+xml"/>
+    <!--Chunk: size=142720 Split on footer-->
+    <item href="6967141728863710961_10657-0-4.txt.xhtml" id="id00878" media-type="application/xhtml+xml"/>
+    <!--Chunk: size=19672-->
+    <item href="6967141728863710961_10657-0-5.txt.xhtml" id="pg-footer" media-type="application/xhtml+xml"/>
+    <item href="toc.xhtml" id="ncx" media-type="application/xhtml+xml" properties="nav"/>
+    <item href="toc.ncx" id="ncx2" media-type="application/x-dtbncx+xml"/>
+    <item href="wrap0000.xhtml" id="coverpage-wrapper" media-type="application/xhtml+xml" properties="svg"/>
+  </manifest>
+  <spine toc="ncx2">
+    <itemref idref="coverpage-wrapper"/>
+    <itemref idref="pg-header"/>
+    <itemref idref="id00203"/>
+    <itemref idref="id00388"/>
+    <itemref idref="id00583"/>
+    <itemref idref="id00878"/>
+    <itemref idref="pg-footer"/>
+  </spine>
+</package>

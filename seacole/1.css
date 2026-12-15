@@ -1,0 +1,166 @@
+p {
+    margin-top: 0.75em;
+    text-align: justify;
+    margin-bottom: 0.75em
+    }
+h1, h2, h3, h4, h5, h6 {
+    text-align: center;
+    clear: both
+    }
+hr {
+    width: 33%;
+    margin-top: 2em;
+    margin-bottom: 2em;
+    margin-left: auto;
+    margin-right: auto;
+    clear: both
+    }
+table {
+    margin-left: auto;
+    margin-right: auto
+    }
+@media screen {
+    body {
+        margin-left: 10%;
+        margin-right: 10%
+        }
+    }
+.pagedjs_page_content > div {
+    margin-left: 10%;
+    margin-right: 10%
+    }
+a {
+    text-decoration: none
+    }
+img {
+    border: none
+    }
+em {
+    font-style: italic
+    }
+.pagenum {
+    font-size: smaller;
+    text-align: right
+    }
+.blockquot {
+    margin-left: 5%;
+    margin-right: 10%;
+    padding-top: 1.5em;
+    padding-bottom: 1.5em
+    }
+.chaptop {
+    margin-left: 25%;
+    margin-right: 25%;
+    padding-top: 1.5em;
+    padding-bottom: 1.5em
+    }
+.bbox {
+    border: solid 2px;
+    padding: 1em
+    }
+.center {
+    text-align: center
+    }
+.smcap {
+    font-variant: small-caps
+    }
+.caption {
+    font-weight: bold
+    }
+.figcenter {
+    margin: auto;
+    text-align: center
+    }
+.footnotes {
+    border: dashed 1px
+    }
+.footnote {
+    margin-left: 10%;
+    margin-right: 10%;
+    font-size: 0.9em
+    }
+.footnote .label {
+    text-align: right
+    }
+.fnanchor {
+    vertical-align: 0.2em;
+    font-size: 0.8em;
+    text-decoration: none
+    }
+.poem {
+    margin-left: 10%;
+    margin-right: 10%;
+    text-align: left
+    }
+.poem br {
+    display: none
+    }
+.poem .stanza {
+    margin: 1em 0 1em 0
+    }
+.poem hr {
+    margin-left: 1em
+    }
+.poem span.i0 {
+    display: block;
+    margin-left: 0;
+    padding-left: 3em;
+    text-indent: -3em
+    }
+.poem span.i1 {
+    display: block;
+    margin-left: 1em;
+    padding-left: 3em;
+    text-indent: -3em
+    }
+.poem span.i2 {
+    display: block;
+    margin-left: 2em;
+    padding-left: 3em;
+    text-indent: -3em
+    }
+.poem span.i4 {
+    display: block;
+    margin-left: 4em;
+    padding-left: 3em;
+    text-indent: -3em
+    }
+.tdl {
+    text-align: left;
+    vertical-align: bottom
+    }
+.tdr {
+    text-align: right;
+    vertical-align: bottom;
+    padding-left: 2em
+    }
+.tdc {
+    text-align: center;
+    vertical-align: bottom;
+    padding-top: 2em
+    }
+.tdlsc {
+    text-align: left;
+    vertical-align: bottom;
+    padding-top: 2em;
+    font-variant: small-caps
+    }
+.address {
+    text-align: right;
+    margin-right: 4em
+    }
+.sig {
+    margin-left: 35%;
+    text-indent: -4em
+    }
+.space {
+    padding-left: 2em;
+    padding-right: 2em
+    }
+body {
+    background: initial;
+    color: initial
+    }
+a[href] {
+    text-decoration: underline
+    }
