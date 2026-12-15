@@ -1,0 +1,73 @@
+/* Screen layout for the archive's supplied XHTML editions. Keep wide tables
+   independently scrollable so they don't change the width of the text. */
+html {
+  background: #f5f1e8;
+  color: #192d3b;
+  overflow-wrap: anywhere;
+  scroll-padding-top: 4.5rem;
+}
+html body {
+  box-sizing: border-box;
+  margin: 0 auto !important;
+  max-width: 46rem !important;
+  padding: 0 clamp(1rem, 4vw, 2rem) 2rem !important;
+  font: var(--reading-size, 1.125rem)/1.65 Georgia, serif;
+  text-align: start;
+  background: #f5f1e8;
+  color: #192d3b;
+}
+body img, body svg {
+  max-width: 100% !important;
+  height: auto !important;
+}
+body :is(figure, .fig, .figcenter, .figleft, .figright, .illustration) {
+  box-sizing: border-box;
+  max-width: 100%;
+  margin-inline: auto;
+}
+body table, body pre {
+  display: block;
+  max-width: 100%;
+  overflow-x: auto;
+}
+body pre { white-space: pre-wrap; }
+body a { color: #21546d; }
+body a:focus-visible { outline: 3px solid #bb8524; outline-offset: 2px; }
+.book-nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-evenly;
+  flex-wrap: wrap;
+  clear: both;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  margin-block: 0 1.25rem;
+  border-bottom: 3px solid #caa765;
+  background: #192d3b;
+  font: 600 1rem/1.25 system-ui, sans-serif;
+  text-indent: 0;
+}
+.book-nav a {
+  color: #fff;
+  padding: .8rem .45rem;
+  text-decoration: none;
+}
+.book-nav a:hover, .book-nav a:focus-visible { color: #ffdf9e; text-decoration: underline; }
+.book-nav a:focus-visible { outline-offset: -3px; }
+@media (max-width: 38rem) {
+  .book-nav { font-size: .875rem; margin-inline: -1rem; }
+  body p { text-align: start; }
+  body :is(h1,h2,h3) { line-height: 1.3; }
+  body blockquote { margin-inline: .75rem; }
+  body :is(.fig, .figcenter, .figleft, .figright) { float: none; width: auto !important; }
+  body #pg-header div, body #pg-footer div { margin-left: 0; }
+}
+@media (max-width: 20rem), (max-height: 25rem) {
+  .book-nav { position: static; }
+  html { scroll-padding-top: 0; }
+}
+@media print {
+  .book-nav { display: none; }
+  body table, body pre { overflow: visible; }
+}
