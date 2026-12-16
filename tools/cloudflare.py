@@ -1,4 +1,4 @@
-"""Build an approved-only Cloudflare site. The test host must stay out of search."""
+"""Build the approved Cloudflare site. Keep the workers.dev address out of search."""
 import argparse
 import os
 import shutil
@@ -16,7 +16,14 @@ def build_cloudflare(production=False):
     with TemporaryDirectory(dir=ROOT) as temp:
         output = Path(temp)
         counts = assemble(output, preview=False)
-        if not production:
+        if production:
+            # Cloudflare applies this rule only on the public test hostname.
+            require((output / "sitemap.xml").is_file(), "Missing production sitemap")
+            (output / "_headers").write_text(
+                "https://human-history-archive.dnicely85.workers.dev/*\n"
+                "  X-Robots-Tag: noindex, nofollow\n"
+            )
+        else:
             require("X-Robots-Tag: noindex" in (output / "_headers").read_text(),
                     "Cloudflare trial needs a noindex header")
             require(not (output / "sitemap.xml").exists(), "Unexpected trial sitemap")

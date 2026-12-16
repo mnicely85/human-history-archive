@@ -25,7 +25,12 @@ class Cloudflare(unittest.TestCase):
                 for path in original.rglob("*"):
                     if path.is_file() and path.name != "_redirects":
                         self.assertEqual(path.read_bytes(), (site / path.relative_to(original)).read_bytes(), path)
-                self.assertFalse((site / "_headers").exists())
+                self.assertEqual((site / "_headers").read_text().splitlines(), [
+                    "https://human-history-archive.dnicely85.workers.dev/*",
+                    "  X-Robots-Tag: noindex, nofollow",
+                ])
+                self.assertIn("https://humanhistoryarchive.com/sitemap.xml",
+                              (site / "robots.txt").read_text())
                 build_cloudflare()
                 self.assertFalse((site / "sitemap.xml").exists())
                 self.assertIn("noindex", (site / "_headers").read_text())

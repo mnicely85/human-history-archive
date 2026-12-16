@@ -3,7 +3,7 @@
   "compatibility_date": "2026-01-01",
   "workers_dev": true,
   "preview_urls": false,
-  "build": { "command": "python3 tools/cloudflare.py" },
+  "build": { "command": "python3 tools/cloudflare.py --production" },
   "assets": {
     "directory": "./cloudflare-dist",
     "html_handling": "none",
