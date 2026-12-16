@@ -4,7 +4,7 @@
 
 The original application shell reads a generated data file. Human-editable catalogue data lives under `content/`. The build produces static pages, navigation, statistics, search summaries, chapter links and a sitemap. The seven source folders are unchanged. Generated copies receive one marked metadata block in each HTML or XHTML head. Tests compare the remaining bytes with the original files, including navigation, historical wording and artwork. Their additional edition pages are generated from the publication packages and existing chapter anchors. Stable links use `pages/<id>.html`. Renaming an ID after publication would break links.
 
-The baseline is 102 catalogue records, seven distinct complete supplied works in seven editions, two excerpt-only library readings, 29 discovery collections and 51 timeline events. Nine reading links open books because three use the Pepys edition. Related reading results are separate from the record count. Both builds include the approved Pepys article and standalone letter. Their hubs disappear automatically when no item is eligible.
+The baseline is 102 catalogue records, eight distinct complete supplied works in eight editions, two excerpt-only library readings, 29 discovery collections and 51 timeline events. Nine reading links open books because three use the Pepys edition. Related reading results are separate from the record count. Both builds include the approved Pepys article and standalone letter. Their hubs disappear automatically when no item is eligible.
 
 ## Publication review for the two Pepys readings · 15 December 2026
 
@@ -91,3 +91,21 @@ Run from a full checkout containing the original baseline commit. The test suite
 Content checks cannot establish legal clearance, author identity, historical truth or catalogue coverage.
 
 The two John Boston records remain flagged. Event-specific periods resolve the Babur and Nanjing start-date warnings. See [the release review](RELEASE-4.9.3.md) for remaining limitations and the private preview inventory.
+
+## Chesney reading text, 16 December 2026
+
+Open `/pages/chesney-1921.html#part-5` on the public site. The text covers Part I of the 1921 edition, printed pages 1–56 (PDF pages 21–76). The page picker and the small numbers within paragraphs connect the reading to the corresponding scans. Return links lead back to the printed page in the text. The other sections, the editor’s footnotes and the unaltered full PDF remain available. The introduction, additional notes, appendixes and index are separate from Chesney’s narrative.
+
+The editable transcription is `content/imports/chesney-1921/journal.json`. Each entry records the printed page, whether its first paragraph continues from the preceding page, and the paragraphs. A word split across a page boundary is completed on its opening page. The build generates both HTML and a credited plain-text file at `/pages/chesney-1921/journal.txt`. The scan staging script copies the independently edited text alongside the scans. It does not generate fresh reading text.
+
+This is a machine-assisted transcription. The PDF text layer was separated by type size and position, compared with a second OCR pass, and spot-checked against printed pages. The reading version omits running heads, footnote numbers and the editor’s footnotes. It normalizes ordinary spacing, line-end hyphenation, quotation marks and superscript abbreviations. Bracketed material in the 1921 narrative is retained. Some historical spelling and punctuation look unusual in print. Verify quotations, dates, amounts, ranks and names against the scans. The text has not received a complete independent line-by-line proofread or comparison with Chesney’s manuscript.
+
+Run `sh tools/check.sh` for the release gates, text and download comparison, all 56 text-to-scan mappings, navigation and layout checks. The archive owner approved publication of this edition and the Pepys reading layout on 16 December 2026. Other editions under review remain excluded.
+
+## Reading layouts for Chesney and Pepys
+
+Chesney’s on-screen text has 90 optional reading breaks. The checkbox above the text switches them off to restore the transcription’s paragraph layout. The breaks are editorial choices stored by printed page and opening phrase in `content/imports/chesney-1921/reading-breaks.json`. Each phrase must occur exactly once on its page. After correcting the transcription, check the affected breaks in the preview against the scans. The layout does not change the source text, punctuation, plain-text download or scan links. At desktop widths of 72 rem and above, the printed page numbers move to the left margin.
+
+The Pepys reader uses the Gutenberg 4200 edition’s bracketed note blocks and dash-delimited annotations. It handles mixed passages separately, including the Pall Mall note that shares a block with the rest of Pepys’s entry. Plain bracketed words and uncertain editorial additions remain in the text. Numbering starts again in each file. Press a number to read the note, then choose **Return to diary** or press Escape. The browser shows the original notes inline when printing, when JavaScript is disabled or when native dialogs are unavailable. This is a presentation change to the hosted diary. The two standalone Pepys readings are unchanged.
+
+Run `python3 -B tests/reader.py` after building the preview. The tests compare each Pepys file’s text before and after formatting, including all notes, ignoring whitespace. They also exercise the note dialog, focus return, journal layout switch, page links and reading widths on phone and PC sizes. Inspect September 1666 in the [diary](pepys/7333808663684546093_4200-h-27.htm.xhtml) and compare with the opening journal pages using the same Aa settings. Previously saved progress uses a percentage of page height, so the new spacing can shift the exact line restored.

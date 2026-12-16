@@ -65,7 +65,7 @@ class Safeguards(TestCase):
             output.mkdir()
             with patch.object(build, "CONTENT", source):
                 counts = build.assemble(output, False)
-            self.assertEqual(counts["completeWorks"], 8)
+            self.assertEqual(counts["completeWorks"], 9)
             self.assertEqual(counts["articles"], 1)
             self.assertEqual(counts["documents"], 1)
             self.assertIn("Chapter II", (output / "pages/test.html").read_text())
@@ -118,16 +118,16 @@ class Safeguards(TestCase):
                 dict(
                     articles=10 if folder=="preview" else 1,
                     documents=1,
-                    completeWorks=12 if folder=="preview" else 7,
-                    editions=13 if folder=="preview" else 7,
+                    completeWorks=13 if folder=="preview" else 8,
+                    editions=14 if folder=="preview" else 8,
                     collections=29,
                     records=102,
                     excerpts=2,
                 ),
             )
             chapters = json.loads(Path(folder + "/pages/chapters.json").read_text())
-            self.assertEqual(sum(map(len, chapters.values())), 537 if folder=="preview" else 393)
-            self.assertEqual(len(chapters), 13 if folder=="preview" else 7)
+            self.assertEqual(sum(map(len, chapters.values())), 545 if folder=="preview" else 401)
+            self.assertEqual(len(chapters), 14 if folder=="preview" else 8)
 
     def test_review_inventory(self):
         production = Path("dist/pages/data.js").read_text()
@@ -149,6 +149,37 @@ class Safeguards(TestCase):
             self.assertIn("Project Gutenberg", page)
         for root in ("dist", "preview"):
             self.assertFalse(list(Path(root).rglob("northup-frontispiece.jpg")))
+
+    def test_scan_gate(self):
+        import hashlib
+        row = read("imports/chesney-1921/book")
+        self.assertEqual(row["status"], "approved")
+        self.assertIn("https://humanhistoryarchive.com/pages/chesney-1921.html", Path("dist/sitemap.xml").read_text())
+        self.assertIn("chesney-1921", Path("dist/pages/search.json").read_text())
+        folder = Path("dist/pages/chesney-1921")
+        self.assertEqual(hashlib.sha256((folder / "original.pdf").read_bytes()).hexdigest(), row["sha256"])
+        self.assertEqual(len(list(folder.glob("*.jpg"))), 182)
+
+    def test_journal_text(self):
+        from lxml import html
+        source = read("imports/chesney-1921/journal")
+        doc = html.parse("dist/pages/chesney-1921.html")
+        pages = doc.xpath('//div[@class="journal-text"]//a')
+        self.assertEqual([p.get("href") for p in pages], [f"#scan-{n}" for n in range(21, 77)])
+        for n, marker in enumerate(pages, start=1):
+            self.assertEqual(marker.get("id"), f"journal-{n}")
+            self.assertTrue(doc.xpath(f'//*[@id="scan-{n+20}"]//a[@href="#journal-{n}"]'))
+            marker.drop_tree()
+        rendered = [compact(p.text_content()) for p in doc.xpath('//div[@class="journal-text"]/p')]
+        self.assertEqual(compact(" ".join(rendered)),
+                         compact(" ".join(p for row in source for p in row["paragraphs"])))
+        download = Path("dist/pages/chesney-1921/journal.txt").read_text()
+        self.assertEqual(download.strip().split("\n\n")[1:], rendered)
+        self.assertTrue(rendered[0].startswith("I was born in the townland of Dunclug"))
+        self.assertTrue(rendered[-1].endswith("most things unsuited."))
+        self.assertNotIn("THE JOURNAL OF ALEXANDER CHESNEY", download)
+        self.assertNotIn("^", download)
+        self.assertNotIn("I was born in the townland of Dunclug", Path("dist/pages/data.js").read_text())
 
     def test_calendar_evidence(self):
         from datetime import date, datetime
@@ -248,7 +279,7 @@ class Safeguards(TestCase):
 
     def test_search_and_seo(self):
         rows = json.loads(Path("preview/pages/search.json").read_text())
-        self.assertEqual(len(rows), 24)
+        self.assertEqual(len(rows), 25)
         for item in rows:
             page = (Path("preview") / item["url"]).read_text()
             self.assertIn("application/ld+json", page)

@@ -1,6 +1,7 @@
 """Create a checked, static site. Only explicit preview builds include review copies."""
 
 import argparse
+import hashlib
 import json
 import re
 import shutil
@@ -49,6 +50,52 @@ def asset(image, folder, pages):
         shutil.copyfile(folder / filename, dest)
 
 
+def copy_facsimile(row, folder, pages):
+    # Only the reviewed page range of this exact edition is supported.
+    require(row["id"] == "chesney-1921", "Unknown scan")
+    scans = [scan for part in row["chapters"] for scan in part["scans"]]
+    require([scan["number"] for scan in scans] == list(range(5, 187)), "Scan order mismatch")
+    journal = json.loads((folder / "journal.json").read_text())
+    section = unique(row["chapters"])["part-5"]
+    require([s["number"] for s in section["scans"]] == list(range(21, 77)),
+            "Unexpected journal scan range")
+    require([entry["page"] for entry in journal] == list(range(1, 57)),
+            "Missing or reordered journal page")
+    paragraphs = []
+    for entry in journal:
+        text = entry["paragraphs"]
+        require(isinstance(text, list) and text and all(isinstance(p, str) and p.strip() for p in text),
+                "Empty journal page")
+        require(isinstance(entry["continues"], bool), "Invalid paragraph break")
+        if entry["continues"]:
+            require(paragraphs, "Journal cannot begin with a continuation")
+            paragraphs[-1] += " " + text[0]
+            text = text[1:]
+        paragraphs.extend(text)
+    section["journal"] = journal
+    breaks = json.loads((folder / "reading-breaks.json").read_text())
+    for page, starts in breaks.items():
+        entry = journal[int(page) - 1]
+        for start in starts:
+            require(sum(p.count(start) for p in entry["paragraphs"]) == 1,
+                    f"Review journal reading break on page {page}: {start}")
+        entry["breaks"] = starts
+    dest = pages / row["id"]
+    dest.mkdir()
+    credit = (row["title"] + "\nEdited by E. Alfred Jones, The Ohio State University, 1921."
+              "\nPart I, printed pages 1–56. " + row["source"] + "\n" + row["rights"]
+              + "\nThe Human History Archive · Machine-assisted transcription. Check quotations "
+              "against the scans. Running heads, page numbers and editorial notes omitted. "
+              "Line breaks and superscripts normalized.")
+    (dest / "journal.txt").write_text("\n\n".join([credit, *paragraphs]) + "\n")
+    for name, checksum in [("original.pdf", row["sha256"])] + [
+        (str(scan["number"]) + ".jpg", scan["sha256"]) for scan in scans
+    ]:
+        data = (folder / name).read_bytes()
+        require(hashlib.sha256(data).hexdigest() == checksum, "Changed scan " + name)
+        (dest / name).write_bytes(data)
+
+
 def imported(row, folder, pages):
     fields(
         row,
@@ -68,6 +115,8 @@ def imported(row, folder, pages):
         "Unknown completeness",
     )
     require(row["chapterCount"] == len(row["chapters"]), "Missing imported chapter")
+    if row.get("facsimile"):
+        copy_facsimile(row, folder, pages)
     images = unique(row["images"])
     for image in images.values():
         asset(image, folder, pages)
@@ -76,6 +125,9 @@ def imported(row, folder, pages):
         fields(part, "title")
         require(re.fullmatch("part-[0-9]+", part["id"]), "Invalid part ID")
         part["href"] = "#" + part["id"]
+        if row.get("facsimile"):
+            fields(part, "scans")
+            continue
         if "markup" not in part:
             fields(part, "text")
             continue

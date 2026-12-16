@@ -62,6 +62,97 @@ const libraryReader = (() => {
   const button = (text, fn) => el("button",text,fn);
   const link = (text, url) => el("a",text,url);
   const resume = x => link(x.title + " · " + Math.round(x.position*100) + "%", x.path + (x.path.includes("#") ? "~" : "#at-") + x.position);
+  // Enhance the supplied Gutenberg edition only. Leave the source XHTML
+  // readable in full if the browser cannot open an accessible native dialog.
+  function formatDiary() {
+    const panel = el("dialog","");
+    if (!panel.showModal) return 0;
+    document.body.classList.add("pepys-diary");
+    const heading = el("h2","");
+    heading.id = "diaryNoteTitle";
+    panel.id = "diaryNote";
+    panel.setAttribute("aria-labelledby",heading.id);
+    const text = el("div","");
+    const back = button("Return to diary",()=>panel.close());
+    panel.append(heading,text,back);
+    document.body.append(panel);
+
+    function note(source) {
+      const group = el("span","");
+      group.className = "diary-note";
+      const original = el("span",source);
+      const marker = button("",()=>{
+        heading.textContent = "Editorial note " + marker.textContent;
+        text.textContent = source.trim().replace(/^—\[/,"[").replace(/\]\s*—$/,"]")
+          .replace(/\n[ \t]+(?=\S)/g," ");
+        marker.focus({preventScroll:true});
+        panel.showModal();
+        text.scrollTop = 0;
+        text.tabIndex = text.scrollHeight > text.clientHeight ? 0 : -1;
+      });
+      marker.setAttribute("aria-haspopup","dialog");
+      group.append(marker,original);
+      return group;
+    }
+
+    // Plain brackets often supply words or parts of names in the diary.
+    // Match only the edition's note delimiters and known mixed passages.
+    const inline = /—\[[^\[\]]+\](?:\s*—)?|\[(?:William Harbord sat as M\.P\.|Michael Nostradamus, a physician|From\s+a slip of paper inserted)[^\]]*\]/g;
+    const date = /^(\s*(?:(?:January|February|March|April|May|June|July|August|September|October|November|December)\s+)?\d{1,2}(?:st|nd|rd|th|d)\b\.?)/i;
+    const blocks = document.querySelectorAll("body > pre,.mynote > pre");
+    for (const block of blocks) {
+      const raw = block.textContent.trim();
+      if (raw.startsWith("[")) {
+        // The Pall Mall annotation and the rest of the entry share one pre.
+        const end = raw.startsWith("[The game was originally played") ? raw.indexOf("]")+1 : raw.length;
+        const before = block.previousElementSibling;
+        const after = block.nextElementSibling;
+        const paragraph = before?.localName === "p" ? before : el("p","");
+        if (!paragraph.parentNode) block.before(paragraph);
+        const interrupted = paragraph.textContent.trim() && !/[.!?][”’"]?$/.test(paragraph.textContent.trim());
+        paragraph.append(note(raw.slice(0,end)));
+        block.remove();
+        if (end < raw.length) paragraph.append(raw.slice(end));
+        else if (interrupted && after?.localName === "p" && !after.attributes.length && !date.test(after.textContent)) {
+          paragraph.append(" ",...after.childNodes);
+          after.remove();
+        }
+        continue;
+      }
+      if (/^3rd \(Lord’s day\).*Nostradamus/s.test(raw)) {
+        const p = el("p",raw);
+        block.replaceWith(p);
+      }
+    }
+    for (const block of document.querySelectorAll("body > p,body > pre")) {
+      for (const node of Array.from(block.childNodes)) {
+        if (node.nodeType !== Node.TEXT_NODE) continue;
+        const value = node.data;
+        let start = 0;
+        for (const match of value.matchAll(inline)) {
+          node.before(value.slice(start,match.index),note(match[0]));
+          start = match.index + match[0].length;
+          if (match[0].endsWith("—") && /[\p{L}\d]/u.test(value.charAt(start))) node.before(" ");
+        }
+        if (start) node.data = value.slice(start);
+      }
+      const first = block.firstChild;
+      const label = first?.nodeType === Node.TEXT_NODE && first.data.match(date);
+      if (label && block.localName === "p") {
+        const day = el("strong",label[0]);
+        day.className = "diary-date";
+        first.before(day);
+        first.deleteData(0,label[0].length);
+        block.classList.add("diary-entry");
+      }
+    }
+    const markers = document.querySelectorAll(".diary-note button");
+    markers.forEach((marker,i)=>{
+      marker.textContent = String(i+1);
+      marker.setAttribute("aria-label","Read editorial note " + (i+1));
+    });
+    return markers.length;
+  }
   function shelf() {
     const list = byId("shelf");
     const last = state.recent[0];
@@ -204,12 +295,14 @@ const libraryReader = (() => {
       const [id,title]=folder || [item.work,item.title];
       const base="/pages/"+id+".html";
       const contents=folder || item.kind==="Book" ? base+"#contents" : null;
+      const notes = folder && id === "pg-4200" && formatDiary();
       open(id,title,location.pathname,contents,contents?base+"#sources":"#reading-sources",location.hash.split("#at-")[1]);
       const body=document.querySelector(".book-nav") ? document.body : document.querySelector("article");
       if (body && !item.work) {
         const info=el("div","About "+Math.ceil(body.innerText.split(/\s+/).length/200)+" min · ");
         info.className="partInfo";
         info.append(link("Edition & sources",base+"#sources"));
+        if (notes) info.append(el("div","Select a number to read an editorial note."));
         document.querySelector(".book-nav")?.after(info);
       }
       addEventListener("hashchange",()=>{

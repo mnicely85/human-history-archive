@@ -178,8 +178,77 @@ def contents(chapters):
     return '<h2 id="contents">Contents</h2><ol>'  + "".join(entries) + "</ol>"
 
 
+def journal_text(entries):
+    # Keep paragraphs continuous across printed pages, including page references.
+    paragraphs = []
+    for entry in entries:
+        n = entry["page"]
+        marker = (f'<a class="page-ref" id="journal-{n}" href="#scan-{n+20}" '
+                  f'aria-label="View scan and notes for page {n}">{n}</a> ')
+        for pos, paragraph in enumerate(entry["paragraphs"]):
+            # Keep the transcription and download intact. Only the screen layout
+            # adds space at the reviewed phrases, never by guessing punctuation.
+            cuts = sorted(paragraph.index(start) for start in entry.get("breaks", [])
+                          if start in paragraph)
+            chunks = [h(paragraph[a:b]) for a, b in zip([0, *cuts], [*cuts, None])]
+            if pos == 0:
+                index = 1 if 0 in cuts else 0
+                chunks[index] = marker + chunks[index]
+            text = '<span class="reading-break"></span>'.join(chunks)
+            if pos == 0 and entry["continues"]:
+                paragraphs[-1] += " " + text
+            else:
+                paragraphs.append(text)
+    jumps = " ".join(
+        f'<a href="#journal-{n}" aria-label="Go to printed page {n}">{n}</a>'
+        for n in range(1, 57)
+    )
+    return (
+        '<p class="label">Machine-assisted transcription of the 1921 edition. '
+        'Select a page number to check the scan and editorial footnotes. '
+        'Names, dates and abbreviations may contain errors.</p>'
+        '<details class="journal-pages"><summary>Go to a printed page</summary>'
+        f'<div>{jumps}</div></details>'
+        '<label class="break-choice"><input type="checkbox" checked> '
+        'Add reading breaks within long paragraphs</label>'
+        '<div class="journal-text">' + "".join(f"<p>{p}</p>" for p in paragraphs) + '</div>'
+        '<p class="label">End of Chesney’s journal · ' + link("#part-6", "Additional notes")
+        + ' · ' + link("#part-5", "Back to the start") + '</p>'
+        '<h3>Journal scans and footnotes</h3>'
+    )
+
+
+def scan_section(row, chapter):
+    parts = [f'<h2>{h(chapter["title"])}</h2>']
+    if "journal" in chapter:
+        parts.append(journal_text(chapter["journal"]))
+    for scan in chapter["scans"]:
+        n = scan["number"]
+        label = f"PDF page {n}" if n < 21 else f"Page {n-20} · PDF page {n}"
+        if "journal" in chapter:
+            label = link(f"#journal-{n-20}", f"Return to text · page {n-20}") + f" · PDF page {n}"
+        src = f'{row["id"]}/{n}.jpg'
+        parts.append(f"""<figure class="scan" id="scan-{n}">
+<figcaption>{label} · {link(src, "Open full size")}</figcaption>
+<img loading="lazy" decoding="async" width="{scan["width"]}" height="{scan["height"]}"
+src="{src}" alt="PDF page {n} of the 1921 Chesney edition" />""")
+        if scan["ocr"]:
+            parts.append(f"""<details><summary>Machine transcription · may contain errors</summary>
+<div>{h(scan["ocr"])}</div></details>""")
+        parts.append('</figure>')
+    return "".join(parts)
+
+
 def book(row):
     text = f'<p class="standfirst">{h(row["author"])}</p><p>{h(row["summary"])}</p>'
+    if row.get("facsimile"):
+        text += '<p class="scanLinks">' + link("#part-5", "Start Chesney’s journal →")
+        text += ' · <a download href="chesney-1921/journal.txt">Download journal text</a>'
+        text += " · " + link(row["id"] + "/original.pdf", "Full PDF · 190 pages, 9.9 MB") + "</p>"
+        text += ('<p class="label">The reader shows PDF pages 5–186. The full PDF includes the '
+                 'outer leaves and library markings. The reading text omits running heads and footnotes. '
+                 'Line breaks, spacing and superscripts have been normalized. '
+                 'Each scan includes its original machine transcription.</p>')
     if row.get("path"):
         text += (
             "<p>"
@@ -197,7 +266,9 @@ def book(row):
     text += contents(row["chapters"])
     if not row.get("path"):
         for i, chapter in enumerate(row["chapters"]):
-            if "markup" in chapter:
+            if row.get("facsimile"):
+                part = scan_section(row, chapter)
+            elif "markup" in chapter:
                 part = ET.tostring(
                     ET.fromstring(chapter["markup"]), encoding="unicode", method="html"
                 )

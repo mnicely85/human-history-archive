@@ -62,3 +62,28 @@
 .edition .imported blockquote {margin-inline:.4em;padding:.6em}
 .edition .imported :is(ul,ol){padding-inline-start:1.25em}
 .edition .imported table {max-width:100%}
+.edition .scan {margin:2rem 0;border-top:1px solid #ba9d68}
+.edition .scan img {display:block;width:100%;height:auto}
+.edition .scan summary,.edition .scan figcaption,.edition .scanLinks a {cursor:pointer;padding:.75rem 0;display:inline-block}
+.edition .scan summary {display:list-item;font:600 .95rem/1.5 system-ui}
+.edition .scan details div {white-space:pre-line}
+.edition .journal-pages {margin:1.25em 0;border-block:1px solid #ba9d68}
+.edition .journal-pages summary {cursor:pointer;padding:.8rem 0;font:600 .95rem/1.5 system-ui}
+.edition .journal-pages div {display:grid;grid-template-columns:repeat(auto-fit,minmax(44px,1fr));padding-bottom:.5rem}
+.edition .journal-pages a {text-align:center;line-height:44px;font-size:1rem}
+.edition .break-choice {display:flex;align-items:center;gap:.55rem;min-height:44px;
+  cursor:pointer;font:500 .92rem/1.4 system-ui}
+.edition .break-choice input {accent-color:#24536e;width:1.2rem;height:1.2rem;flex:none}
+.edition .journal-text {max-width:calc(var(--measure,46rem) - 4rem);margin:1.4em auto}
+.edition .journal-text p {margin:0 0 1.2em;line-height:calc(var(--leading,1.7) + .08)}
+.edition .reading-break {display:block;height:1em}
+.edition .break-choice:has(input:not(:checked)) + .journal-text .reading-break {display:none}
+.edition .page-ref {display:inline-block;vertical-align:.28em;min-width:1.5rem;text-align:center;
+  font:600 .75em/1.5rem system-ui;text-decoration:underline;text-decoration-color:#ba9d68}
+@media (min-width:72rem) {
+  .edition .page-ref {float:left;margin-inline-start:-4rem;min-width:3rem;
+    line-height:2rem;border-right:1px solid #ba9d68;text-decoration:none}
+}
+.edition .page-ref:hover {background:var(--panel,#fff);text-decoration:underline}
+.edition :is(.page-ref,.scan,.imported) {scroll-margin-top:1.25rem}
+.edition :is(.page-ref,.scan):target {outline:2px solid #ba9d68;outline-offset:3px}

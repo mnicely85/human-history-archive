@@ -32,7 +32,7 @@ def check_books(browser, base, width):
         problem = page.evaluate("""() => {
             const root = document.documentElement;
             if (document.querySelector('parsererror')) return 'XML error';
-            if ([...document.images].some(img => !img.naturalWidth)) return 'image missing';
+            if ([...document.images].some(img => !img.naturalWidth && (img.complete || img.loading !== "lazy"))) return 'image missing';
             if (Math.abs(visualViewport.scale - 1) > .01) return 'scaled viewport';
             if (root.scrollWidth > innerWidth + 1) {
                 let node = [...document.querySelectorAll('body *')].find(el =>

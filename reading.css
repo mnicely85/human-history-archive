@@ -72,3 +72,72 @@ body a:focus-visible { outline: 3px solid #bb8524; outline-offset: 2px; }
   .book-nav { display: none; }
   body table, body pre { overflow: visible; }
 }
+
+/* Pepys. Preserve the original paragraphs and annotations for print. */
+.pepys-diary > p {
+  text-align: start;
+  text-indent: 0;
+  margin: 0 0 1.05em;
+}
+.pepys-diary > .diary-entry {
+  border-top: 1px solid #ba9d6880;
+  padding-top: 1.1em;
+  margin-top: 1.4em;
+}
+.pepys-diary > h2 + .diary-entry { border: 0; padding-top: 0; }
+.pepys-diary > h2 { margin: 1em 0; font-size: 1.35em; letter-spacing: .035em; }
+.pepys-diary > div[style="height: 4em;"] { display: none; }
+.pepys-diary .diary-date { color: var(--accent); }
+.pepys-diary .mynote { background: var(--panel); }
+.pepys-diary .partInfo div { font-weight: 400; margin-top: .3rem; }
+.diary-note > span { display: none; }
+.diary-note button {
+  display: inline-block;
+  vertical-align: .3em;
+  min-width: 1.5rem;
+  min-height: 1.5rem;
+  border: 1px solid #ba9d68;
+  border-radius: 50%;
+  padding: 0 .2em;
+  margin-inline: .12em;
+  background: var(--panel);
+  color: var(--accent);
+  cursor: pointer;
+  font: 600 .7em/1.2 system-ui;
+}
+.diary-note button:hover, .diary-note button:focus-visible { background: #23465c; color: white; }
+#diaryNote {
+  width: min(33em, 94vw);
+  box-sizing: border-box;
+  padding: clamp(1rem, 4vw, 2rem);
+  border: 1px solid #ba9d68;
+  border-top-width: 4px;
+  border-radius: .65rem;
+  background: var(--panel);
+  color: var(--print);
+  font: inherit;
+  text-align: start;
+}
+#diaryNote::backdrop { background: #0a1b2ab3; }
+#diaryNoteTitle {
+  text-align: start;
+  margin: 0 0 .8rem;
+  font: 600 1rem/1.4 system-ui;
+}
+#diaryNote > div { white-space: pre-line; max-height: 50dvh; overflow: auto; overscroll-behavior: contain; }
+#diaryNote button {
+  margin-top: 1rem;
+  min-height: 44px;
+  font: 600 .95rem/1.4 system-ui;
+  background: #23465c;
+  color: white;
+  padding: .5rem 1rem;
+  border-radius: .4rem;
+  border: none;
+  cursor: pointer;
+}
+html:has(#diaryNote[open]) { overflow: hidden; }
+@media print {
+  .diary-note > span { display: inline; }
+  .diary-note button, #diaryNote, .pepys-diary .partInfo { display: none; }
+}
