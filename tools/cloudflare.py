@@ -16,6 +16,10 @@ def build_cloudflare(production=False):
     with TemporaryDirectory(dir=ROOT) as temp:
         output = Path(temp)
         counts = assemble(output, preview=False)
+        if not production:
+            require("X-Robots-Tag: noindex" in (output / "_headers").read_text(),
+                    "Cloudflare trial needs a noindex header")
+            require(not (output / "sitemap.xml").exists(), "Unexpected trial sitemap")
         # With automatic HTML redirects disabled, preserve both / and /index.html.
         # The old netlify.app host's 301s must stay on Netlify.
         indexes = sorted(p.relative_to(output).as_posix() for p in output.rglob("index.html"))
