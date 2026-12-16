@@ -1,0 +1,12 @@
+{
+  "name": "human-history-archive",
+  "compatibility_date": "2026-01-01",
+  "workers_dev": true,
+  "preview_urls": false,
+  "build": { "command": "python3 tools/cloudflare.py" },
+  "assets": {
+    "directory": "./cloudflare-dist",
+    "html_handling": "none",
+    "not_found_handling": "none"
+  }
+}

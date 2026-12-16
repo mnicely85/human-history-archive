@@ -2,3 +2,6 @@
 /preview/
 __pycache__/
 *.pyc
+
+/cloudflare-dist/
+/.wrangler/

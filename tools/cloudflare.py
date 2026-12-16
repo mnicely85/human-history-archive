@@ -1,0 +1,39 @@
+"""Build an approved-only Cloudflare site. The test host must stay out of search."""
+import argparse
+import os
+import shutil
+from pathlib import Path
+from tempfile import TemporaryDirectory
+
+from build import assemble
+from validate import ROOT, require
+
+
+def build_cloudflare(production=False):
+    target = ROOT / "cloudflare-dist"
+    # The editorial --preview switch is deliberately unavailable here.
+    os.environ["CONTEXT"] = "production" if production else "deploy-preview"
+    with TemporaryDirectory(dir=ROOT) as temp:
+        output = Path(temp)
+        counts = assemble(output, preview=False)
+        # With automatic HTML redirects disabled, preserve both / and /index.html.
+        # The old netlify.app host's 301s must stay on Netlify.
+        indexes = sorted(p.relative_to(output).as_posix() for p in output.rglob("index.html"))
+        (output / "_redirects").write_text("".join(
+            f"/{name[:-len('index.html')]} /{name} 200\n" for name in indexes
+        ))
+        assets = [p for p in output.rglob("*") if p.is_file()]
+        require(len(assets) <= 20000, "Cloudflare Free file count exceeded")
+        for asset in assets:
+            require(asset.stat().st_size <= 25 * 1024**2, f"Cloudflare file too large: {asset.name}")
+        if target.exists():
+            require((target / "pages/data.js").is_file(), "Unexpected Cloudflare output directory")
+            shutil.rmtree(target)
+        output.rename(target)
+    print("Cloudflare", os.environ["CONTEXT"], counts)
+
+
+if __name__ == "__main__":
+    cli = argparse.ArgumentParser(description=__doc__)
+    cli.add_argument("--production", action="store_true", help="Generate indexable custom-domain metadata")
+    build_cloudflare(cli.parse_args().production)
