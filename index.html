@@ -89,14 +89,13 @@ button.read-link{justify-content:flex-start;text-align:left;width:auto;max-width
 .hub-grid a{box-shadow:0 3px 8px #172d3b12}.hub-grid a h3::after{content:' ›';color:#94743e}.hub-grid a:hover{text-decoration:none}
 @media(prefers-reduced-motion:reduce){button,a{transition:none!important}}
 </style><link rel="stylesheet" href="publishing.css"></head><body>
-<div class="top"><div class="brand">THE HUMAN HISTORY ARCHIVE<small>PRIMARY SOURCES · HUMAN EXPERIENCE</small></div><button aria-controls="mainNav" aria-expanded="false" class="nav-toggle" id="navToggle">☰ Menu</button><nav class="nav" id="mainNav"><a href="#home">Home</a><a href="#archive">Archive</a><a href="#library">Reading library</a><a href="#events">Timeline</a><a href="#places">World map</a><a href="#timeline">Historical eras</a><a href="#daily">This day in history</a><a href="#about">About</a></nav></div>
-<section class="hero" id="home"><div class="hero-inner"><div class="eyebrow">A living library of human experience</div>
+<!--masthead-->
+<section class="hero" id="home"><div class="hero-inner">
 <h1>History, told by those who lived it.</h1>
-<p>Discover the past through original diaries, letters, memoirs and eyewitness accounts from around the world.</p>
-
+<!--featured-reading-->
 </div></section><div class="searchbar global-search"><input id="q" aria-label="Search the historical archive" placeholder="Search people, places and events…" type="search"/><button id="searchBtn">Search archive</button></div>
-<main class="wrap"><section class="panel" id="daily"><div class="eyebrow" style="color:#9a7b45">This day in history</div><div id="dailyContent"></div></section><section id="homeHub"><div class="home-intro"><div class="eyebrow">Choose your journey</div><h2>Explore the archive</h2></div><div class="hub-grid"><a href="#library"><span>01 · READ</span><h3>Reading library</h3><p>Find books and short reads.</p></a><a href="#events"><span>02 · EXPLORE</span><h3>Interactive timeline</h3><p>Travel through the centuries.</p></a><a href="#places"><span>03 · DISCOVER</span><h3>World map</h3><p>Find accounts by location.</p></a><a href="#timeline"><span>04 · BROWSE</span><h3>Historical eras</h3><p>Choose a period of history.</p></a></div><div id="continue"></div><div id="highlights"></div><section class="featured"><div class="eyebrow">From the reading library</div><h2>Featured voices</h2><div id="featuredVoices"></div></section><p class="muted">Free access to historical sources. Explore complete editions, excerpts and links to external archives.</p></section><section class="panel" id="events"><h2>History through firsthand accounts</h2><p class="muted">Select an event to open its account. Collection links are identified in the record.</p><div class="journey-tools"><button aria-label="Scroll earlier" id="journeyPrev">← Earlier</button><button aria-label="Scroll later" id="journeyNext">Later →</button></div><p class="muted">Swipe along the timeline. Tap or hover over a marker to preview an account. Events are chronologically ordered, not spaced to scale.</p><div aria-label="Scrollable historical timeline" id="eventList" tabindex="0"></div><div aria-live="polite" id="eventPreview"></div></section><section class="panel" id="library"><h2>Reading library</h2><p class="muted">Choose a collection or search the original catalogue links below.</p><div id="bookShelf"></div><div id="readingLibrary"></div></section><section class="panel" hidden="" id="reader" tabindex="-1"></section>
-<section class="panel" id="timeline"><div class="section-head"><div><div class="eyebrow" style="color:#9a7b45">Browse by time</div><h2>Walk the timeline</h2></div><span class="muted">Select a period to filter the archive</span></div><div class="timeline" id="timelineGrid"></div></section>
+<main class="wrap"><section class="panel" id="daily"><div class="eyebrow" style="color:#9a7b45">Daily reading</div><div id="dailyContent"></div></section><section id="homeHub"><div class="home-intro"><h2>Explore the archive</h2></div><div class="hub-grid"><a href="pages/documents.html"><span>01 · READ</span><h3>Documents</h3><p>Read original letters and documents.</p></a><a href="#events"><span>02 · EXPLORE</span><h3>Interactive timeline</h3><p>Travel through the centuries.</p></a><a href="#places"><span>03 · DISCOVER</span><h3>World map</h3><p>Find accounts by location.</p></a><a href="#timeline"><span>04 · BROWSE</span><h3>Historical eras</h3><p>Choose a period of history.</p></a></div><div id="continue"></div><div id="highlights"></div><section class="featured"><div class="eyebrow">From the collection</div><h2>Featured voices</h2><div id="featuredVoices"></div></section><p class="muted">Free access to historical sources. Explore complete editions, excerpts and links to external archives.</p></section><section class="panel" id="events"><h2>History through firsthand accounts</h2><p class="muted">Select an event to open its account. Collection links are identified in the record.</p><div class="journey-tools"><button aria-label="Scroll earlier" id="journeyPrev">← Earlier</button><button aria-label="Scroll later" id="journeyNext">Later →</button></div><p class="muted">Swipe along the timeline. Tap or hover over a marker to preview an account. Events are chronologically ordered, not spaced to scale.</p><div aria-label="Scrollable historical timeline" id="eventList" tabindex="0"></div><div aria-live="polite" id="eventPreview"></div></section><section class="panel" id="library"><h2>Catalogue readings</h2><p class="muted">Choose a collection or search the original catalogue links below.</p><div id="bookShelf"></div><div id="readingLibrary"></div></section><section class="panel" hidden="" id="reader" tabindex="-1"></section>
+<section class="panel" id="timeline"><div class="section-head"><div><div class="eyebrow" style="color:#9a7b45">Browse by time</div><h2>Historical eras</h2></div><span class="muted">Select a period to filter the archive</span></div><div class="timeline" id="timelineGrid"></div></section>
 <section id="archive"><div class="section-head"><div><div class="eyebrow" style="color:#9a7b45">The collection</div><h2>Explore the archive</h2><div class="muted">Search people, events, places, descriptions, related reading and indexed excerpts. Individual accounts are kept separate from collection-level discovery gateways.</div></div></div>
 <div class="tabs" id="quickTabs"><button class="tab active" data-kind="">All records</button><button class="tab" data-kind="Individual source">Individual accounts</button><button class="tab" data-kind="Discovery collection">Archive collections</button><button class="tab" data-kind="Context / contrast (not firsthand)">Context &amp; contrasts</button></div>
 <div class="layout"><aside id="filters"><button aria-expanded="false" class="tab filter-toggle" id="filterToggle">Show filters</button><h3>Refine your search</h3>
@@ -122,9 +121,6 @@ button.read-link{justify-content:flex-start;text-align:left;width:auto;max-width
 
 
 const $=id=>document.getElementById(id);
-const navToggle=$("navToggle"),mainNav=$("mainNav");
-navToggle?.addEventListener("click",()=>{const open=mainNav.classList.toggle("open");navToggle.setAttribute("aria-expanded",String(open));navToggle.textContent=open?"✕ Close":"☰ Menu";});
-mainNav?.querySelectorAll("a").forEach(a=>a.addEventListener("click",()=>{mainNav.classList.remove("open");navToggle?.setAttribute("aria-expanded","false");if(navToggle)navToggle.textContent="☰ Menu";const p=a.dataset.periodJump;if(p){$("period").value=p;setTimeout(()=>{render();$("archive").scrollIntoView({behavior:"smooth"});},0);}}));
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const uniq=key=>[...new Set(data.map(x=>x[key]).filter(Boolean))].sort();
 if($("totalCount")) $("totalCount").textContent=data.length;
@@ -168,8 +164,9 @@ function submitSearch(){
  showView("archive");
  if(location.hash!=="#archive")history.pushState(null,"","#archive");
  render();
+ $("q").blur();
  $("results").focus({preventScroll:true});
- $("results").scrollIntoView({behavior:"smooth",block:"start"});
+ $("results").scrollIntoView({block:"start"});
 }
 $("searchBtn").onclick=submitSearch;
 $("q").addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();submitSearch()}});
@@ -190,11 +187,24 @@ function openReader(id,at){
  <button id="closeReader">Close reading</button><button data-detail="${esc(id)}" id="readingDetails">Record details</button><button id="shareReading">Copy reading link</button></div>
  ${t.section ? `<p><a href="${esc(t.section)}">Read the ${esc(t.sectionLabel)} diary entries</a></p>` : ""}
  <div class="reading-text" id="readingText">${t.book?`<a class="complete-book" href="${esc(t.book)}"><span class="book-symbol" aria-hidden="true">&#128214;</span><span class="book-label"><strong>Read the complete book</strong><small>${esc(t.bookLabel||"Illustrated edition")}</small></span><span class="book-chevron" aria-hidden="true">›</span></a><p class="book-free">Free to read · No download required</p>`:esc(t.text)}</div><p class="muted">${t.book?esc(x.full_text_status):"Selected excerpt, not the complete work."} Check the edition and local reuse terms. <a href="${esc(t.url)}">Source edition</a>.</p>`;
+ if(!t.book){
+   const next=articles.find(a=>a.records.includes(id)) || articles.find(a=>a.id==="chesney-crossing");
+   const onward=document.createElement("nav");
+   onward.className="next-reading";
+   onward.setAttribute("aria-label","Keep reading");
+   const link=browse("articles","Read another account →");
+   if(next){
+     link.href=next.url;
+     link.textContent+=" "+next.title+" · "+next.minutes+" min read";
+   }
+   onward.append(link);
+   $("readingText").after(onward);
+ }
  $("readingDetails").onclick=()=>details(id);
  $("shareReading").onclick=async()=>{try{await navigator.clipboard.writeText(location.href);$("shareReading").textContent="Link copied"}catch(e){prompt("Copy this reading link",location.href)}};
  readingSize.apply();
  const item=books.find(b=>b.records?.includes(id));
- libraryReader.open(item?.id||id,x.title,"/index.html#read-"+id,item?"/"+item.url+"#contents":null,t.url,at);
+ libraryReader.open(item?.id||id,x.title,archiveRoot+"index.html#read-"+id,item?archiveRoot+item.url+"#contents":null,t.url,at);
  $("smaller").onclick=()=>readingSize.adjust(-2);
  $("larger").onclick=()=>readingSize.adjust(2);
  $("closeReader").onclick=()=>{r.hidden=true;history.replaceState(null,"","#library");showView("library");window.scrollTo(0,0)};r.focus({preventScroll:true});if(at==null)r.scrollIntoView({behavior:"instant"});}
@@ -209,7 +219,23 @@ journey.innerHTML=events.map((e,i)=>`<button class="journey-stop" data-stop="${i
 function previewStop(i){const e=events[i],x=data.find(r=>r.id===e[3]);if(!x)return;journey.querySelectorAll('[data-stop]').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.stop===i)));$("eventPreview").innerHTML=`<div class="eyebrow">${yearLabel(e[0])} · ${esc(x.record_kind)}</div><h3>${esc(e[2])}</h3><b>${esc(x.creator)} · ${esc(x.title)}</b><p>${esc(x.description)}</p><button data-event-id="${esc(x.id)}">${readingTexts[x.id]?'Read on site':'Explore source record'}</button>${datedSource(e)}${relatedTo([x.id])}`;}
 journey.querySelectorAll('[data-stop]').forEach(b=>{const i=+b.dataset.stop;b.addEventListener('click',()=>previewStop(i));b.addEventListener('focus',()=>previewStop(i));b.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse')previewStop(i)});});
 $("journeyPrev").onclick=()=>journey.scrollBy({left:-journey.clientWidth*.8,behavior:'smooth'});$("journeyNext").onclick=()=>journey.scrollBy({left:journey.clientWidth*.8,behavior:'smooth'});previewStop(0);
-function daily(){const n=new Date(),key=String(n.getMonth()+1).padStart(2,"0")+"-"+String(n.getDate()).padStart(2,"0"),match=events.filter(e=>e[1]===key),pool=events.filter(e=>readingTexts[e[3]]),pick=pool[Math.floor(Date.UTC(n.getFullYear(),n.getMonth(),n.getDate())/86400000)%pool.length];$("dailyContent").innerHTML=`<h2>${esc(n.toLocaleDateString(undefined,{month:"long",day:"numeric"}))}</h2>${match.length?match.map(e=>`<p>${e[0]} · ${eventButton(e)}</p>${datedSource(e)}`).join(""):`<p>No verified anniversary is indexed for today yet.</p><p><b>Featured reading (not an anniversary):</b> ${eventButton(pick)}</p>`}`;}
+function daily(){
+ const now=new Date();
+ const day=String(now.getMonth()+1).padStart(2,"0")+"-"+String(now.getDate()).padStart(2,"0");
+ const matches=events.filter(event=>event[1]===day);
+ const box=$("dailyContent");
+ if(matches.length){
+   $("daily").querySelector(".eyebrow").textContent="This day in history";
+   box.innerHTML=`<h2>${esc(now.toLocaleDateString(undefined,{month:"long",day:"numeric"}))}</h2>`+
+     matches.map(e=>`<p>${e[0]} · ${eventButton(e)}</p>${datedSource(e)}`).join("");
+   return;
+ }
+ const options=articles.filter(a=>a.status==="approved" && a.url!==document.querySelector(".lead-story")?.getAttribute("href"));
+ if(!options.length){box.append(browse("articles","Browse Short Reads →"));return}
+ const serial=Math.floor(Date.UTC(now.getFullYear(),now.getMonth(),now.getDate())/86400000);
+ const pick=options[serial%options.length];
+ box.innerHTML=`<a href="${esc(pick.url)}"><h2>${esc(pick.title)} →</h2><span>${esc(pick.author)} · ${pick.minutes} min read</span></a>`;
+}
 $("readingLibrary").insertAdjacentHTML("beforebegin",'<p class="muted">Each reading includes a source link. Search covers the titles, authors and brief quotations below.</p><label for="librarySearch">Find an on-site reading</label><input id="librarySearch" type="search" placeholder="Search titles, authors or excerpts" style="width:100%;margin:8px 0;padding:10px">');function renderLibrary(){const q=$("librarySearch").value.toLowerCase().trim();$("readingLibrary").innerHTML=Object.keys(readingTexts).filter(id=>{const x=data.find(r=>r.id===id);return [x.title,x.creator,readingTexts[id].text].join(" ").toLowerCase().includes(q)}).map(id=>{const x=data.find(r=>r.id===id);return `<p><button class="read-link" data-event-id="${esc(id)}">${esc(x.title)}</button> · ${esc(x.creator)} <small>${readingTexts[id].book ? "Complete book" : "Brief quotation"}</small></p>`}).join("")||"<p>No hosted readings match your search.</p>";}$("librarySearch").addEventListener("input",renderLibrary);renderLibrary();
 daily();
 document.addEventListener("click",e=>{const b=e.target.closest("[data-event-id]");if(!b)return;
@@ -229,7 +255,7 @@ $("mapPins").innerHTML=pins.map((a,i)=>`<g role="button" tabindex="0" aria-label
 $("placeGrid").innerHTML=Object.entries(places).sort((a,b)=>b[1]-a[1]).map(([name,n])=>`<button class="mapitem" data-region-link="${esc(name)}"><b>${esc(name)}</b> ${n} records</button>`).join("");
 $("placeGrid").addEventListener("click",e=>{const b=e.target.closest("[data-region-link]");if(!b)return;$("q").value="";["period","type","evidence"].forEach(id=>$(id).value="");quickKind="";$("region").value=b.dataset.regionLink;showView("archive");history.pushState(null,"","#archive");render();window.scrollTo(0,0);});
 
-function showView(view){libraryReader.close();const ids=['home','homeHub','daily','events','library','reader','timeline','archive','places','about'];ids.forEach(id=>{const el=$(id);if(el)el.hidden=!(view===id||(view==='home'&&['homeHub','daily'].includes(id)));});document.querySelectorAll('#mainNav a').forEach(a=>{if(a.hash==='#'+view)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');});if(view==='places')setTimeout(()=>window.archiveMap?.invalidateSize(),100);}
+function showView(view){libraryReader.close();document.querySelector(".global-search").hidden=!["home","archive"].includes(view);const ids=['home','homeHub','daily','events','library','reader','timeline','archive','places','about'];ids.forEach(id=>{const el=$(id);if(el)el.hidden=!(view===id||(view==='home'&&['homeHub','daily'].includes(id)));});document.querySelectorAll('#mainNav a').forEach(a=>{if(a.hash==='#'+view)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');});if(view==='places')setTimeout(()=>window.archiveMap?.invalidateSize(),100);}
 function route(){const hash=location.hash.slice(1)||'home';
  if(hash.startsWith("event-")){
   const i=eventKeys.indexOf(hash);
@@ -240,6 +266,6 @@ function route(){const hash=location.hash.slice(1)||'home';
   if(i>=0){showView("places");selectPin(i);$("historyMap").scrollIntoView({block:"center"});return;}
  }
  if(hash.startsWith('read-')&&readingTexts[hash.slice(5).split('~')[0]]){openReader(...hash.slice(5).split('~'));return;}showView(['home','daily','events','library','timeline','archive','places','about'].includes(hash)?hash:'home');window.scrollTo(0,0);}
-window.addEventListener('hashchange',route);window.addEventListener('popstate',route);document.querySelector('.top .brand').addEventListener('click',()=>location.hash='home');
+window.addEventListener('hashchange',route);window.addEventListener('popstate',route);
 $('featuredVoices').innerHTML=Object.keys(readingTexts).slice(0,6).map(id=>{const x=data.find(r=>r.id===id);return `<button data-event-id="${esc(id)}"><b>${esc(x.creator)}</b><br>${esc(x.title)}<br><small>Read original text →</small></button>`}).join('');route();
 </script></body></html>

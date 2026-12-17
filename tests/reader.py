@@ -87,7 +87,7 @@ class Reader(BrowserCase):
                 # Recombine notes and diary in place, ignoring only layout whitespace and reader UI.
                 rendered = p.evaluate("""() => {
                     const body = document.body.cloneNode(true);
-                    body.querySelectorAll('.partInfo,#readingBar,#preferences,#diaryNote,.diary-note button')
+                    body.querySelectorAll('.archive-mast,.partInfo,#readingBar,#preferences,#diaryNote,.diary-note button')
                         .forEach(n => n.remove());
                     return body.textContent;
                 }""")

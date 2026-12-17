@@ -78,6 +78,7 @@ class Archive(BrowserCase):
 
     def test_library(self):
         p = self.page
+        p.click('#exploreMenu summary')
         p.click('#mainNav a[href="#library"]')
         badges = p.locator('#readingLibrary small').all_text_contents()
         self.assertEqual(badges.count('Complete book'), 9)
@@ -98,6 +99,7 @@ class Archive(BrowserCase):
 
     def test_era_and_reading_links(self):
         p = self.page
+        p.click('#exploreMenu summary')
         p.click('#mainNav a[href="#timeline"]')
         p.click('[data-period="Age of Revolutions"]')
         self.assertEqual(p.locator('#cards .card').count(), 9)
@@ -111,12 +113,14 @@ class Archive(BrowserCase):
 
     def test_geography_and_time(self):
         p = self.page
+        p.click('#exploreMenu summary')
         p.click('#mainNav a[href="#events"]')
         self.assertEqual(p.locator('[data-stop]').count(), 51)
         self.assertTrue(p.evaluate("""() => [...document.querySelectorAll('[data-stop]')].every((el,i)=>{
           el.click();
           return document.querySelector('#eventPreview button').dataset.eventId===events[i][3];
         })"""))
+        p.click('#exploreMenu summary')
         p.click('#mainNav a[href="#places"]')
         self.assertEqual(p.locator('[data-pin]').count(), 61)
         p.locator('[data-pin]').first.press('Enter')
@@ -136,8 +140,11 @@ class Archive(BrowserCase):
             with self.subTest(width=width):
                 p = self.open_site(width)
                 for route in ('home','library','events','places','timeline','daily','about','archive'):
-                    p.tap('#navToggle')
-                    p.tap(f'#mainNav a[href="#{route}"]')
+                    if route == 'home':
+                        p.tap('.archive-name')
+                    else:
+                        p.tap('#exploreMenu summary')
+                        p.tap(f'#mainNav a[href="#{route}"]')
                     p.wait_for_selector('#'+route, state='visible')
                     self.assertLessEqual(p.evaluate('document.documentElement.scrollWidth'), width+1)
                 p.tap('#filterToggle')

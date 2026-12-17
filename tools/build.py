@@ -8,11 +8,13 @@ import shutil
 import xml.etree.ElementTree as ET
 from datetime import date, datetime
 from math import ceil
+from html import escape
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
 from import_book import RASTER, TAGS
 from seo import NAME, SITE, book_metadata, crawl_files, metadata, public_build
+from navigation import assets, masthead
 from permissions import check_reading
 from templates import reading_directory, book, link, listings, page, sample_list, story
 from validate import (
@@ -177,6 +179,8 @@ def assemble(dest, preview):
     pages.mkdir()
     for file in (
         "archive-icon.svg",
+        "navigation.css",
+        "navigation.js",
         "index.html",
         "reading.js",
         "reading.css",
@@ -193,7 +197,7 @@ def assemble(dest, preview):
         "description": "History, told by those who lived it. Read firsthand accounts for free.",
         "url": SITE + "/",
     }, public)
-    home.write_text(home.read_text().replace("</head>", site + "</head>"))
+    home.write_text(home.read_text().replace("</head>", site + assets("") + "</head>").replace("<!--masthead-->", masthead(home=True)))
     chapters = []
     # Existing archive material keeps its URLs and its unresolved notices.
     # New catalogue entries and calendar data need an explicit sign-off.
@@ -494,6 +498,15 @@ def assemble(dest, preview):
             summary=labels[ed["completeness"]] + " · " + ed["type"] + ". " + ed.get("note", ""),
         )
     all_items = unique(items + books)
+    featured = all_items.get("born-a-freeman")
+    if featured and featured["status"] == "approved":
+        card = f"""<a class="lead-story" href="{escape(featured['url'])}">
+<span class="eyebrow">Featured short read · {featured['minutes']} min read</span>
+<h2>{escape(featured['title'])}</h2>
+<span class="lead-byline">{escape(featured['author'])} · {escape(featured['date'])}</span>
+<p>{escape(featured['subtitle'])}.</p>
+<span class="lead-action">Read his account <span aria-hidden="true">→</span></span></a>"""
+        home.write_text(home.read_text().replace("<!--featured-reading-->", card))
     groups = [
         ("articles", "Short Reads", "Article"),
         ("documents", "Documents", "Document"),
@@ -502,48 +515,45 @@ def assemble(dest, preview):
     hubs = []
     for key, title, kind in groups:
         rows = [row for row in all_items.values() if row["kind"] == kind]
-        if rows:
-            require(key not in all_items, "Reserved slug " + key)
-            hubs.append(
-                dict(
-                    id=key,
-                    title=title,
-                    kind="Browse",
-                    schema="CollectionPage",
-                    summary="Browse " + title.lower() + " in The Human History Archive.",
-                    url="pages/" + key + ".html",
-                    members=sorted(rows, key=lambda x: x.get("published") or "", reverse=True),
-                )
+        # Keep navigation intact even when a collection has no public items.
+        require(key not in all_items, "Reserved slug " + key)
+        hubs.append(
+            dict(
+                id=key,
+                title=title,
+                kind="Browse",
+                schema="CollectionPage",
+                summary="Browse " + title.lower() + " in The Human History Archive.",
+                url="pages/" + key + ".html",
+                members=sorted(rows, key=lambda x: x.get("published") or "", reverse=True),
             )
+        )
     # Provide ordinary crawlable links even before discovery.js runs.
     directory = " · ".join(link(hub["url"], hub["title"]) for hub in hubs)
     home.write_text(home.read_text().replace(
         '<footer class="footer">',
         '<footer class="footer"><nav aria-label="Reading collections">' + directory + '</nav>',
     ))
-    nav = " ".join(link(hub["id"] + ".html", hub["title"]) for hub in hubs)
-    nav += " " + link("../index.html#archive", "Archive")
-    nav += " " + link("shelf.html", "My shelf") + " " + link("about.html", "About")
     for key, title, schema, body in [
         ("shelf","My shelf","WebPage",'<p>Progress and bookmarks stay in this browser on this device. They do not automatically sync. Clearing site data removes them.</p><div id="shelf" tabindex="-1"></div>'),
         ("about","About the archive","AboutPage",(ROOT / "about.html").read_text()),
     ]:
         entry = dict(id=key,title=title,url="pages/"+key+".html",schema=schema,kind="Archive",
                      summary=title+" · The Human History Archive")
-        (dest / entry["url"]).write_text(page(entry,body,nav,not public))
+        (dest / entry["url"]).write_text(page(entry,body,masthead(current=key),not public))
     for hub in hubs:
         if hub["id"] == "articles":
             hub["summary"] = "Browse short historical readings by era, author and reading time."
             body = reading_directory(hub["members"], periods)
         else:
-            body = listings(hub["members"])
-        (dest / hub["url"]).write_text(page(hub, body, nav, not public))
+            body = listings(hub["members"]) or "<p>No published items in this collection yet.</p>"
+        (dest / hub["url"]).write_text(page(hub, body, masthead(current=hub["id"]), not public))
     for row in all_items.values():
         if row["kind"] == "Book":
             samples = [i for i in items if i["kind"] == "Article" and row["id"] in i["books"]]
             body = book(row, all_items.get(row.get("readingSample")), samples)
         else:
-            body = story(row, citations, images, editions)
+            body = story(row, citations, images, editions, all_items)
         related = []
         for key in row.get("related", []) + row.get("books", []):
             require(key in all_items, "Missing related item " + key)
@@ -566,7 +576,7 @@ def assemble(dest, preview):
                 + "".join("<p>" + a + "</p>" for a in links)
                 + "</aside>"
             )
-        (dest / row["url"]).write_text(page(row, body, nav, not public))
+        (dest / row["url"]).write_text(page(row, body, masthead(current={"Article":"articles","Book":"books"}.get(row["kind"])), not public))
 
     summaries = [
         {
@@ -639,7 +649,7 @@ def assemble(dest, preview):
                          schema="CollectionPage", status="review", url="pages/new-readings.html",
                          summary="Four historical readings and their source editions")
             (pages / "new-readings.html").write_text(
-                page(entry, sample_list(samples, all_items), nav, True))
+                page(entry, sample_list(samples, all_items), masthead(), True))
     crawl_files(dest, paths + chapters, public)
     check_links(dest)
     return counts

@@ -283,7 +283,8 @@ class Safeguards(TestCase):
                             head, sep, body = output.partition(b"<body")
                             head, count = re.subn(b"<!--archive-seo-->.*?<!--/archive-seo-->", b"", head, flags=re.S)
                             self.assertEqual(count, 1)
-                            output = head + sep + body
+                            output, menus = re.subn(b"<!--archive-menu-->.*?<!--/archive-menu-->", b"", head + sep + body, flags=re.S)
+                            self.assertEqual(menus, 1)
                         self.assertEqual(path.read_bytes(), output, path)
 
     def test_quotations(self):

@@ -51,9 +51,7 @@ function browse(key, title) {
 }
 
 function feature() {
-  const nav = document.getElementById("mainNav");
   const home = document.getElementById("highlights");
-  nav.append(browse("shelf","My shelf"));
   const stats = document.createElement("p");
   stats.className = "archive-counts";
   stats.textContent = [
@@ -70,13 +68,6 @@ function feature() {
     home.append(note);
   }
   if (articles.length) {
-    nav.children[1].before(browse("articles", "Short Reads"));
-    const paths = document.createElement("div");
-    paths.className = "reading-paths";
-    const short = browse("articles", "Short Reads · 5–10 min →");
-    const full = browse("books", "Browse books →");
-    paths.append(short, full);
-    document.querySelector(".hero-inner").append(paths);
     const shelf = document.getElementById("bookShelf");
     const collection = browse("articles", "Browse Short Reads by era →");
     collection.className = "publication-link";
@@ -86,25 +77,10 @@ function feature() {
     eraLink.id = "eraReads";
     eraLink.hidden = true;
     document.getElementById("relatedResults").before(eraLink);
-    const item = articles[0];
-    const lead = browse("articles", "");
-    lead.href = item.url;
-    lead.className = "lead-story";
-    const tag = document.createElement("span");
-    tag.className = "eyebrow";
-    tag.textContent = (item.status === "review" ? "Reading preview" : "Featured short read") +
-      "  /  " + item.minutes + " min read";
-    const title = document.createElement("h2");
-    title.textContent = item.title;
-    const copy = document.createElement("p");
-    copy.textContent = item.summary;
-    lead.append(tag, title, copy, "Read the excerpt →");
-    home.append(lead);
   }
   if (documents.length) {
     const link = browse("documents", "Browse individual documents →");
     link.className = "publication-link";
-    home.append(link);
     document.getElementById("archive").querySelector(".section-head").after(link.cloneNode(true));
   }
   const shelf = document.getElementById("bookShelf");

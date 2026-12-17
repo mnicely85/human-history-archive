@@ -10,6 +10,7 @@ python3 tests/publishing.py
 python3 tests/domain.py
 python3 tests/cloudflare.py
 TEST_SITE=dist python3 tests/interactions.py
+TEST_SITE=dist python3 tests/first_look.py
 TEST_SITE=dist python3 tests/discovery.py
 TEST_SITE=preview python3 tests/discovery.py
 python3 tests/reader.py

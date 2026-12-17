@@ -4,6 +4,7 @@ import re
 import xml.etree.ElementTree as ET
 from html import escape as h
 
+from navigation import assets
 from seo import NAME, SITE, metadata
 
 
@@ -52,10 +53,10 @@ def page(item, body, nav, preview):
 <title>{title} | {NAME}</title>
 <meta name="description" content="{summary}">
 {extra}
-<link rel="stylesheet" href="../publishing.css"><script defer src="../reading.js"></script>
+<link rel="stylesheet" href="../publishing.css">{assets("../")}<script defer src="../reading.js"></script>
 </head><body class="edition"{reader}>
 <a class="skip" href="#text">Skip to text</a>
-<header><a href="../index.html">{NAME}</a><nav aria-label="Archive">{nav}</nav></header>
+{nav}
 <main id="text"><article>
 <div class="kicker">{h("Short read" if item["kind"] == "Article" else item["kind"])}{label}</div>
 <h1>{title}</h1>
@@ -97,7 +98,7 @@ def prominent_notice(ed):
     notice = h(ed["notice"]).replace(
         "www.gutenberg.org", link("https://www.gutenberg.org", "www.gutenberg.org")
     )
-    return f'<p class="label">{notice} <a href="#source-licence">View licence</a></p>'
+    return f'<p class="label licence-opening">{notice} <a href="#source-licence">View licence</a></p>'
 
 
 def passage_path(citation):
@@ -109,28 +110,68 @@ def passage_path(citation):
     return "../" + path
 
 
-def story(row, citations, images, editions):
-    intro = f'<p class="standfirst">{h(row["intro"])}</p>'
+# Editorial pairings are suggestions only. Resolve against the selected build.
+FOLLOW_ON = {
+    "born-a-freeman": "learning-to-read", "learning-to-read": "equiano-at-sea",
+    "equiano-at-sea": "born-a-freeman", "the-sea": "caesars-gaul",
+    "caesars-gaul": "what-i-learned", "what-i-learned": "the-sea",
+    "road-from-kerman": "ships-of-india", "ships-of-india": "road-from-kerman",
+    "chesney-crossing": "printers-apprentice", "printers-apprentice": "chesney-crossing",
+    "sutters-mill": "fort-donelson", "fort-donelson": "shells-over-petersburg",
+    "shells-over-petersburg": "fort-donelson", "fire-and-household": "pepys-to-coventry",
+    "pepys-to-coventry": "fire-and-household", "plague-in-london": "fire-and-household",
+    "evelyn-vesuvius": "fire-and-household", "byron-from-gibraltar": "evelyn-vesuvius",
+    "orders-after-dark": "mother-seacole", "mother-seacole": "orders-after-dark",
+    "last-day-on-endurance": "the-sea",
+}
+
+
+def onward(row, citation, items):
+    path = passage_path(citation)
+    target = items.get(FOLLOW_ON.get(row["id"]))
+    links = []
+    if citation.get("edition") in items and path.startswith("../"):
+        links.append(f'<a href="{h(path)}">Continue in the book →<small>Read the source passage</small></a>')
+    if target and target["status"] == "approved":
+        links.append(f'<a href="{h(target["id"])}.html">Read another account →'
+                     f'<small>{h(target["title"])} · {h(target["author"])} · {target["minutes"]}&nbsp;min&nbsp;read</small></a>')
+    else:
+        links.append(link("articles.html", "Read another account →"))
+    if not path.startswith("../"):
+        links.append(link(path, "Open source edition on Project Gutenberg"))
+    return '<nav class="next-reading" aria-label="Keep reading">' + "".join(links) + '</nav>'
+
+
+def story(row, citations, images, editions, items):
+    sources = dict.fromkeys(citations[k].get("edition") for k in row["citations"])
+    notices = [editions[k] for k in sources if k and editions[k].get("licenseText")]
+    if row.get("externalNotice"):
+        notices.append(row["externalNotice"])
+    source_label = "Sources and licence" if notices else "Sources and notes"
+    body = (f'<div class="story-author">{h(row["author"])} · {h(row["date"])}</div>'
+            f'<div class="story-tools">{row["minutes"]} min read <a href="#reading-sources">{source_label}</a></div>')
+    body += "".join(prominent_notice(ed) for ed in notices)
+    # Keep content warnings and context that affects interpretation before the text.
+    upfront = row["id"] in {"equiano-at-sea", "shells-over-petersburg", "ships-of-india",
+                            "evelyn-vesuvius", "fort-donelson", "pepys-to-coventry"}
+    intro = f'<p class="label"><em>{h(row["intro"])}</em></p>'
+    if upfront:
+        body += intro
     if row["kind"] == "Document":
         paragraphs = re.split(r"\n[ \t]*\n", row["text"])
         text = "".join("<p>" + h(p) + "</p>" for p in paragraphs)
-        body = attribution(row) + f'<p class="label">{row["minutes"]} min read</p>' + intro + f'<div class="transcript">{text}</div>'
+        body += f'<div class="transcript">{text}</div>'
     else:
         firsthand = row.get("format") == "first-person"
-        body = f'<p class="standfirst">{h(row["subtitle"])}</p>'
-        if firsthand:
-            body += f'<p class="byline">{h(row["date"])} · {row["minutes"]} min read</p>'
-            intro = f'<p class="label"><em>{h(row["intro"])}</em></p>'
-        else:
-            body += attribution(row)
-            body += f'<p class="label">{row["minutes"]} min read · Original commentary</p>'
+        if not firsthand:
+            body += '<p class="label">Original commentary</p>'
         if row.get("featuredImage"):
             body += figure(images[row["featuredImage"]])
-        body += intro
         for section in row["sections"]:
             key = section["citation"]
             ref = link("#" + key, "Source " + str(row["citations"].index(key) + 1))
-            body += f"<h2>{h(section['heading'])}</h2>"
+            if section["heading"] != row["date"]:
+                body += f"<h2>{h(section['heading'])}</h2>"
             if firsthand:
                 for pos, passage in enumerate(section["passages"]):
                     body += f'<blockquote class="selection" cite="{h(passage_path(citations[key]))}">'
@@ -147,34 +188,22 @@ def story(row, citations, images, editions):
                 body += f'<p class="label">{ref}</p>'
             if section.get("image"):
                 body += figure(images[section["image"]])
-        if firsthand:
-            label = "Read the diary in this edition →" if row["id"]=="fire-and-household" else "Read the source passage →"
-            if not row["books"]:
-                label = "Open the source edition at Project Gutenberg →"
-            body += (
-                '<p class="label">'
-                + link(
-                    passage_path(citations[row["citations"][0]]),
-                    label,
-                )
-                + "</p>"
-            )
-            body += attribution(row)
-            if row.get("editionPortrait"):
-                edition = editions[row["books"][0]]
-                image, = [im for im in edition["images"] if im["id"] == row["editionPortrait"]]
-                body += '<div class="edition-portrait">' + figure(image) + '</div>'
-        body += '<p class="label">' + h(" · ".join(row["regions"] + row["categories"])) + "</p>"
+    body += onward(row, citations[row["citations"][0]], items)
+    if row.get("editionPortrait"):
+        edition = editions[row["books"][0]]
+        image, = [im for im in edition["images"] if im["id"] == row["editionPortrait"]]
+        body += '<div class="edition-portrait">' + figure(image) + '</div>'
     for ident in row.get("images", []):
         body += figure(images[ident])
-    sources = dict.fromkeys(citations[k].get("edition") for k in row["citations"])
-    notices = [editions[k] for k in sources if k and editions[k].get("licenseText")]
-    if row.get("externalNotice"):
-        notices.append(row["externalNotice"])
-    if notices:
-        body = ('<p class="label"><a href="#reading-sources">Sources and licence</a></p>'
-                + "".join(prominent_notice(ed) for ed in notices) + body)
-    body += '<aside id="reading-sources"><h2>Sources and editorial notes</h2><ol>'
+    body += '<aside id="reading-sources" tabindex="-1"><h2>Sources and editorial notes</h2>'
+    body += attribution(row)
+    if row.get("subtitle"):
+        body += f'<p>{h(row["subtitle"])}</p>'
+    if not upfront:
+        body += intro
+    if row["kind"] == "Article":
+        body += '<p class="label">' + h(" · ".join(row["regions"] + row["categories"])) + "</p>"
+    body += '<ol>'
     for key in row["citations"]:
         c = citations[key]
         pointer = passage_path(c)

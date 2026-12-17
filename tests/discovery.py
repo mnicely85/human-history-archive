@@ -12,8 +12,6 @@ class Discovery(BrowserCase):
         for width in (320, 375, 390, 768, 1280):
             with self.subTest(width=width):
                 p = self.open_site(width)
-                if width < 800:
-                    p.tap("#navToggle")
                 p.get_by_role("link", name="Short Reads", exact=True).first.click()
                 p.wait_for_url("**/pages/articles.html")
                 p.click('.teaser a[href="fire-and-household.html"]')
@@ -55,7 +53,7 @@ class Discovery(BrowserCase):
             self.assertGreaterEqual(p.locator(".teaser:visible").count(), 5)
             self.assertEqual(p.locator('[name=era]').input_value(), "")
             p.goto(self.base)
-            p.click(".reading-paths a:first-child")
+            p.click("#mainNav a:first-child")
             p.wait_for_url("**/pages/articles.html")
 
     def test_source_access(self):

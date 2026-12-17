@@ -1,5 +1,6 @@
 // Reuse the archive's reading size in the standalone XHTML documents.
 // Reading must still work with storage disabled or unavailable.
+const archiveRoot = new URL(".",document.currentScript.src).pathname;
 const readingSize = (() => {
   const key = "archive.readingSize";
   let size = 18;
@@ -30,7 +31,7 @@ const readingSize = (() => {
 const libraryReader = (() => {
   const root = document.documentElement;
   const byId = id => document.getElementById(id);
-  const key = "archive.library.1";
+  const key = "archive.library.1" + (archiveRoot === "/" ? "" : archiveRoot);
   let state, available = true, current, timer, bar, dialog, percent, saveButton;
   const defaults = {mode:"parchment", leading:"1.7", width:"46", saved:[], marks:[], recent:[]};
   function load() {
@@ -158,8 +159,8 @@ const libraryReader = (() => {
     const last = state.recent[0];
     const home = byId("continue");
     if (home) {
-      home.replaceChildren(link("My shelf", "/pages/shelf.html"));
-      if (last) home.append(" · Continue reading ", resume(last));
+      home.replaceChildren();
+      if (last) home.append("Continue reading ", resume(last));
     }
     if (!list) return;
     list.replaceChildren();
@@ -258,7 +259,7 @@ const libraryReader = (() => {
     });
     const options=button("Aa",()=>dialog.showModal());
     options.setAttribute("aria-label","Reading options");
-    bar.append(options,percent,mark,saveButton,link("My shelf","/pages/shelf.html"));
+    bar.append(options,percent,mark,saveButton,link("My shelf",archiveRoot+"pages/shelf.html"));
     document.body.append(bar,dialog);
     const prior=state.recent.find(x=>x.id===id);
     if (prior && at==null && prior.position>0) {
@@ -289,11 +290,11 @@ const libraryReader = (() => {
   return {open,close,start(folders) {
     function init(){
       shelf();
-      const folder=folders[location.pathname.split("/")[1]];
+      const folder=folders[location.pathname.slice(archiveRoot.length).split("/")[0]];
       const item=document.body.dataset;
       if(!folder && !item.work)return;
       const [id,title]=folder || [item.work,item.title];
-      const base="/pages/"+id+".html";
+      const base=archiveRoot+"pages/"+id+".html";
       const contents=folder || item.kind==="Book" ? base+"#contents" : null;
       const notes = folder && id === "pg-4200" && formatDiary();
       open(id,title,location.pathname,contents,contents?base+"#sources":"#reading-sources",location.hash.split("#at-")[1]);

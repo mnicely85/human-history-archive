@@ -1,5 +1,6 @@
 """Search metadata for generated pages and preserved book files."""
 import json
+from navigation import assets, book_header
 import os
 import xml.etree.ElementTree as ET
 from html import escape
@@ -44,7 +45,7 @@ def metadata(schema, public, kind="website"):
 
 
 def book_metadata(root, edition, public):
-    """Insert only a marked head block in build output. Keep all original bytes."""
+    """Add reversible metadata and navigation to build output only."""
     paths = []
     folder = root / edition["path"]
     # The same heading may recur in different files in a collected edition.
@@ -81,8 +82,9 @@ def book_metadata(root, edition, public):
                                        "url": SITE + "/pages/" + edition["id"] + ".html"},
                     }
                     block = f'<meta name="description" content="{escape(description)}" />' + metadata(schema, True)
-        insert = ("<!--archive-seo-->" + block + "<!--/archive-seo-->").encode()
+        insert = ("<!--archive-seo-->" + block + assets("../") + "<!--/archive-seo-->").encode()
         path.write_bytes(original[:cut] + insert + original[cut:])
+        book_header(path)
     return paths
 
 
