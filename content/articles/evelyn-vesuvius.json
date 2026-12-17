@@ -1,0 +1,54 @@
+{
+  "id": "evelyn-vesuvius",
+  "title": "On Mount Vesuvius",
+  "subtitle": "John Evelyn climbs above the Bay of Naples",
+  "author": "John Evelyn",
+  "date": "Naples · February 1645",
+  "year": 1645,
+  "period": "Early Modern World",
+  "locations": [],
+  "locationNote": "No new map position assigned.",
+  "events": [],
+  "subjects": [
+    "firsthand"
+  ],
+  "books": [
+    "pg-41218"
+  ],
+  "related": [],
+  "citations": [
+    "evelyn-vesuvius-source"
+  ],
+  "intro": "Evelyn records the climb under 7 February 1645. Dates follow the printed diary. This is a visit to the volcano centuries after the eruption of AD 79.",
+  "published": null,
+  "revised": "2026-12-16",
+  "status": "review",
+  "verification": "Continuous selection from the linked edition. The archive supplied the heading and added paragraph breaks for readability. Spelling and punctuation follow the EPUB.",
+  "rights": "Project Gutenberg identifies the source as public domain in the United States. Check local law elsewhere.",
+  "rightsChecked": true,
+  "jurisdiction": "US",
+  "format": "first-person",
+  "sections": [
+    {
+      "heading": "Diary · February 1645",
+      "citation": "evelyn-vesuvius-source",
+      "passages": [
+        [
+          "Climbing a steep hill, we came to the monastery and Church of the Carthusians, from whence is a most goodly prospect toward the sea and city, the one full of galleys and ships, the other of stately palaces, churches, monasteries, castles, gardens, delicious fields and meadows, Mount Vesuvius smoking, the promontory of Minerva and Misenum, Capreæ, Prochyta, Ischia, Pausilipum, Puteoli, and the rest, doubtless one of the most divertissant and considerable vistas in the world.",
+          "The church is most elegantly built; the very pavements of the common cloister being all laid with variously polished marbles, richly figured. They showed us a massy cross of silver, much celebrated for the workmanship and carving, and said to have been fourteen years in perfecting. The choir also is of rare art; but above all to be admired, is the yet unfinished church of the Jesuits, certainly, if accomplished, not to be equalled in Europe.",
+          "Hence, we passed by the Palazzo Caraffii, full of ancient and very noble statues: also the palace of the Orsini. The next day, we did little but visit some friends, English merchants, resident for their negotiation; only this morning at the Viceroy's Cavalerizza I saw the noblest horses that I had ever beheld, one of his sons riding the menage with that address and dexterity as I had never seen anything approach it.",
+          "4th February, 1645. We were invited to the collection of exotic rarities in the Museum of Ferdinando Imperati, a Neapolitan nobleman, and one of the most observable palaces in the city, the repository of incomparable rarities. Among the natural herbals most remarkable was the Byssus marina and Pinna marina; the male and female chameleon; an Onocrotatus; an extraordinary great crocodile; some of the Orcades Anates, held here for a great rarity; likewise a salamander; the male and female Manucordiata, the male having a hollow in the back, in which it is reported the female both lays and hatches her eggs; the mandragoras, of both sexes; Papyrus, made of several reeds, and some of silk; tables of the rinds of trees, written with Japonic characters; another of the branches of palm; many Indian fruits; a crystal that had a quantity of uncongealed water within its cavity; a petrified fisher's net; divers sorts of tarantulas, being a monstrous spider, with lark-like claws, and somewhat bigger.",
+          "5th February, 1645. This day we beheld the Vice-king's procession, which was very splendid for the relics, banners, and music that accompanied the Blessed Sacrament. The ceremony took up most of the morning.",
+          "6th February, 1645. We went by coach to take the air, and see the diversions, or rather madness of the Carnival; the courtesans (who swarm in this city to the number, as we are told, of 30,000, registered and paying a tax to the State) flinging eggs of sweet water into our coach, as we passed by the houses and windows. Indeed, the town is so pestered with these cattle, that there needs no small mortification to preserve from their enchantment, while they display all their natural and artificial beauty, play, sing, feign compliment, and by a thousand studied devices seek to inveigle foolish young men.",
+          "7th February, 1645. The next day, being Saturday, we went four miles out of town on mules, to see that famous volcano, Mount Vesuvius. Here we pass a fair fountain, called Labulla, which continually boils, supposed to proceed from Vesuvius, and thence over a river and bridge, where on a large upright stone, is engraven a notable inscription relative to the memorable eruption in 1630.",
+          "Approaching the hill, as we were able with our mules, we alighted, crawling up the rest of the proclivity with great difficulty, now with our feet, now with our hands, not without many untoward slips which did much bruise us on the various colored cinders, with which the whole mountain is covered, some like pitch, others full of perfect brimstone, others metallic, interspersed with innumerable pumices (of all which I made a collection), we at the last gained the summit of an extensive altitude.",
+          "Turning our faces toward Naples, it presents one of the goodliest prospects in the world; all the Baiæ, Cuma, Elysian Fields, Capreæ, Ischia, Prochyta, Misenus, Puteoli, that goodly city, with a great portion of the Tyrrhene Sea, offering themselves to your view at once, and at so agreeable a distance, as nothing can be more delightful. The mountain consists of a double top, the one pointed very sharp, and commonly appearing above any clouds, the other blunt.",
+          "Here, as we approached, we met many large gaping clefts and chasms, out of which issued such sulphurous blasts and smoke, that we dared not stand long near them. Having gained the very summit, I laid myself down to look over into that most frightful and terrible vorago, a stupendous pit of near three miles in circuit, and half a mile in depth, by a perpendicular hollow cliff (like that from the highest part of Dover Castle), with now and then a craggy prominency jetting out.",
+          "The area at the bottom is plane, like an even floor, which seems to be made by the wind circling the ashes by its eddy blasts. In the middle and centre is a hill, shaped like a great brown loaf, appearing to consist of sulphurous matter, continually vomiting a foggy exhalation, and ejecting huge stones with an impetuous noise and roaring, like the report of many muskets discharging. This horrid barathrum engaged our attention for some hours, both for the strangeness of the spectacle, and the mention which the old histories make of it, as one of the most stupendous curiosities in nature, and which made the learned and inquisitive Pliny adventure his life to detect the causes, and to lose it in too desperate an approach.",
+          "It is likewise famous for the stratagem of the rebel, Spartacus, who did so much mischief to the State lurking among and protected by, these horrid caverns, when it was more accessible and less dangerous than it is now; but especially notorious it is for the last conflagration, when, in anno 1630, it burst out beyond what it had ever done in the memory of history; throwing out huge stones and fiery pumices in such quantity, as not only environed the whole mountain, but totally buried and overwhelmed divers towns and their inhabitants, scattering the ashes more than a hundred miles, and utterly devastating all those vineyards, where formerly grew the most incomparable Greco; when, bursting through the bowels of the earth, it absorbed the very sea, and, with its whirling waters, drew in divers galleys and other vessels to their destruction, as is faithfully recorded.",
+          "We descended with more ease than we climbed up, through a deep valley of pure ashes, which at the late eruption was a flowing river of melted and burning brimstone, and so came to our mules at the foot of the mountain."
+        ]
+      ]
+    }
+  ]
+}

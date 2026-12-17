@@ -93,6 +93,13 @@ def edition_notice(ed):
 <div style="white-space:pre-wrap">{h(ed["licenseText"])}</div></details></aside>"""
 
 
+def passage_path(citation):
+    path = citation["path"]
+    if citation.get("anchor"):
+        return path.split("#")[0] + "#" + citation["anchor"]
+    return path
+
+
 def story(row, citations, images, editions):
     intro = f'<p class="standfirst">{h(row["intro"])}</p>'
     if row["kind"] == "Document":
@@ -117,7 +124,7 @@ def story(row, citations, images, editions):
             body += f"<h2>{h(section['heading'])}</h2>"
             if firsthand:
                 for pos, passage in enumerate(section["passages"]):
-                    body += f'<blockquote class="selection" cite="../{h(citations[key]["path"])}">'
+                    body += f'<blockquote class="selection" cite="../{h(passage_path(citations[key]))}">'
                     body += "".join(f"<p>{h(para)}</p>" for para in passage)
                     body += "</blockquote>"
                     if pos + 1 < len(section["passages"]) or section.get("cutAfter"):
@@ -136,12 +143,16 @@ def story(row, citations, images, editions):
             body += (
                 '<p class="label">'
                 + link(
-                    "../" + citations[row["citations"][0]]["path"],
+                    "../" + passage_path(citations[row["citations"][0]]),
                     label,
                 )
                 + "</p>"
             )
             body += attribution(row)
+            if row.get("editionPortrait"):
+                edition = editions[row["books"][0]]
+                image, = [im for im in edition["images"] if im["id"] == row["editionPortrait"]]
+                body += '<div class="edition-portrait">' + figure(image) + '</div>'
         body += '<p class="label">' + h(" · ".join(row["regions"] + row["categories"])) + "</p>"
     for ident in row.get("images", []):
         body += figure(images[ident])
@@ -152,7 +163,7 @@ def story(row, citations, images, editions):
     body += '<aside id="reading-sources"><h2>Sources and editorial notes</h2><ol>'
     for key in row["citations"]:
         c = citations[key]
-        pointer = "../" + c["path"] if c.get("path") else c["source"]
+        pointer = "../" + passage_path(c) if c.get("path") else c["source"]
         body += f'<li id="{key}">{link(pointer, c["label"])}'
         if c.get("edition"):
             edition = editions[c["edition"]]
@@ -239,8 +250,60 @@ src="{src}" alt="PDF page {n} of the 1921 Chesney edition" />""")
     return "".join(parts)
 
 
-def book(row):
+def reading_layout(tree):
+    """Add visual gaps in dense prose, preserving every text node in order."""
+    for div in tree.iter("div"):
+        if len(div) == 1 and div[0].tag == "br" and not "".join(div.itertext()).strip():
+            div.set("class", "spacer")
+    for paragraph in tree.iter("p"):
+        # Avoid changing links, emphasis, verse and inline notes.
+        for i, node in reversed(list(enumerate([paragraph, *paragraph]))):
+            text = node.tail if i else node.text
+            if not text or len(text) < 750:
+                continue
+            start = 0
+            splits = []
+            for match in re.finditer(r'''[.!?]["”]?(\s+)(?=["“A-Z])''', text):
+                end = match.end()
+                if end - start < 440 or len(text) - end < 150:
+                    continue
+                if re.search(r"\b(?:[A-Z]|St|Mr|Mrs|Dr|Col|Gen|Maj|Capt|Lieut|Rev|No|Esq)\.$",
+                             text[:match.start(1)]):
+                    continue
+                splits.append(end)
+                start = end
+            for cut in reversed(splits):
+                gap = ET.Element("span", {"class": "prose-gap"})
+                gap.tail = text[cut:]
+                text = text[:cut]
+                paragraph.insert(i, gap)
+            if i:
+                node.tail = text
+            else:
+                node.text = text
+    return tree
+
+
+def sample_list(books, items):
+    rows = []
+    for book in sorted(books, key=lambda b: items[b["readingSample"]]["year"]):
+        sample = items[book["readingSample"]]
+        rows.append(f"""<section class="sample">
+<p class="kicker">{sample['year']} · {sample['minutes']} min read</p>
+<h2>{link(sample['id']+'.html', sample['title'])}</h2>
+<p>{h(sample['subtitle'])}</p>
+<p class="label">{link(book['id']+'.html', book['title'])}</p>
+</section>""")
+    return '<p class="standfirst">Choose a short reading or open the edition beneath it.</p>' + "".join(rows)
+
+
+def book(row, sample=None):
     text = f'<p class="standfirst">{h(row["author"])}</p><p>{h(row["summary"])}</p>'
+    if row.get("readingSample"):
+        actions = [link("#part-2", "Start reading"), link("#contents", "Contents")]
+        if sample:
+            actions.append(link(sample["id"] + ".html", f'{sample["minutes"]}-minute excerpt'))
+        text += '<p class="volume-links">' + " · ".join(actions) + '</p>'
     if row.get("facsimile"):
         text += '<p class="scanLinks">' + link("#part-5", "Start Chesney’s journal →")
         text += ' · <a download href="chesney-1921/journal.txt">Download journal text</a>'
@@ -266,12 +329,16 @@ def book(row):
     text += contents(row["chapters"])
     if not row.get("path"):
         for i, chapter in enumerate(row["chapters"]):
+            if row.get("readingSample") and i == 0:
+                text += '<p id="part-1" class="label">The separate EPUB cover was omitted. The text begins below.</p>'
+                continue
             if row.get("facsimile"):
                 part = scan_section(row, chapter)
             elif "markup" in chapter:
-                part = ET.tostring(
-                    ET.fromstring(chapter["markup"]), encoding="unicode", method="html"
-                )
+                tree = ET.fromstring(chapter["markup"])
+                if row.get("readingSample"):
+                    reading_layout(tree)
+                part = ET.tostring(tree, encoding="unicode", method="html")
             else:
                 part = "<pre>" + h(chapter["text"]) + "</pre>"
             jumps = [link("#contents", "Back to contents")]
@@ -280,7 +347,11 @@ def book(row):
             if i+1 < len(row["chapters"]):
                 jumps.append(link(row["chapters"][i+1]["href"], "Next part"))
             text += f'<section class="imported" id="{chapter["id"]}"><nav>{" ".join(jumps)}</nav>{part}<nav>{" ".join(jumps)}</nav></section>'
-        text += "".join(figure(img) for img in row["images"])
+        if row.get("readingSample"):
+            text += '<p class="label">Images appear in their original positions. '
+            text += link(row["source"], "Source edition and credits") + '</p>'
+        else:
+            text += "".join(figure(img) for img in row["images"])
     return text
 
 

@@ -154,6 +154,15 @@ def verify_text(citation, text, editions=None):
         require(target == "pages/"+edition["id"]+".html", "Wrong source edition")
         chapter = unique(edition["chapters"])[fragment]
         xml = ET.ElementTree(ET.fromstring(chapter["markup"]))
+        if citation.get("anchor"):
+            require(xml.find(f'.//*[@id="{citation["anchor"]}"]') is not None, "Missing passage anchor")
+        if citation.get("omitNoteNumbers"):
+            require(edition["id"] == "pg-8901", "Unknown note layout")
+            for a in xml.iter("a"):
+                if re.fullmatch(r"#part-\d+-f\d+", a.get("href", "")):
+                    for sup in a.findall("sup"):
+                        if (sup.text or "").isdigit():
+                            sup.text = ""
         fragment = ""
     else:
         xml = ET.parse(ROOT / safe(target))
@@ -172,7 +181,7 @@ def verify_text(citation, text, editions=None):
     return contents.index(compact(text), start, end)
 
 
-def validate_image(image):
+def validate_image(image, *, review_copy=False):
     fields(
         image,
         "id",
@@ -187,7 +196,7 @@ def validate_image(image):
     )
     url(image["source"])
     require(
-        image.get("rightsChecked") is True and image.get("status") == "approved",
+        image.get("rightsChecked") is True and image.get("status") in ({"approved", "review"} if review_copy else {"approved"}),
         "Unverified illustration " + image["id"],
     )
 

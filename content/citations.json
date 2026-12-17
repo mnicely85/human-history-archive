@@ -102,5 +102,42 @@
     "label": "Julius Caesar, \"De Bello Gallico\" and Other Commentaries · Gallic Wars",
     "locator": "I.—All Gaul is divided into three parts, one of which ",
     "paragraphs": true
+  },
+  {
+    "id": "shells-over-petersburg-source",
+    "edition": "pg-57306",
+    "path": "pages/pg-57306.html#part-28",
+    "anchor": "sample-57306",
+    "label": "My Day: Reminiscences of a Long Life · Chapter XXI",
+    "locator": "Early in June the two armies",
+    "paragraphs": true
+  },
+  {
+    "id": "sutters-mill-source",
+    "edition": "pg-4361",
+    "path": "pages/pg-4361.html#part-2",
+    "anchor": "sample-4361",
+    "label": "Memoirs of General William T. Sherman — Complete · Volume I · Chapter II",
+    "locator": "Toward the close of June, 1848",
+    "paragraphs": true
+  },
+  {
+    "id": "byron-from-gibraltar-source",
+    "edition": "pg-8901",
+    "path": "pages/pg-8901.html#part-13",
+    "anchor": "sample-8901",
+    "label": "The Works of Lord Byron: Letters and Journals · Volume I · Letter 128 · To his Mother",
+    "locator": "Gibraltar, August 11th, 1809.",
+    "paragraphs": true,
+    "omitNoteNumbers": true
+  },
+  {
+    "id": "evelyn-vesuvius-source",
+    "edition": "pg-41218",
+    "path": "pages/pg-41218.html#part-4",
+    "anchor": "sample-41218",
+    "label": "The Diary of John Evelyn · Volume I of II · Diary · February 1645",
+    "locator": "Climbing a steep hill, we came",
+    "paragraphs": true
   }
 ]

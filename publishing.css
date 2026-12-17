@@ -87,3 +87,26 @@
 .edition .page-ref:hover {background:var(--panel,#fff);text-decoration:underline}
 .edition :is(.page-ref,.scan,.imported) {scroll-margin-top:1.25rem}
 .edition :is(.page-ref,.scan):target {outline:2px solid #ba9d68;outline-offset:3px}
+
+/* Review editions with the markup of the supplied Gutenberg files. */
+.edition .sample {padding-block:1.2rem;border-top:1px solid #ba9d68}
+.edition .sample h2 {margin:0;font-size:clamp(1.5rem,4vw,2rem)}
+.edition .sample .kicker {color:var(--accent,#24536e);margin-top:0}
+.edition .sample p {margin-bottom:.55rem}
+.edition .volume-links {font:600 1rem/2 system-ui}
+.edition .volume-links a {display:inline-block;padding-block:.4rem}
+.edition .prose-gap {display:block;height:1em}
+.edition [id^=sample-] {scroll-margin-top:1.2rem}
+.edition article:has(.volume-links) .imported {max-width:calc(var(--measure,46rem) - 4rem);margin-inline:auto}
+.edition article:has(.volume-links) .imported p {margin-block:1.12em}
+.edition article:has(.volume-links) .imported .spacer {display:none}
+.edition article:has(.volume-links) .imported img {object-fit:contain}
+.edition article:has(.volume-links) .imported img[width] {vertical-align:middle}
+.edition article:has(.volume-links) .imported div > img:only-child {display:block;margin:.75em auto}
+.edition[data-work="pg-8901"] .imported img {background:#fff}
+.edition[data-work="pg-8901"] .imported p:has(a[id*="-f"] > span:first-child) {border-top:1px solid #ba9d68;padding-top:.7rem}
+.edition[data-work="pg-8901"] .imported p:has(a[id*="-f"] > span) {font-size:.9em}
+.edition[data-work="pg-8901"] .imported h3 {margin-top:2rem}
+.edition[data-work="pg-41218"] .imported div > a[id*="-FNanchor"] + a {font:600 .75em system-ui;vertical-align:super}
+.edition .edition-portrait {max-width:21rem;margin:2rem auto}
+.edition .edition-portrait img {display:block;margin:0 auto .65rem}

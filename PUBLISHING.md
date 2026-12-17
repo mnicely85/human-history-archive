@@ -109,3 +109,20 @@ Chesney’s on-screen text has 90 optional reading breaks. The checkbox above th
 The Pepys reader uses the Gutenberg 4200 edition’s bracketed note blocks and dash-delimited annotations. It handles mixed passages separately, including the Pall Mall note that shares a block with the rest of Pepys’s entry. Plain bracketed words and uncertain editorial additions remain in the text. Numbering starts again in each file. Press a number to read the note, then choose **Return to diary** or press Escape. The browser shows the original notes inline when printing, when JavaScript is disabled or when native dialogs are unavailable. This is a presentation change to the hosted diary. The two standalone Pepys readings are unchanged.
 
 Run `python3 -B tests/reader.py` after building the preview. The tests compare each Pepys file’s text before and after formatting, including all notes, ignoring whitespace. They also exercise the note dialog, focus return, journal layout switch, page links and reading widths on phone and PC sizes. Inspect September 1666 in the [diary](pepys/7333808663684546093_4200-h-27.htm.xhtml) and compare with the opening journal pages using the same Aa settings. Previously saved progress uses a percentage of page height, so the new spacing can shift the exact line restored.
+
+## Four illustrated editions for review
+
+Open `/pages/new-readings.html` after running `python3 -B tools/build.py --preview`. The four books, four readings, their images and this index stay out of the public build. Each reading links to its starting paragraph. Selecting an excerpt at the top of a book opens the separate short reading.
+
+| Gutenberg number | Supplied edition | Selected passage | Words | Images |
+| --- | --- | --- | ---: | ---: |
+| 41218 | Evelyn, Diary, Volume I (1901) | Naples and Mount Vesuvius, February 1645 | 1,153 | 4 |
+| 8901 | Byron, Letters and Journals, Volume I (1898) | Letter 128, Gibraltar, August 1809 | 1,627 | 19 |
+| 4361 | Sherman, Memoirs, both volumes (1889) | Volume I, Chapter II, California gold fields | 1,628 | 23 |
+| 57306 | Pryor, My Day (1909) | Chapter XXI, Petersburg | 1,434 | 17 |
+
+The dates are from the supplied title or copyright pages. Each book also records the Gutenberg release date. The two standalone first volumes do not count toward the complete-work goal. The books retain the supplied readings, editorial notes and licence, including the plates after the Sherman licence. The Byron EPUB divides sentences into many adjacent blocks. These have been grouped as paragraphs, retaining the inline words in order. The short letter omits editorial reference numbers. The other selections retain continuous prose. The archive supplies the headings, introductory text and additional paragraph breaks. Original spelling and punctuation follow the digital editions. Manuscript accuracy remains unverified.
+
+The EPUB metadata identifies the editions as public domain in the United States. Image counts include Greek text facsimiles, maps, signatures and small typographical graphics. Each image is stored once with its source filename and SHA-256 digest in the filename. The four separate cover files are withheld because their provenance was not established. Book images are still under review. Publication requires checking and approving the associated images and book and excerpt records. Preserve the Gutenberg notices and licences. Recheck trademark terms before charging for access or distributing copies commercially, and check rights outside the US. No Fordham translation was imported.
+
+To compare the four imports with the source EPUBs, run `python3 -B tools/verify_epubs.py /path/to/uploads --editions 57306 8901 4361 41218`. The command checks the archive hashes, ordered spine, text after normalizing whitespace, rights metadata and retained image bytes. Run `sh tools/check.sh` to exercise the release gates, excerpt validation, browser navigation and responsive layouts.

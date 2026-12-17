@@ -142,6 +142,27 @@ class Reader(BrowserCase):
                 p.wait_for_function("document.querySelector('#scan-186 img').naturalWidth > 0")
                 self.assertIn("Page 166", p.inner_text("#scan-186"))
 
+    def test_four_readings(self):
+        for width in (390, 1440):
+            p = self.open_site(width)
+            for number in (41218, 8901, 4361, 57306):
+                with self.subTest(width=width, edition=number):
+                    p.goto(self.base + "pages/new-readings.html")
+                    p.click(f'a[href="pg-{number}.html"]')
+                    sample = p.locator('.volume-links a[href$=".html"]')
+                    self.assertRegex(sample.inner_text(), r"^[5-9]-minute excerpt$")
+                    sample.click()
+                    p.wait_for_selector("blockquote.selection")
+                    if number in (4361, 57306):
+                        p.locator(".edition-portrait img").scroll_into_view_if_needed()
+                        p.wait_for_function("document.querySelector('.edition-portrait img').naturalWidth > 0")
+                    p.get_by_text("Read the source passage", exact=False).click()
+                    p.wait_for_url(f"**#sample-{number}")
+                    p.wait_for_function("Math.abs(document.querySelector(':target').getBoundingClientRect().y)<48")
+                    self.assertTrue(p.evaluate("document.documentElement.scrollWidth <= innerWidth"))
+                    p.click('.volume-links a[href="#contents"]')
+                    p.wait_for_url("**#contents")
+
     def test_unavailable_storage(self):
         p=self.page
         p.add_init_script("Object.defineProperty(window,'localStorage',{get(){throw Error('blocked')}})")

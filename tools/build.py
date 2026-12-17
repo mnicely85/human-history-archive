@@ -13,7 +13,7 @@ from tempfile import TemporaryDirectory
 
 from import_book import RASTER, TAGS
 from seo import NAME, SITE, book_metadata, crawl_files, metadata, public_build
-from templates import book, link, listings, page, story
+from templates import book, link, listings, page, sample_list, story
 from validate import (
     COMPLETE,
     CONTENT,
@@ -39,8 +39,8 @@ def write_json(path, data):
     path.write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n")
 
 
-def asset(image, folder, pages):
-    validate_image(image)
+def asset(image, folder, pages, *, review_copy=False):
+    validate_image(image, review_copy=review_copy)
     filename = safe(image["file"])
     require(Path(filename).name == filename and Path(filename).suffix in RASTER, filename)
     dest = pages / filename
@@ -96,7 +96,7 @@ def copy_facsimile(row, folder, pages):
         (dest / name).write_bytes(data)
 
 
-def imported(row, folder, pages):
+def imported(row, folder, pages, *, preview=False):
     fields(
         row,
         "work",
@@ -111,7 +111,7 @@ def imported(row, folder, pages):
     url(row["source"])
     date.fromisoformat(row["editionDate"])
     require(
-        row["completeness"] in ("original", "supplied", "abridged", "excerpt"),
+        row["completeness"] in ("original", "supplied", "volume", "abridged", "excerpt"),
         "Unknown completeness",
     )
     require(row["chapterCount"] == len(row["chapters"]), "Missing imported chapter")
@@ -119,7 +119,10 @@ def imported(row, folder, pages):
         copy_facsimile(row, folder, pages)
     images = unique(row["images"])
     for image in images.values():
-        asset(image, folder, pages)
+        asset(image, folder, pages, review_copy=preview and row["status"]=="review")
+        if row.get("readingSample"):
+            require(hashlib.sha256((folder / image["file"]).read_bytes()).hexdigest() ==
+                    Path(image["file"]).stem, "Changed illustration")
     filenames = {image["file"]: image for image in images.values()}
     for part in unique(row["chapters"]).values():
         fields(part, "title")
@@ -156,7 +159,12 @@ def imported(row, folder, pages):
             if el.tag == "a" and el.get("href") and not "".join(el.itertext()).strip():
                 el.set("aria-label", "Source cross-reference " + el.get("href"))
             if el.tag == "img":
+                el.set("loading", "lazy")
                 require(el.get("src") in filenames, "Missing image")
+                image = filenames[el.get("src")]
+                if image.get("width") and image.get("height"):
+                    for dimension in ("width", "height"):
+                        el.set(dimension, str(int(image[dimension])))
                 if not el.get("alt"):
                     el.set("alt", filenames[el.get("src")]["alt"])
         part["markup"] = ET.tostring(tree, encoding="unicode")
@@ -354,10 +362,12 @@ def assemble(dest, preview):
         row = eligible(path)
         if row:
             period_check(row, periods)
-            editions[row["id"]] = imported(row, path.parent, pages)
+            editions[row["id"]] = imported(row, path.parent, pages, preview=preview)
             if row.get("withheldImages"):
-                last = row["chapters"][-1]
-                footer = ET.fromstring(last["markup"])[0]
+                # Some Gutenberg editions put enlarged illustrations after the licence.
+                last, = [part for part in row["chapters"]
+                         if f'id="{part["id"]}-pg-footer"' in part["markup"]]
+                footer = ET.fromstring(last["markup"]).find(f'.//*[@id="{last["id"]}-pg-footer"]')
                 marker = last["id"] + "-project-gutenberg-license"
                 start = list(footer).index(footer.find(f'./*[@id="{marker}"]'))
                 row.update(licensePath="pages/"+row["id"]+".html",
@@ -445,6 +455,7 @@ def assemble(dest, preview):
     labels = {
         "original": "Complete work",
         "supplied": "Complete supplied edition",
+        "volume": "Single volume of a multi-volume work",
         "abridged": "Abridged edition",
         "excerpt": "Excerpt",
     }
@@ -497,7 +508,10 @@ def assemble(dest, preview):
     for hub in hubs:
         (dest / hub["url"]).write_text(page(hub, listings(hub["members"]), nav, not public))
     for row in all_items.values():
-        body = book(row) if row["kind"] == "Book" else story(row, citations, images, editions)
+        if row["kind"] == "Book":
+            body = book(row, all_items.get(row.get("readingSample")))
+        else:
+            body = story(row, citations, images, editions)
         related = []
         for key in row.get("related", []) + row.get("books", []):
             require(key in all_items, "Missing related item " + key)
@@ -585,6 +599,15 @@ def assemble(dest, preview):
         },
     )
     paths = ["", "pages/about.html"] + [x["url"] for x in [*hubs, *all_items.values()] if x.get("status") != "review"]
+    if preview:
+        # Keep the selection list off the public site and sitemap.
+        samples = [b for b in books if b.get("readingSample") in all_items]
+        if samples:
+            entry = dict(id="new-readings", kind="Library", title="Four voices from the archive",
+                         schema="CollectionPage", status="review", url="pages/new-readings.html",
+                         summary="Four historical readings and their source editions")
+            (pages / "new-readings.html").write_text(
+                page(entry, sample_list(samples, all_items), nav, True))
     crawl_files(dest, paths + chapters, public)
     check_links(dest)
     return counts
