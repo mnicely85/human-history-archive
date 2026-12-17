@@ -57,7 +57,9 @@
     "jurisdiction": "US",
     "completeness": "supplied",
     "verification": "Preserved 4.9.1 edition. Original not independently collated.",
-    "note": "Complete here refers to the supplied digital edition. The archive has not independently checked every passage against the original."
+    "note": "Complete here refers to the supplied digital edition. The archive has not independently checked every passage against the original.",
+    "licensePath": "equiano/1814646163230664004_15399-h-4.htm.xhtml",
+    "sourceCredit": "The Interesting Narrative of the Life of Olaudah Equiano, Or Gustavus Vassa, The African / Written By Himself · Project Gutenberg 15399"
   },
   {
     "id": "pg-20203",
@@ -97,7 +99,9 @@
     "jurisdiction": "US",
     "completeness": "supplied",
     "verification": "Preserved 4.9.1 edition. Original not independently collated.",
-    "note": "Complete here refers to the supplied digital edition. The archive has not independently checked every passage against the original."
+    "note": "Complete here refers to the supplied digital edition. The archive has not independently checked every passage against the original.",
+    "licensePath": "grant/8598460694089293322_4367-h-10.htm.xhtml",
+    "sourceCredit": "Personal Memoirs of U. S. Grant, Complete · Project Gutenberg 4367"
   },
   {
     "id": "pg-4200",

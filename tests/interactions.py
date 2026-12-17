@@ -81,7 +81,7 @@ class Archive(BrowserCase):
         p.click('#mainNav a[href="#library"]')
         badges = p.locator('#readingLibrary small').all_text_contents()
         self.assertEqual(badges.count('Complete book'), 9)
-        self.assertEqual(badges.count('Excerpt'), 2)
+        self.assertEqual(badges.count('Brief quotation'), 2)
         for key in p.evaluate('Object.keys(readingTexts)'):
             p.locator(f'#readingLibrary [data-event-id="{key}"]').evaluate('el=>el.click()')
             self.assertTrue(p.url.endswith('#read-' + key))

@@ -21,11 +21,11 @@
   "citations": [
     "road-from-kerman-source"
   ],
-  "intro": "Selected passage. Heading added by the archive. […] marks omitted text. Original note numbers refer to the linked edition.",
-  "published": null,
-  "revised": "2026-12-15",
-  "status": "review",
-  "verification": "Selected with AI assistance and checked against the supplied text. The account reflects its author’s perspective. Editorial review pending.",
+  "intro": "Original wording with paragraph breaks added for reading. Reference numbers follow the source edition. […] marks omissions.",
+  "published": "2026-12-17",
+  "revised": "2026-12-17",
+  "status": "approved",
+  "verification": "Selected with AI assistance. The archive supplied the heading. The selection follows the supplied digital text. The full source edition is available separately through Project Gutenberg.",
   "rights": "Project Gutenberg identifies the supplied text as public domain in the US. Check local law elsewhere.",
   "rightsChecked": true,
   "jurisdiction": "US",
@@ -36,13 +36,42 @@
       "citation": "road-from-kerman-source",
       "passages": [
         [
-          "On departing from the city of Kerman you find the road for seven days most wearisome; and I will tell you how this is.{1} The first three days you meet with no water, or next to none. And what little you do meet with is bitter green stuff, so salt that no one can drink it; and in fact if you drink a drop of it, it will set you purging ten times at least by the way. It is the same with the salt which is made from those streams; no one dares to make use of it, because of the excessive purging which it occasions. Hence it is necessary to carry water for the people to last these three days; as for the cattle, they must needs drink of the bad water I have mentioned, as there is no help for it, and their great thirst makes them do so. But it scours them to such a degree that sometimes they die of it. In all those three days you meet with no human habitation; it is all desert, and the extremity of drought. Even of wild beasts there are none, for there is nothing for them to eat.{2}",
-          "After those three days of desert [you arrive at a stream of fresh water running underground, but along which there are holes broken in here and there, perhaps undermined by the stream, at which you can get sight of it. It has an abundant supply, and travellers, worn with the hardships of the desert, here rest and refresh themselves and their beasts.]{3}"
+          "On departing from the city of Kerman you find the road for seven days most wearisome; and I will tell you how this is.{1} The first three days you meet with no water, or next to none. And what little you do meet with is bitter green stuff, so salt that no one can drink it; and in fact if you drink a drop of it, it will set you purging ten times at least by the way.",
+          "It is the same with the salt which is made from those streams; no one dares to make use of it, because of the excessive purging which it occasions. Hence it is necessary to carry water for the people to last these three days; as for the cattle, they must needs drink of the bad water I have mentioned, as there is no help for it, and their great thirst makes them do so. But it scours them to such a degree that sometimes they die of it. In all those three days you meet with no human habitation; it is all desert, and the extremity of drought. Even of wild beasts there are none, for there is nothing for them to eat.{2}",
+          "After those three days of desert [you arrive at a stream of fresh water running underground, but along which there are holes broken in here and there, perhaps undermined by the stream, at which you can get sight of it. It has an abundant supply, and travellers, worn with the hardships of the desert, here rest and refresh themselves and their beasts.]{3}",
+          "You then enter another desert which extends for four days; it is very much like the former except that you do see some wild asses. And at the termination of these four days of desert the kingdom of Kerman comes to an end, and you find another city which is called Cobinan."
+        ],
+        [
+          "Cobinan is a large town.{1} The people worship Mahommet. There is much Iron and Steel and Ondanique, and they make steel mirrors of great size and beauty. They also prepare both Tutia (a thing very good for the eyes) and Spodium; and I will tell you the process.",
+          "They have a vein of a certain earth which has the required quality, and this they put into a great flaming furnace, whilst over the furnace there is an iron grating. The smoke and moisture, expelled from the earth of which I speak, adhere to the iron grating, and thus form Tutia, whilst the slag that is left after burning is the Spodium.{2}"
+        ],
+        [
+          "When you depart from this City of Cobinan, you find yourself again in a Desert of surpassing aridity, which lasts for some eight days; here are neither fruits nor trees to be seen, and what water there is is bitter and bad, so that you have to carry both food and water. The cattle must needs drink the bad water, will they nill they, because of their great thirst. At the end of those eight days you arrive at a Province which is called Tonocain.",
+          "It has a good many towns and villages, and forms the extremity of Persia towards the North.{1} It also contains an immense plain on which is found the Arbre Sol, which we Christians call the Arbre Sec; and I will tell you what it is like. It is a tall and thick tree, having the bark on one side green and the other white; and it produces a rough husk like that of a chestnut, but without anything in it. The wood is yellow like box, and very strong, and there are no other trees near it nor within a hundred miles of it, except on one side, where you find trees within about ten miles’ distance. And there, the people of the country tell you, was fought the battle between Alexander and King Darius.{2}",
+          "The towns and villages have great abundance of everything good, for the climate is extremely temperate, being neither very hot nor very cold. The natives all worship Mahommet, and are a very fine-looking people, especially the women, who are surpassingly beautiful."
+        ],
+        [
+          "On leaving the Castle, you ride over fine plains and beautiful valleys, and pretty hill-sides producing excellent grass pasture, and abundance of fruits, and all other products. Armies are glad to take up their quarters here on account of the plenty that exists. This kind of country extends for six days’ journey, with a goodly number of towns and villages, in which the people are worshippers of Mahommet. Sometimes also you meet with a tract of desert extending for 50 or 60 miles, or somewhat less, and in these deserts you find no water, but have to carry it along with you. The beasts do without drink until you have got across the desert tract and come to watering places.",
+          "So after travelling for six days as I have told you, you come to a city called Sapurgan. It has great plenty of everything, but especially of the very best melons in the world. They preserve them by paring them round and round into strips, and drying them in the sun. When dry they are sweeter than honey, and are carried off for sale all over the country. There is also abundance of game here, both of birds and beasts.{1}"
+        ],
+        [
+          "Balc is a noble city and a great, though it was much greater in former days. But the Tartars and other nations have greatly ravaged and destroyed it. There were formerly many fine palaces and buildings of marble, and the ruins of them still remain. The people of the city tell that it was here that Alexander took to wife the daughter of Darius.",
+          "Here, you should be told, is the end of the empire of the Tartar Lord of the Levant. And this city is also the limit of Persia in the direction between east and north-east.{1}",
+          "Now, let us quit this city, and I will tell you of another country called Dogana.{2}",
+          "When you have quitted the city of which I have been speaking, you ride some 12 days between north-east and east, without finding any human habitation, for the people have all taken refuge in fastnesses among the mountains, on account of the Banditti and armies that harassed them. There is plenty of water on the road, and abundance of game; there are lions too. You can get no provisions on the road, and must carry with you all that you require for these 12 days.{3}"
+        ],
+        [
+          "After those twelve days’ journey you come to a fortified place called Taican, where there is a great corn market.{1} It is a fine place, and the mountains that you see towards the south are all composed of salt. People from all the countries round, to some thirty days’ journey, come to fetch this salt, which is the best in the world, and is so hard that it can only be broken with iron picks. ’Tis in such abundance that it would supply the whole world to the end of time. [Other mountains there grow almonds and pistachioes, which are exceedingly cheap.]{2}",
+          "When you leave this town and ride three days further between north-east and east, you meet with many fine tracts full of vines and other fruits, and with a goodly number of habitations, and everything to be had very cheap. The people are worshippers of Mahommet, and are an evil and a murderous generation, whose great delight is in the wine shop; for they have good wine (albeit it be boiled), and are great topers; in truth, they are constantly getting drunk.",
+          "They wear nothing on the head but a cord some ten palms long twisted round it. They are excellent huntsmen, and take a great deal of game; in fact they wear nothing but the skins of the beasts they have taken in the chase, for they make of them both coats and shoes. Indeed, all of them are acquainted with the art of dressing skins for these purposes.{3}",
+          "When you have ridden those three days, you find a town called Casem,{4} which is subject to a count. His other towns and villages are on the hills, but through this town there flows a river of some size. There are a great many porcupines hereabouts, and very large ones too. When hunted with dogs, several of them will get together and huddle close, shooting their quills at the dogs, which get many a serious wound thereby.{5}",
+          "This town of Casem is at the head of a very great province, which is also called Casem. The people have a peculiar language. The peasants who keep cattle abide in the mountains, and have their dwellings in caves, which form fine and spacious houses for them, and are made with ease, as the hills are composed of earth.{6}",
+          "After leaving the town of Casem, you ride for three days without finding a single habitation, or anything to eat or drink, so that you have to carry with you everything that you require. At the end of those three days you reach a province called Badashan, about which we shall now tell you.{7}"
         ]
-      ],
-      "cutAfter": true
+      ]
     }
   ],
   "year": null,
-  "dateNote": "No precise year assigned to this selection."
+  "dateNote": "No precise year assigned to this selection.",
+  "approvedBy": "Archive owner"
 }

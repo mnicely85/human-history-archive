@@ -66,7 +66,7 @@ class Safeguards(TestCase):
             with patch.object(build, "CONTENT", source):
                 counts = build.assemble(output, False)
             self.assertEqual(counts["completeWorks"], 11)
-            self.assertEqual(counts["articles"], 5)
+            self.assertEqual(counts["articles"], 20)
             self.assertEqual(counts["documents"], 1)
             self.assertIn("Chapter II", (output / "pages/test.html").read_text())
             self.assertIn("fire-and-household.html", (output / "sitemap.xml").read_text())
@@ -85,7 +85,7 @@ class Safeguards(TestCase):
                 output.mkdir()
                 with patch.object(build, "CONTENT", source):
                     counts = build.assemble(output, preview)
-                self.assertEqual(counts["articles"], 14 if preview else 0)
+                self.assertEqual(counts["articles"], 20 if preview else 0)
                 self.assertEqual(counts["documents"], int(preview))
                 for name in ("fire-and-household", "pepys-to-coventry"):
                     page = output / f"pages/{name}.html"
@@ -116,7 +116,7 @@ class Safeguards(TestCase):
             self.assertEqual(
                 counts,
                 dict(
-                    articles=14 if folder=="preview" else 5,
+                    articles=20,
                     documents=1,
                     completeWorks=15 if folder=="preview" else 10,
                     editions=18 if folder=="preview" else 12,
@@ -146,7 +146,7 @@ class Safeguards(TestCase):
             page = (Path("preview") / href).read_text()
             self.assertIn("Review copy", page)
             self.assertIn("noindex", page)
-            self.assertIn("Project Gutenberg", page)
+            self.assertIn("The Ohio State University" if "chesney-1921" in item.get("books", []) else "Project Gutenberg", page)
         for root in ("dist", "preview"):
             self.assertFalse(list(Path(root).rglob("northup-frontispiece.jpg")))
 
@@ -239,7 +239,7 @@ class Safeguards(TestCase):
             page = html.fromstring(Path(f"dist/pages/{name}.html").read_text())
             source, = page.xpath('//aside[@class="source-notice"]')
             self.assertIn(edition["sourceCredit"], source.text_content())
-            self.assertIn(compact(notice), compact(source.xpath("./p")[-1].text_content()))
+            self.assertIn(compact(notice), compact(page.xpath('//p[a[@href="#source-licence"]]')[0].text_content()))
             self.assertEqual(compact(full), compact(source.find("details/div").text_content()))
             links = source.xpath(".//a/@href")
             self.assertIn(edition["source"], links)
@@ -309,9 +309,61 @@ class Safeguards(TestCase):
                 with self.assertRaises(ValueError):
                     check_links(root)
 
+    def test_short_read_scope(self):
+        from permissions import check_reading
+        grants = read("permissions")
+        citations = unique(read("citations"))
+        editions = unique(read("editions"))
+        for name in ["preview", "dist"]:
+            index = json.loads(Path(name, "pages/search.json").read_text())
+            articles = [r for r in index if r["kind"] == "Article"]
+            self.assertTrue(all(5 <= r["minutes"] <= 10 for r in articles))
+            if name == "preview":
+                covered = {k for r in articles for k in read("articles/" + r["id"])["books"]}
+                self.assertEqual(covered, {r["id"] for r in index if r["kind"] == "Book"})
+                self.assertEqual(len({k for r in articles for k in r["records"]}), 13)
+        row = read("articles/plague-in-london")
+        for key, value in [("commercial", "noncommercial"), ("source", "https://invalid.org")]:
+            with self.assertRaises(ValueError):
+                check_reading(row, citations, editions, {row["id"]: dict(grants[row["id"]], **{key:value})})
+        with self.assertRaises(ValueError):
+            check_reading(dict(row, featuredImage="unreviewed"), citations, editions, grants)
+        with self.assertRaises(ValueError):
+            verify_text(citations["orders-after-dark-source"], "different wording")
+
+    def test_selection_only_release(self):
+        from lxml import html
+        from permissions import check_reading
+        grants = read("permissions")
+        citations = unique(read("citations"))
+        catalogue = Path("dist/pages/search.json").read_text()
+        sitemap = Path("dist/sitemap.xml").read_text()
+        self.assertNotIn("park-at-sego", catalogue + sitemap)
+        self.assertFalse(Path("dist/pages/park-at-sego.html").exists())
+        self.assertFalse(Path("dist/permissions.csv").exists())
+        held = [key for key, grant in grants.items() if grant.get("selectionOnly")]
+        self.assertEqual(len(held), 6)
+        for key in held + ["orders-after-dark"]:
+            grant = grants[key]
+            self.assertIn("pages/" + key + ".html", sitemap)
+            page = Path("dist/pages", key + ".html").read_text()
+            doc = html.fromstring(page)
+            self.assertIn(grant["source"], doc.xpath('//a/@href'))
+            self.assertIn("1.E.7.", doc.get_element_by_id("source-licence").text_content())
+            self.assertIn("This eBook is for the use", doc.text_content())
+            self.assertNotIn("review pending", page.lower())
+            if key in held:
+                target = grant["edition"] + ".html"
+                self.assertNotIn(target, catalogue + page + sitemap)
+                self.assertFalse((Path("dist/pages") / target).exists())
+        key = "orders-after-dark"
+        with self.assertRaises(ValueError):
+            check_reading(read("articles/" + key), citations, {},
+                          {key: dict(grants[key], distribution="pending")})
+
     def test_search_and_seo(self):
         rows = json.loads(Path("preview/pages/search.json").read_text())
-        self.assertEqual(len(rows), 33)
+        self.assertEqual(len(rows), 39)
         for item in rows:
             page = (Path("preview") / item["url"]).read_text()
             self.assertIn("application/ld+json", page)

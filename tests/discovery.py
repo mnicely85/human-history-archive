@@ -14,7 +14,7 @@ class Discovery(BrowserCase):
                 p = self.open_site(width)
                 if width < 800:
                     p.tap("#navToggle")
-                p.get_by_role("link", name="Articles", exact=True).first.click()
+                p.get_by_role("link", name="Short Reads", exact=True).first.click()
                 p.wait_for_url("**/pages/articles.html")
                 p.click('.teaser a[href="fire-and-household.html"]')
                 p.wait_for_url("**/pages/fire-and-household.html")
@@ -30,6 +30,33 @@ class Discovery(BrowserCase):
                 p.wait_for_url("**/pages/pg-4200.html")
                 p.click('a[href$="#pgepubid00086"]')
                 self.assertEqual(p.inner_text(":target").strip(), "SEPTEMBER 1666")
+
+    def test_short_reads_by_era(self):
+        for width in (390, 1280):
+            p = self.open_site(width)
+            if width < 800:
+                p.tap("#filterToggle")
+            p.select_option("#period", label="Early Modern World")
+            p.click("#eraReads")
+            p.wait_for_url("**/articles.html?era=*")
+            self.assertEqual(p.locator('[name=era]').input_value(), "Early Modern World")
+            self.assertGreaterEqual(p.locator(".teaser:visible").count(), 2)
+            p.select_option('[name=time]', "5-7")
+            p.fill('[name=q]', "great fire")
+            p.press('[name=q]', 'Enter')
+            p.reload()
+            self.assertEqual(p.locator(".teaser:visible").count(), 1)
+            p.click('.teaser a[href="fire-and-household.html"]')
+            p.go_back()
+            self.assertEqual(p.locator('[name=q]').input_value(), "great fire")
+            p.select_option('[name=time]', "8-10")
+            self.assertIn("No readings", p.inner_text(".sr-count"))
+            p.click('button[type=reset]')
+            self.assertGreaterEqual(p.locator(".teaser:visible").count(), 5)
+            self.assertEqual(p.locator('[name=era]').input_value(), "")
+            p.goto(self.base)
+            p.click(".reading-paths a:first-child")
+            p.wait_for_url("**/pages/articles.html")
 
     def test_source_access(self):
         for width in (320, 390, 1280):

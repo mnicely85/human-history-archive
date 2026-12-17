@@ -13,7 +13,8 @@ from tempfile import TemporaryDirectory
 
 from import_book import RASTER, TAGS
 from seo import NAME, SITE, book_metadata, crawl_files, metadata, public_build
-from templates import book, link, listings, page, sample_list, story
+from permissions import check_reading
+from templates import reading_directory, book, link, listings, page, sample_list, story
 from validate import (
     COMPLETE,
     CONTENT,
@@ -182,6 +183,7 @@ def assemble(dest, preview):
         "reader-ui.css",
         "publishing.css",
         "discovery.js",
+        "short-reads.js",
     ):
         shutil.copyfile(ROOT / file, dest / file)
     home = dest / "index.html"
@@ -358,11 +360,23 @@ def assemble(dest, preview):
         if release(row, preview):
             return row
 
+    permissions = read("permissions")
+    selection_sources = {p["edition"] for p in permissions.values() if p.get("selectionOnly")}
+    # A citation can be verified against a review EPUB without exporting the book or its files.
+    citation_only = set()
     for path in sorted(CONTENT.glob("imports/*/book.json")):
         row = eligible(path)
+        if not row and path.parent.name in selection_sources:
+            row = json.loads(path.read_text())
+            require(row["status"] == "review" and row["id"] == path.parent.name
+                    and row["rightsChecked"] is True, "Unchecked reference edition")
+            citation_only.add(row["id"])
         if row:
             period_check(row, periods)
-            editions[row["id"]] = imported(row, path.parent, pages, preview=preview)
+            if row["id"] in citation_only:
+                editions[row["id"]] = row
+            else:
+                editions[row["id"]] = imported(row, path.parent, pages, preview=preview)
             if row.get("withheldImages"):
                 # Some Gutenberg editions put enlarged illustrations after the licence.
                 last, = [part for part in row["chapters"]
@@ -370,7 +384,7 @@ def assemble(dest, preview):
                 footer = ET.fromstring(last["markup"]).find(f'.//*[@id="{last["id"]}-pg-footer"]')
                 marker = last["id"] + "-project-gutenberg-license"
                 start = list(footer).index(footer.find(f'./*[@id="{marker}"]'))
-                row.update(licensePath="pages/"+row["id"]+".html",
+                row.update(licensePath=None if row["id"] in citation_only else "pages/"+row["id"]+".html",
                            licenseAnchor=last["id"]+"-pg-footer-heading",
                            sourceCredit=" · ".join([row["author"],row["title"],row["id"]]+row["translators"]+row["editors"]),
                            notice=" ".join("".join(footer.find("blockquote").itertext()).split()),
@@ -407,6 +421,7 @@ def assemble(dest, preview):
                     verify_text(cite, cite["locator"], editions)
                 else:
                     url(cite["source"])
+            check_reading(row, citations, editions, permissions)
             used = list(row.get("images", [])) + [row.get("featuredImage")]
             if kind == "Article":
                 fields(row, "subtitle", "sections")
@@ -443,13 +458,19 @@ def assemble(dest, preview):
             if row.get("featuredImage"):
                 row["socialImage"] = "pages/" + images[row["featuredImage"]]["file"]
             row["regions"] = [places[k]["region"] for k in row["locations"]]
-            if not row["regions"]:
+            if not row["regions"] and row["books"]:
                 row["regions"] = editions[row["books"][0]]["regions"]
             row["categories"] = [subjects[k]["title"] for k in row["subjects"]]
             row["records"] = sorted(
-                {places[k]["record"] for k in row["locations"]}
+                set(row.get("catalogue", []))
+                | {places[k]["record"] for k in row["locations"]}
                 | {events[k]["record"] for k in row["events"]}
             )
+            require(set(row["records"]) <= records.keys(), "Unknown catalogue record")
+            if set(row["books"]) & citation_only:
+                require(set(row["books"]) == {permissions[row["id"]]["edition"]},
+                        "Selection must reference its own edition")
+                row["books"] = []
             items.append(row)
 
     labels = {
@@ -459,7 +480,12 @@ def assemble(dest, preview):
         "abridged": "Abridged edition",
         "excerpt": "Excerpt",
     }
-    books = list(editions.values())
+    # Only link to public URLs. Never expose a review-only chapter path in the release.
+    for cite in citations.values():
+        if cite.get("edition") in citation_only:
+            cite["source"] = editions[cite["edition"]]["source"]
+            cite.pop("path")
+    books = [ed for key, ed in editions.items() if key not in citation_only]
     for ed in books:
         ed.update(
             kind="Book",
@@ -469,7 +495,7 @@ def assemble(dest, preview):
         )
     all_items = unique(items + books)
     groups = [
-        ("articles", "Articles", "Article"),
+        ("articles", "Short Reads", "Article"),
         ("documents", "Documents", "Document"),
         ("books", "Books", "Book"),
     ]
@@ -506,10 +532,16 @@ def assemble(dest, preview):
                      summary=title+" · The Human History Archive")
         (dest / entry["url"]).write_text(page(entry,body,nav,not public))
     for hub in hubs:
-        (dest / hub["url"]).write_text(page(hub, listings(hub["members"]), nav, not public))
+        if hub["id"] == "articles":
+            hub["summary"] = "Browse short historical readings by era, author and reading time."
+            body = reading_directory(hub["members"], periods)
+        else:
+            body = listings(hub["members"])
+        (dest / hub["url"]).write_text(page(hub, body, nav, not public))
     for row in all_items.values():
         if row["kind"] == "Book":
-            body = book(row, all_items.get(row.get("readingSample")))
+            samples = [i for i in items if i["kind"] == "Article" and row["id"] in i["books"]]
+            body = book(row, all_items.get(row.get("readingSample")), samples)
         else:
             body = story(row, citations, images, editions)
         related = []

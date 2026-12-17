@@ -1,0 +1,62 @@
+{
+  "id": "ships-of-india",
+  "title": "Ships on the Indian seas",
+  "subtitle": "Marco Polo describes the ships of the India trade and recounts stories of Chipangu.",
+  "author": "Marco Polo and Rustichello of Pisa",
+  "date": "Medieval Asia",
+  "year": null,
+  "period": "High & Late Middle Ages",
+  "locations": [],
+  "locationNote": "No map coordinates assigned to this selection.",
+  "events": [],
+  "subjects": [
+    "firsthand"
+  ],
+  "books": [
+    "pg-12410"
+  ],
+  "related": [],
+  "citations": [
+    "ships-of-india-source"
+  ],
+  "published": "2026-12-17",
+  "status": "approved",
+  "rightsChecked": true,
+  "jurisdiction": "US",
+  "format": "first-person",
+  "catalogue": [
+    "M006"
+  ],
+  "dateNote": "No single precise year assigned to this passage.",
+  "rights": "Project Gutenberg identifies this edition as public domain in the United States. Check local law elsewhere.",
+  "intro": "The account of Chipangu is reported information. The selection omits the intervening editorial notes. […] marks omissions.",
+  "verification": "Selected with AI assistance. The archive supplied the heading. The selection follows the supplied digital text. The full source edition is available separately through Project Gutenberg.",
+  "revised": "2026-12-17",
+  "sections": [
+    {
+      "heading": "The Travels of Marco Polo, Volume II · Book III",
+      "citation": "ships-of-india-source",
+      "passages": [
+        [
+          "Having finished our discourse concerning those countries wherewith our Book hath been occupied thus far, we are now about to enter on the subject of India, and to tell you of all the wonders thereof.",
+          "And first let us speak of the ships in which merchants go to and fro amongst the Isles of India.",
+          "These ships, you must know, are of fir timber.{1} They have but one deck, though each of them contains some 50 or 60 cabins, wherein the merchants abide greatly at their ease, every man having one to himself. The ship hath but one rudder, but it hath four masts; and sometimes they have two additional masts, which they ship and unship at pleasure.{2}",
+          "[Moreover the larger of their vessels have some thirteen compartments or severances in the interior, made with planking strongly framed, in case mayhap the ship should spring a leak, either by running on a rock or by the blow of a hungry whale (as shall betide ofttimes, for when the ship in her course by night sends a ripple back alongside of the whale, the creature seeing the foam fancies there is something to eat afloat, and makes a rush forward, whereby it often shall stave in some part of the ship).",
+          "In such case the water that enters the leak flows to the bilge, which is always kept clear; and the mariners having ascertained where the damage is, empty the cargo from that compartment into those adjoining, for the planking is so well fitted that the water cannot pass from one compartment to another. They then stop the leak and replace the lading.{3}]",
+          "The fastenings are all of good iron nails and the sides are double, one plank laid over the other, and caulked outside and in. The planks are not pitched, for those people do not have any pitch, but they daub the sides with another matter, deemed by them far better than pitch; it is this. You see they take some lime and some chopped hemp, and these they knead together with a certain wood-oil; and when the three are thoroughly amalgamated, they hold like any glue. And with this mixture they do paint their ships.{4}",
+          "Each of their great ships requires at least 200 mariners [some of them 300]. They are indeed of great size, for one ship shall carry 5000 or 6000 baskets of pepper [and they used formerly to be larger than they are now]. And aboard these ships, you must know, when there is no wind they use sweeps, and these sweeps are so big that to pull them requires four mariners to each.{5} Every great ship has certain large barks or tenders attached to it; these are large enough to carry 1000 baskets of pepper, and carry 50 or 60 mariners apiece [some of them 80 or 100], and they are likewise moved by oars; they assist the great ship by towing her, at such times as her sweeps are in use [or even when she is under sail, if the wind be somewhat on the beam; not if the wind be astern, for then the sails of the big ship would take the wind out of those of the tenders, and she would run them down].",
+          "Each ship has two [or three] of these barks, but one is bigger than the others. There are also some ten [small] boats for the service of each great ship, to lay out the anchors, catch fish, bring supplies aboard, and the like. When the ship is under sail she carries these boats slung to her sides. And the large tenders have their boats in like manner.",
+          "When the ship has been a year in work and they wish to repair her, they nail on a third plank over the first two, and caulk and pay it well; and when another repair is wanted they nail on yet another plank, and so on year by year as it is required. Howbeit, they do this only for a certain number of years, and till there are six thicknesses of planking. When a ship has come to have six planks on her sides, one over the other, they take her no more on the high seas, but make use of her for coasting as long as she will last, and then they break her up.{6}",
+          "Now that I have told you about the ships which sail upon the Ocean Sea and among the Isles of India, let us proceed to speak of the various wonders of India; but first and foremost I must tell you about a number of Islands that there are in that part of the Ocean Sea where we now are, I mean the Islands lying to the eastward. So let us begin with an Island which is called Chipangu."
+        ],
+        [
+          "Chipangu is an Island towards the east in the high seas, 1500 miles distant from the Continent; and a very great Island it is.{1}",
+          "The people are white, civilized, and well-favoured. They are Idolaters, and are dependent on nobody. And I can tell you the quantity of gold they have is endless; for they find it in their own Islands, [and the King does not allow it to be exported. Moreover] few merchants visit the country because it is so far from the main land, and thus it comes to pass that their gold is abundant beyond all measure.{2}",
+          "I will tell you a wonderful thing about the Palace of the Lord of that Island. You must know that he hath a great Palace which is entirely roofed with fine gold, just as our churches are roofed with lead, insomuch that it would scarcely be possible to estimate its value. Moreover, all the pavement of the Palace, and the floors of its chambers, are entirely of gold, in plates like slabs of stone, a good two fingers thick; and the windows also are of gold, so that altogether the richness of this Palace is past all bounds and all belief.{3}",
+          "They have also pearls in abundance, which are of a rose colour, but fine, big, and round, and quite as valuable as the white ones. [In this Island some of the dead are buried, and others are burnt. When a body is burnt, they put one of these pearls in the mouth, for such is their custom.] They have also quantities of other precious stones.{4}"
+        ]
+      ]
+    }
+  ],
+  "approvedBy": "Archive owner"
+}

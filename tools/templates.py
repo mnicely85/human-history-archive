@@ -43,6 +43,8 @@ def page(item, body, nav, preview):
     reader = ""
     if item["kind"] in ("Article", "Document", "Book"):
         reader = f' data-work="{h(item["id"])}" data-title="{title}" data-kind="{item["kind"]}"'
+    if item["id"] == "articles":
+        extra += '<script defer src="../short-reads.js"></script>'
     return f'''<!doctype html>
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
@@ -55,7 +57,7 @@ def page(item, body, nav, preview):
 <a class="skip" href="#text">Skip to text</a>
 <header><a href="../index.html">{NAME}</a><nav aria-label="Archive">{nav}</nav></header>
 <main id="text"><article>
-<div class="kicker">{h(item["kind"])}{label}</div>
+<div class="kicker">{h("Short read" if item["kind"] == "Article" else item["kind"])}{label}</div>
 <h1>{title}</h1>
 {body}
 </article></main>
@@ -79,25 +81,32 @@ def attribution(row):
 
 
 def edition_notice(ed):
-    terms = link("../" + ed["licensePath"] + "#" + ed.get("licenseAnchor","pg-footer-heading"), "Full Project Gutenberg License")
+    destination = ("../" + ed["licensePath"] + "#" + ed.get("licenseAnchor","pg-footer-heading")
+                   if ed.get("licensePath") else "#source-licence")
+    terms = link(destination, "Full Project Gutenberg License")
     copy = link(ed["source"], "Get the source eBook free")
-    notice = h(ed["notice"]).replace(
-        "www.gutenberg.org", link("https://www.gutenberg.org", "www.gutenberg.org")
-    )
     return f"""<aside class="source-notice">
 <h2>Source edition and licence</h2>
 <p>{h(ed["sourceCredit"])}</p>
 <p><strong>{terms}</strong> · {copy}</p>
-<p>{notice}</p>
-<details><summary>Read the full licence here</summary>
+<details id="source-licence"><summary>Read the full licence here</summary>
 <div style="white-space:pre-wrap">{h(ed["licenseText"])}</div></details></aside>"""
 
 
+def prominent_notice(ed):
+    notice = h(ed["notice"]).replace(
+        "www.gutenberg.org", link("https://www.gutenberg.org", "www.gutenberg.org")
+    )
+    return f'<p class="label">{notice} <a href="#source-licence">View licence</a></p>'
+
+
 def passage_path(citation):
+    if not citation.get("path"):
+        return citation["source"]
     path = citation["path"]
     if citation.get("anchor"):
-        return path.split("#")[0] + "#" + citation["anchor"]
-    return path
+        return "../" + path.split("#")[0] + "#" + citation["anchor"]
+    return "../" + path
 
 
 def story(row, citations, images, editions):
@@ -124,7 +133,7 @@ def story(row, citations, images, editions):
             body += f"<h2>{h(section['heading'])}</h2>"
             if firsthand:
                 for pos, passage in enumerate(section["passages"]):
-                    body += f'<blockquote class="selection" cite="../{h(passage_path(citations[key]))}">'
+                    body += f'<blockquote class="selection" cite="{h(passage_path(citations[key]))}">'
                     body += "".join(f"<p>{h(para)}</p>" for para in passage)
                     body += "</blockquote>"
                     if pos + 1 < len(section["passages"]) or section.get("cutAfter"):
@@ -140,10 +149,12 @@ def story(row, citations, images, editions):
                 body += figure(images[section["image"]])
         if firsthand:
             label = "Read the diary in this edition →" if row["id"]=="fire-and-household" else "Read the source passage →"
+            if not row["books"]:
+                label = "Open the source edition at Project Gutenberg →"
             body += (
                 '<p class="label">'
                 + link(
-                    "../" + passage_path(citations[row["citations"][0]]),
+                    passage_path(citations[row["citations"][0]]),
                     label,
                 )
                 + "</p>"
@@ -157,13 +168,16 @@ def story(row, citations, images, editions):
     for ident in row.get("images", []):
         body += figure(images[ident])
     sources = dict.fromkeys(citations[k].get("edition") for k in row["citations"])
-    notices = [editions[k] for k in sources if k and editions[k].get("licensePath")]
+    notices = [editions[k] for k in sources if k and editions[k].get("licenseText")]
+    if row.get("externalNotice"):
+        notices.append(row["externalNotice"])
     if notices:
-        body = '<p class="label"><a href="#reading-sources">Sources and licence</a></p>' + body
+        body = ('<p class="label"><a href="#reading-sources">Sources and licence</a></p>'
+                + "".join(prominent_notice(ed) for ed in notices) + body)
     body += '<aside id="reading-sources"><h2>Sources and editorial notes</h2><ol>'
     for key in row["citations"]:
         c = citations[key]
-        pointer = "../" + passage_path(c) if c.get("path") else c["source"]
+        pointer = passage_path(c)
         body += f'<li id="{key}">{link(pointer, c["label"])}'
         if c.get("edition"):
             edition = editions[c["edition"]]
@@ -297,13 +311,17 @@ def sample_list(books, items):
     return '<p class="standfirst">Choose a short reading or open the edition beneath it.</p>' + "".join(rows)
 
 
-def book(row, sample=None):
+def book(row, sample=None, samples=()):
     text = f'<p class="standfirst">{h(row["author"])}</p><p>{h(row["summary"])}</p>'
     if row.get("readingSample"):
         actions = [link("#part-2", "Start reading"), link("#contents", "Contents")]
         if sample:
             actions.append(link(sample["id"] + ".html", f'{sample["minutes"]}-minute excerpt'))
         text += '<p class="volume-links">' + " · ".join(actions) + '</p>'
+    elif samples:
+        text += '<div class="volume-links">' + " · ".join(
+            link(s["id"] + ".html", f'{s["title"]} · {s["minutes"]} min read') for s in samples
+        ) + '</div>'
     if row.get("facsimile"):
         text += '<p class="scanLinks">' + link("#part-5", "Start Chesney’s journal →")
         text += ' · <a download href="chesney-1921/journal.txt">Download journal text</a>'
@@ -361,3 +379,30 @@ def listings(rows):
 <h2>{link(x["url"].split("/")[-1], x["title"])}</h2><p>{h(x["summary"])}</p></section>"""
         for x in rows
     )
+
+
+def reading_directory(rows, periods):
+    era_options = "".join(
+        f'<option value="{h(key)}">{h(key)} · {h(era["label"])}</option>'
+        for key, era in periods.items() if any(r["period"] == key for r in rows)
+    )
+    cards = []
+    for row in rows:
+        minutes = row["minutes"]
+        status = " · Review copy" if row["status"] == "review" else ""
+        cards.append(f"""<section class="teaser" data-era="{h(row["period"])}" data-minutes="{minutes}" data-keywords="{h(" ".join([row["date"], *row["regions"], *row["categories"]]))}">
+<div class="kicker">{h(row["period"])}{status}</div>
+<h2>{link(row["id"] + ".html", row["title"])}</h2>
+<p class="sr-credit">{h(row["author"])} · <strong>{minutes} min read</strong></p>
+<p>{h(row["summary"])}</p></section>""")
+    return f"""<div class="short-directory">
+<p class="standfirst">Diaries, letters and memoirs in the writers’ own words. Choose a passage to read in 5–10 minutes.</p>
+<form hidden role="search" aria-label="Find a short read">
+<label>Search<input type="search" placeholder="Title, author or subject" name="q"></label>
+<label>Historical era<select name="era"><option value="">All eras</option>{era_options}</select></label>
+<label>Reading time<select name="time"><option value="">Any length</option>
+<option value="5-7">5–7 minutes</option><option value="8-10">8–10 minutes</option></select></label>
+<button type="reset">Clear</button>
+</form>
+<div class="sr-count" role="status">{len(rows)} readings</div>
+<div class="sr-grid">{"".join(cards)}</div></div>"""

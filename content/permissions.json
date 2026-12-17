@@ -1,0 +1,232 @@
+{
+  "born-a-freeman": {
+    "scope": "historical text",
+    "commercial": "public-domain-US",
+    "notice": "Project Gutenberg identifies the supplied text as public domain in the US. Check local law elsewhere.",
+    "checked": "2026-12-17",
+    "edition": "pg-45631",
+    "source": "https://www.gutenberg.org/ebooks/45631",
+    "editionRights": "Public domain in the USA.",
+    "basis": "US public domain statement in the supplied Project Gutenberg edition. Retain source credit and licence. Reassess before charging. Selection only. Full edition and artwork remain outside this release.",
+    "selectionOnly": true,
+    "editionSha256": "97880d157e9643c6e52bf1558aa99aa005bfeb19f5f96116cf609dba71efed40"
+  },
+  "byron-from-gibraltar": {
+    "scope": "historical text",
+    "commercial": "public-domain-US",
+    "notice": "Project Gutenberg identifies the source as public domain in the United States. Check local law elsewhere.",
+    "checked": "2026-12-17",
+    "edition": "pg-8901",
+    "source": "https://www.gutenberg.org/ebooks/8901",
+    "editionRights": "Public domain in the USA.",
+    "basis": "US public domain statement in the supplied Project Gutenberg edition. Retain source credit and licence. Reassess before charging."
+  },
+  "caesars-gaul": {
+    "scope": "historical text",
+    "commercial": "public-domain-US",
+    "notice": "Project Gutenberg identifies the supplied text as public domain in the US. Check local law elsewhere.",
+    "checked": "2026-12-17",
+    "edition": "pg-10657",
+    "source": "https://www.gutenberg.org/ebooks/10657",
+    "editionRights": "Public domain in the USA.",
+    "basis": "US public domain statement in the supplied Project Gutenberg edition. Retain source credit and licence. Reassess before charging."
+  },
+  "chesney-crossing": {
+    "scope": "historical text",
+    "commercial": "public-domain-US",
+    "notice": "Published by The Ohio State University in 1921. Public domain in the United States. Check local law elsewhere.",
+    "checked": "2026-12-17",
+    "edition": "chesney-1921",
+    "source": "https://archive.org/details/journalofalexand00ches",
+    "editionRights": "Published and copyrighted in 1921 by The Ohio State University. Public domain in the United States. Check local law elsewhere.",
+    "basis": "1921 Ohio State University publication. US copyright expired."
+  },
+  "equiano-at-sea": {
+    "scope": "historical text",
+    "commercial": "public-domain-US",
+    "notice": "Project Gutenberg identifies this edition as public domain in the United States. Check local law elsewhere.",
+    "checked": "2026-12-17",
+    "edition": "pg-15399",
+    "source": "https://www.gutenberg.org/ebooks/15399",
+    "editionRights": "Public domain in the USA.",
+    "basis": "US public domain statement in the supplied Project Gutenberg edition. Retain source credit and licence. Reassess before charging."
+  },
+  "evelyn-vesuvius": {
+    "scope": "historical text",
+    "commercial": "public-domain-US",
+    "notice": "Project Gutenberg identifies the source as public domain in the United States. Check local law elsewhere.",
+    "checked": "2026-12-17",
+    "edition": "pg-41218",
+    "source": "https://www.gutenberg.org/ebooks/41218",
+    "editionRights": "Public domain in the USA.",
+    "basis": "US public domain statement in the supplied Project Gutenberg edition. Retain source credit and licence. Reassess before charging."
+  },
+  "fire-and-household": {
+    "scope": "historical text",
+    "commercial": "public-domain-US",
+    "notice": "Project Gutenberg eBook #4200 identifies the source text as public domain in the United States. Rights elsewhere depend on local law.",
+    "checked": "2026-12-17",
+    "edition": "pg-4200",
+    "source": "https://www.gutenberg.org/ebooks/4200",
+    "editionRights": "Public domain in the USA.",
+    "basis": "US public domain statement in the supplied Project Gutenberg edition. Retain source credit and licence. Reassess before charging."
+  },
+  "fort-donelson": {
+    "scope": "historical text",
+    "commercial": "public-domain-US",
+    "notice": "Project Gutenberg identifies this edition as public domain in the United States. Check local law elsewhere.",
+    "checked": "2026-12-17",
+    "edition": "pg-4367",
+    "source": "https://www.gutenberg.org/ebooks/4367",
+    "editionRights": "Public domain in the USA.",
+    "basis": "US public domain statement in the supplied Project Gutenberg edition. Retain source credit and licence. Reassess before charging."
+  },
+  "last-day-on-endurance": {
+    "scope": "historical text",
+    "commercial": "public-domain-US",
+    "notice": "Project Gutenberg identifies the supplied text as public domain in the US. Check local law elsewhere.",
+    "checked": "2026-12-17",
+    "edition": "pg-5199",
+    "source": "https://www.gutenberg.org/ebooks/5199",
+    "editionRights": "Public domain in the USA.",
+    "basis": "US public domain statement in the supplied Project Gutenberg edition. Retain source credit and licence. Reassess before charging. Selection only. Full edition and artwork remain outside this release.",
+    "selectionOnly": true,
+    "editionSha256": "a82fa8e64087705f6791144369138e06b21b5174d138144091c2b1ae7b6f731c"
+  },
+  "learning-to-read": {
+    "scope": "historical text",
+    "commercial": "public-domain-US",
+    "notice": "Project Gutenberg identifies the supplied text as public domain in the US. Check local law elsewhere.",
+    "checked": "2026-12-17",
+    "edition": "pg-23",
+    "source": "https://www.gutenberg.org/ebooks/23",
+    "editionRights": "Public domain in the USA.",
+    "basis": "US public domain statement in the supplied Project Gutenberg edition. Retain source credit and licence. Reassess before charging."
+  },
+  "mother-seacole": {
+    "scope": "historical text",
+    "commercial": "public-domain-US",
+    "notice": "Project Gutenberg identifies the supplied text as public domain in the US. Check local law elsewhere.",
+    "checked": "2026-12-17",
+    "edition": "pg-23031",
+    "source": "https://www.gutenberg.org/ebooks/23031",
+    "editionRights": "Public domain in the USA.",
+    "basis": "US public domain statement in the supplied Project Gutenberg edition. Retain source credit and licence. Reassess before charging."
+  },
+  "orders-after-dark": {
+    "scope": "historical text",
+    "commercial": "public-domain-US",
+    "notice": "Text of the 1915 edition. Public domain in the United States. Source text via Project Gutenberg. Check local law elsewhere.",
+    "checked": "2026-12-17",
+    "source": "https://www.gutenberg.org/ebooks/18910",
+    "sourceHash": "e4746a433df78ac1925770d94f0f1d9f2c6d6e04e3c5748c1f413354413c35fb",
+    "selectionHash": "98fe434230002104fc6b916fe3d427455f37ccf8f1b9f6e7cc538d45860e890f",
+    "basis": "William Blackwood and Sons, 1915. US copyright expired. Gutenberg #18910 metadata identifies the edition as public domain in the USA. Free access under sections 1.E.1–1.E.7 with notice, full terms and free source link.",
+    "distribution": "free-access-with-full-licence",
+    "licenceHash": "f7d578e861ff19f0069c0646ef0577590fe8bd79713b46d8545a66e751d16be8"
+  },
+  "plague-in-london": {
+    "scope": "historical text",
+    "commercial": "public-domain-US",
+    "notice": "Project Gutenberg identifies this edition as public domain in the United States. Check local law elsewhere.",
+    "checked": "2026-12-17",
+    "edition": "pg-4200",
+    "source": "https://www.gutenberg.org/ebooks/4200",
+    "editionRights": "Public domain in the USA.",
+    "basis": "US public domain statement in the supplied Project Gutenberg edition. Retain source credit and licence. Reassess before charging."
+  },
+  "printers-apprentice": {
+    "scope": "historical text",
+    "commercial": "public-domain-US",
+    "notice": "Project Gutenberg identifies the supplied text as public domain in the US. Check local law elsewhere.",
+    "checked": "2026-12-17",
+    "edition": "pg-20203",
+    "source": "https://www.gutenberg.org/ebooks/20203",
+    "editionRights": "Public domain in the USA.",
+    "basis": "US public domain statement in the supplied Project Gutenberg edition. Retain source credit and licence. Reassess before charging."
+  },
+  "road-from-kerman": {
+    "scope": "historical text",
+    "commercial": "public-domain-US",
+    "notice": "Project Gutenberg identifies the supplied text as public domain in the US. Check local law elsewhere.",
+    "checked": "2026-12-17",
+    "edition": "pg-10636",
+    "source": "https://www.gutenberg.org/ebooks/10636",
+    "editionRights": "Public domain in the USA.",
+    "basis": "US public domain statement in the supplied Project Gutenberg edition. Retain source credit and licence. Reassess before charging. Selection only. Full edition and artwork remain outside this release.",
+    "selectionOnly": true,
+    "editionSha256": "67bda576f0ea048ad8f9f67649d3394ff7d93362d8437f2829589e564edc8cc8"
+  },
+  "shells-over-petersburg": {
+    "scope": "historical text",
+    "commercial": "public-domain-US",
+    "notice": "Project Gutenberg identifies the source as public domain in the United States. Check local law elsewhere.",
+    "checked": "2026-12-17",
+    "edition": "pg-57306",
+    "source": "https://www.gutenberg.org/ebooks/57306",
+    "editionRights": "Public domain in the USA.",
+    "basis": "US public domain statement in the supplied Project Gutenberg edition. Retain source credit and licence. Reassess before charging.",
+    "images": [
+      "image-72a92158ad60173b"
+    ]
+  },
+  "ships-of-india": {
+    "scope": "historical text",
+    "commercial": "public-domain-US",
+    "notice": "Project Gutenberg identifies this edition as public domain in the United States. Check local law elsewhere.",
+    "checked": "2026-12-17",
+    "edition": "pg-12410",
+    "source": "https://www.gutenberg.org/ebooks/12410",
+    "editionRights": "Public domain in the USA.",
+    "basis": "US public domain statement in the supplied Project Gutenberg edition. Retain source credit and licence. Reassess before charging. Selection only. Full edition and artwork remain outside this release.",
+    "selectionOnly": true,
+    "editionSha256": "5238ddac81b22a2bb59a04c8e4b6ea56fce5389cc351ebfd5f18d124738c29ce"
+  },
+  "sutters-mill": {
+    "scope": "historical text",
+    "commercial": "public-domain-US",
+    "notice": "Project Gutenberg identifies the source as public domain in the United States. Check local law elsewhere.",
+    "checked": "2026-12-17",
+    "edition": "pg-4361",
+    "source": "https://www.gutenberg.org/ebooks/4361",
+    "editionRights": "Public domain in the USA.",
+    "basis": "US public domain statement in the supplied Project Gutenberg edition. Retain source credit and licence. Reassess before charging.",
+    "images": [
+      "image-5a937e0cc61c42f5"
+    ]
+  },
+  "the-sea": {
+    "scope": "historical text",
+    "commercial": "public-domain-US",
+    "notice": "Project Gutenberg identifies the supplied text as public domain in the US. Check local law elsewhere.",
+    "checked": "2026-12-17",
+    "edition": "pg-1170",
+    "source": "https://www.gutenberg.org/ebooks/1170",
+    "editionRights": "Public domain in the USA.",
+    "basis": "US public domain statement in the supplied Project Gutenberg edition. Retain source credit and licence. Reassess before charging. Selection only. Full edition and artwork remain outside this release.",
+    "selectionOnly": true,
+    "editionSha256": "38277b6c1fefadf5767606511ba3eb12e97ff3ba51fc3abccc939cf370d865cc"
+  },
+  "what-i-learned": {
+    "scope": "historical text",
+    "commercial": "public-domain-US",
+    "notice": "Project Gutenberg identifies the supplied text as public domain in the US. Check local law elsewhere.",
+    "checked": "2026-12-17",
+    "edition": "pg-2680",
+    "source": "https://www.gutenberg.org/ebooks/2680",
+    "editionRights": "Public domain in the USA.",
+    "basis": "US public domain statement in the supplied Project Gutenberg edition. Retain source credit and licence. Reassess before charging. Selection only. Full edition and artwork remain outside this release.",
+    "selectionOnly": true,
+    "editionSha256": "62c71326bea242893ce8c3ce54bdf5fad3989a827a1462ec03f7dadf8bf5bc89"
+  },
+  "pepys-to-coventry": {
+    "scope": "historical text",
+    "commercial": "public-domain-US",
+    "notice": "Project Gutenberg eBook #4200 identifies the source text as public domain in the United States. Rights elsewhere depend on local law.",
+    "checked": "2026-12-17",
+    "edition": "pg-4200",
+    "source": "https://www.gutenberg.org/ebooks/4200",
+    "editionRights": "Public domain in the USA.",
+    "basis": "US public domain statement in the supplied Project Gutenberg edition. Retain source credit and licence. Reassess before charging."
+  }
+}

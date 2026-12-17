@@ -1,6 +1,7 @@
 """Content checks shared by the static build and tests. Fail closed on new material."""
 
 import json
+import hashlib
 import re
 import xml.etree.ElementTree as ET
 from datetime import date
@@ -148,11 +149,24 @@ def inventory(edition):
 
 
 def verify_text(citation, text, editions=None):
+    if citation.get("selectionHash"):
+        # External texts are pinned to a checked selection. No remote fetch at build time.
+        require(hashlib.sha256(compact(text).encode()).hexdigest() == citation["selectionHash"]
+                and compact(text).startswith(citation["locator"]), "Changed external passage")
+        return 0
     target, _, fragment = citation["path"].partition("#")
     if target.startswith("pages/"):
         edition = editions[citation["edition"]]
         require(target == "pages/"+edition["id"]+".html", "Wrong source edition")
         chapter = unique(edition["chapters"])[fragment]
+        if edition.get("facsimile"):
+            number = int(citation["anchor"].removeprefix("journal-"))
+            entries = chapter["journal"]
+            require(number in {e["page"] for e in entries}, "Invalid journal page")
+            contents = compact(" ".join(p for e in entries if e["page"] >= number for p in e["paragraphs"]))
+            start = contents.index(citation["locator"])
+            require(compact(text) and compact(text) in contents[start:], "Changed journal transcription")
+            return contents.index(compact(text), start)
         xml = ET.ElementTree(ET.fromstring(chapter["markup"]))
         if citation.get("anchor"):
             require(xml.find(f'.//*[@id="{citation["anchor"]}"]') is not None, "Missing passage anchor")
