@@ -20,9 +20,9 @@
     "byron-from-gibraltar-source"
   ],
   "intro": "The letter includes a later continuation and a postscript. Editorial note numbers are omitted here. The notes remain in the volume.",
-  "published": null,
-  "revised": "2026-12-16",
-  "status": "review",
+  "published": "2026-12-17",
+  "revised": "2026-12-17",
+  "status": "approved",
   "verification": "Continuous selection from the linked edition. The archive supplied the heading and added paragraph breaks for readability. Spelling and punctuation follow the EPUB.",
   "rights": "Project Gutenberg identifies the source as public domain in the United States. Check local law elsewhere.",
   "rightsChecked": true,
@@ -61,5 +61,6 @@
         ]
       ]
     }
-  ]
+  ],
+  "approvedBy": "Archive owner"
 }

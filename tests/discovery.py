@@ -16,7 +16,7 @@ class Discovery(BrowserCase):
                     p.tap("#navToggle")
                 p.get_by_role("link", name="Articles", exact=True).first.click()
                 p.wait_for_url("**/pages/articles.html")
-                p.click(".teaser a")
+                p.click('.teaser a[href="fire-and-household.html"]')
                 p.wait_for_url("**/pages/fire-and-household.html")
                 self.assertEqual(p.locator("blockquote.selection").count(), 8)
                 self.assertIn("my Parmazan cheese", p.inner_text("article"))

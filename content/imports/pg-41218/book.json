@@ -24,11 +24,11 @@
   "rights": "Public domain in the USA.",
   "jurisdiction": "US",
   "completeness": "volume",
-  "status": "review",
+  "status": "approved",
   "rightsChecked": true,
   "verification": "Print edition dated 1901. The date above is the Gutenberg release date. Text checked against the uploaded EPUB, not against manuscripts. The historical illustrations and text images are from this edition. The separate cover is withheld.",
-  "published": null,
-  "revised": "2026-12-16",
+  "published": "2026-12-17",
+  "revised": "2026-12-17",
   "related": [],
   "events": [],
   "locations": [],
@@ -1735,10 +1735,11 @@
       "source": "https://www.gutenberg.org/ebooks/41218",
       "jurisdiction": "US",
       "description": "CHARLES I. IN PRISON Photogravure after De La Roche",
-      "status": "review",
+      "status": "approved",
       "rightsChecked": true,
       "width": 700,
-      "height": 504
+      "height": 504,
+      "approvedBy": "Archive owner"
     },
     {
       "id": "image-a16d51a574cbc12c",
@@ -1755,10 +1756,11 @@
       "source": "https://www.gutenberg.org/ebooks/41218",
       "jurisdiction": "US",
       "description": "Signature of Richard Garnett",
-      "status": "review",
+      "status": "approved",
       "rightsChecked": true,
       "width": 400,
-      "height": 64
+      "height": 64,
+      "approvedBy": "Archive owner"
     },
     {
       "id": "image-d0d85735647874d5",
@@ -1775,10 +1777,11 @@
       "source": "https://www.gutenberg.org/ebooks/41218",
       "jurisdiction": "US",
       "description": "LORD WILLIAM RUSSELL TAKING LEAVE OF HIS CHILDREN, 1683 Photogravure after a painting by Bridges",
-      "status": "review",
+      "status": "approved",
       "rightsChecked": true,
       "width": 700,
-      "height": 526
+      "height": 526,
+      "approvedBy": "Archive owner"
     },
     {
       "id": "image-99f530db0d216458",
@@ -1795,10 +1798,11 @@
       "source": "https://www.gutenberg.org/ebooks/41218",
       "jurisdiction": "US",
       "description": "OLIVER CROMWELL DICTATING TO JOHN MILTON The letter to the Duke of Savoy to stop the persecution of the Protestants of Piedmont, 1655. Photogravure from an engraving by Sartain after Newenham",
-      "status": "review",
+      "status": "approved",
       "rightsChecked": true,
       "width": 700,
-      "height": 543
+      "height": 543,
+      "approvedBy": "Archive owner"
     }
   ],
   "chapters": [
@@ -1927,5 +1931,6 @@
   "readingSample": "evelyn-vesuvius",
   "withheldImages": [
     "d0e4677d2055b21446e28f46f09ff703a1b3e583a568e8633d9b88487e85308a.jpg"
-  ]
+  ],
+  "approvedBy": "Archive owner"
 }

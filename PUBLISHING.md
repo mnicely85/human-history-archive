@@ -4,7 +4,7 @@
 
 The original application shell reads a generated data file. Human-editable catalogue data lives under `content/`. The build produces static pages, navigation, statistics, search summaries, chapter links and a sitemap. The seven source folders are unchanged. Generated copies receive one marked metadata block in each HTML or XHTML head. Tests compare the remaining bytes with the original files, including navigation, historical wording and artwork. Their additional edition pages are generated from the publication packages and existing chapter anchors. Stable links use `pages/<id>.html`. Renaming an ID after publication would break links.
 
-The baseline is 102 catalogue records, eight distinct complete supplied works in eight editions, two excerpt-only library readings, 29 discovery collections and 51 timeline events. Nine reading links open books because three use the Pepys edition. Related reading results are separate from the record count. Both builds include the approved Pepys article and standalone letter. Their hubs disappear automatically when no item is eligible.
+The baseline is 102 catalogue records, ten complete works and two first volumes in twelve editions, two excerpt-only library readings, 29 discovery collections and 51 timeline events. Nine reading links open books because three use the Pepys edition. Related reading results are separate from the record count. Both builds include the approved Pepys article and standalone letter. Their hubs disappear automatically when no item is eligible.
 
 ## Publication review for the two Pepys readings · 15 December 2026
 
@@ -110,9 +110,9 @@ The Pepys reader uses the Gutenberg 4200 edition’s bracketed note blocks and d
 
 Run `python3 -B tests/reader.py` after building the preview. The tests compare each Pepys file’s text before and after formatting, including all notes, ignoring whitespace. They also exercise the note dialog, focus return, journal layout switch, page links and reading widths on phone and PC sizes. Inspect September 1666 in the [diary](pepys/7333808663684546093_4200-h-27.htm.xhtml) and compare with the opening journal pages using the same Aa settings. Previously saved progress uses a percentage of page height, so the new spacing can shift the exact line restored.
 
-## Four illustrated editions for review
+## Four illustrated editions approved on 17 December 2026
 
-Open `/pages/new-readings.html` after running `python3 -B tools/build.py --preview`. The four books, four readings, their images and this index stay out of the public build. Each reading links to its starting paragraph. Selecting an excerpt at the top of a book opens the separate short reading.
+Open `/pages/new-readings.html` after running `python3 -B tools/build.py --preview`. The owner approved the four editions, their included images and four readings for publication. The review index stays out of the public build. Each reading links to its starting paragraph. Selecting an excerpt at the top of a book opens the separate short reading.
 
 | Gutenberg number | Supplied edition | Selected passage | Words | Images |
 | --- | --- | --- | ---: | ---: |
@@ -123,6 +123,6 @@ Open `/pages/new-readings.html` after running `python3 -B tools/build.py --previ
 
 The dates are from the supplied title or copyright pages. Each book also records the Gutenberg release date. The two standalone first volumes do not count toward the complete-work goal. The books retain the supplied readings, editorial notes and licence, including the plates after the Sherman licence. The Byron EPUB divides sentences into many adjacent blocks. These have been grouped as paragraphs, retaining the inline words in order. The short letter omits editorial reference numbers. The other selections retain continuous prose. The archive supplies the headings, introductory text and additional paragraph breaks. Original spelling and punctuation follow the digital editions. Manuscript accuracy remains unverified.
 
-The EPUB metadata identifies the editions as public domain in the United States. Image counts include Greek text facsimiles, maps, signatures and small typographical graphics. Each image is stored once with its source filename and SHA-256 digest in the filename. The four separate cover files are withheld because their provenance was not established. Book images are still under review. Publication requires checking and approving the associated images and book and excerpt records. Preserve the Gutenberg notices and licences. Recheck trademark terms before charging for access or distributing copies commercially, and check rights outside the US. No Fordham translation was imported.
+The EPUB metadata identifies the editions as public domain in the United States. Image counts include Greek text facsimiles, maps, signatures and small typographical graphics. Each image is stored once with its source filename and SHA-256 digest in the filename. The four separate cover files are withheld because their provenance was not established. Preserve the Gutenberg notices and licences. Recheck trademark terms before charging for access or distributing copies commercially, and check rights outside the US. No Fordham translation was imported.
 
 To compare the four imports with the source EPUBs, run `python3 -B tools/verify_epubs.py /path/to/uploads --editions 57306 8901 4361 41218`. The command checks the archive hashes, ordered spine, text after normalizing whitespace, rights metadata and retained image bytes. Run `sh tools/check.sh` to exercise the release gates, excerpt validation, browser navigation and responsive layouts.

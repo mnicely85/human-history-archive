@@ -23,11 +23,11 @@
   "rights": "Public domain in the USA.",
   "jurisdiction": "US",
   "completeness": "volume",
-  "status": "review",
+  "status": "approved",
   "rightsChecked": true,
   "verification": "Print edition dated 1898. The date above is the Gutenberg release date. Text checked against the uploaded EPUB, not against manuscripts. The historical illustrations and text images are from this edition. The separate cover is withheld.",
-  "published": null,
-  "revised": "2026-12-16",
+  "published": "2026-12-17",
+  "revised": "2026-12-17",
   "related": [],
   "events": [],
   "locations": [],
@@ -1497,10 +1497,11 @@
       "source": "https://www.gutenberg.org/ebooks/8901",
       "jurisdiction": "US",
       "description": "Greek (transliterated): to kalon",
-      "status": "review",
+      "status": "approved",
       "rightsChecked": true,
       "width": 152,
-      "height": 34
+      "height": 34,
+      "approvedBy": "Archive owner"
     },
     {
       "id": "image-fe210d64c060b5b5",
@@ -1517,10 +1518,11 @@
       "source": "https://www.gutenberg.org/ebooks/8901",
       "jurisdiction": "US",
       "description": "Greek (transliterated: aktae",
-      "status": "review",
+      "status": "approved",
       "rightsChecked": true,
       "width": 69,
-      "height": 38
+      "height": 38,
+      "approvedBy": "Archive owner"
     },
     {
       "id": "image-c121a38e207461f4",
@@ -1537,10 +1539,11 @@
       "source": "https://www.gutenberg.org/ebooks/8901",
       "jurisdiction": "US",
       "description": "Greek (transliterated): tapeinotatos doulos",
-      "status": "review",
+      "status": "approved",
       "rightsChecked": true,
       "width": 320,
-      "height": 48
+      "height": 48,
+      "approvedBy": "Archive owner"
     },
     {
       "id": "image-7c0c108ca3e29b00",
@@ -1557,10 +1560,11 @@
       "source": "https://www.gutenberg.org/ebooks/8901",
       "jurisdiction": "US",
       "description": "Greek (transliterated): Eith _ophel Argous mae diaptasthai skaphos   Kolch_on es aian kuaneas Symplaegadas,   maed en napaisi Paeliou pedein pote   tmaetheisa peukae, maed eretm_osai cheras   andr_on ariste_on, oi to pagchryson deros   Pelia metaelthon ou gar an despoin emae   Maedeia pyrgous gaes epleus I_olkias k.t.l.",
-      "status": "review",
+      "status": "approved",
       "rightsChecked": true,
       "width": 609,
-      "height": 246
+      "height": 246,
+      "approvedBy": "Archive owner"
     },
     {
       "id": "image-4b6a8e91d624858c",
@@ -1577,10 +1581,11 @@
       "source": "https://www.gutenberg.org/ebooks/8901",
       "jurisdiction": "US",
       "description": "Greek (transliterated): hae boskopoula",
-      "status": "review",
+      "status": "approved",
       "rightsChecked": true,
       "width": 228,
-      "height": 50
+      "height": 50,
+      "approvedBy": "Archive owner"
     },
     {
       "id": "image-1f401b5c660e2005",
@@ -1597,10 +1602,11 @@
       "source": "https://www.gutenberg.org/ebooks/8901",
       "jurisdiction": "US",
       "description": "Greek (transliterated): Mpair_on",
-      "status": "review",
+      "status": "approved",
       "rightsChecked": true,
       "width": 148,
-      "height": 50
+      "height": 50,
+      "approvedBy": "Archive owner"
     },
     {
       "id": "image-d6292b338ed96a83",
@@ -1617,10 +1623,11 @@
       "source": "https://www.gutenberg.org/ebooks/8901",
       "jurisdiction": "US",
       "description": "Greek (transliterated): Anax",
-      "status": "review",
+      "status": "approved",
       "rightsChecked": true,
       "width": 82,
-      "height": 39
+      "height": 39,
+      "approvedBy": "Archive owner"
     },
     {
       "id": "image-45a7c8e016a7b111",
@@ -1637,10 +1644,11 @@
       "source": "https://www.gutenberg.org/ebooks/8901",
       "jurisdiction": "US",
       "description": "Greek (transliterated): thel_o legein",
-      "status": "review",
+      "status": "approved",
       "rightsChecked": true,
       "width": 192,
-      "height": 46
+      "height": 46,
+      "approvedBy": "Archive owner"
     },
     {
       "id": "image-6e937df00c50107e",
@@ -1657,10 +1665,11 @@
       "source": "https://www.gutenberg.org/ebooks/8901",
       "jurisdiction": "US",
       "description": "Greek (transliterated): mesonuktiais poth h_orais",
-      "status": "review",
+      "status": "approved",
       "rightsChecked": true,
       "width": 336,
-      "height": 42
+      "height": 42,
+      "approvedBy": "Archive owner"
     },
     {
       "id": "image-d4d3d8f127225ef2",
@@ -1677,10 +1686,11 @@
       "source": "https://www.gutenberg.org/ebooks/8901",
       "jurisdiction": "US",
       "description": "Greek (transliterated): IThAK_ON",
-      "status": "review",
+      "status": "approved",
       "rightsChecked": true,
       "width": 129,
-      "height": 36
+      "height": 36,
+      "approvedBy": "Archive owner"
     },
     {
       "id": "image-f90e83bdee5d2e66",
@@ -1697,10 +1707,11 @@
       "source": "https://www.gutenberg.org/ebooks/8901",
       "jurisdiction": "US",
       "description": "Greek (transliterated): Kai tote dae r Odysaea kakos pothen aegage daim_on   Agrou ep eschatiaen, hothi d_omata naie sub_otaes   Enth aelthen philos uhios Odyssaeos theioio,   Ek Pylon aemathoentos i_on sun naei melainae.    Odyssei _O.",
-      "status": "review",
+      "status": "approved",
       "rightsChecked": true,
       "width": 797,
-      "height": 180
+      "height": 180,
+      "approvedBy": "Archive owner"
     },
     {
       "id": "image-083d1ee481ac9eb5",
@@ -1717,10 +1728,11 @@
       "source": "https://www.gutenberg.org/ebooks/8901",
       "jurisdiction": "US",
       "description": "Greek (transliterated): Autar epaen pr_otaen aktaen Ithakaes aphikaeai,   Naea men es polin otrunai kai pantas etairous   Autos de pr_otista sub_otaen eisaphikesthai, k.t.l.    Odyssei O.",
-      "status": "review",
+      "status": "approved",
       "rightsChecked": true,
       "width": 809,
-      "height": 139
+      "height": 139,
+      "approvedBy": "Archive owner"
     },
     {
       "id": "image-e95c54e5d17f80af",
@@ -1737,10 +1749,11 @@
       "source": "https://www.gutenberg.org/ebooks/8901",
       "jurisdiction": "US",
       "description": "Greek (transliterated): Daeeis ton ge suessi paraemenon ai de nemontai   Par Korakos petrae, epi te kraenae Arethousae,   Esthousai balanon menoeikea, kai melan hud_or   Pinousai.    Odyssei N.",
-      "status": "review",
+      "status": "approved",
       "rightsChecked": true,
       "width": 772,
-      "height": 144
+      "height": 144,
+      "approvedBy": "Archive owner"
     },
     {
       "id": "image-bae014b5641424ab",
@@ -1757,10 +1770,11 @@
       "source": "https://www.gutenberg.org/ebooks/8901",
       "jurisdiction": "US",
       "description": "Greek (transliterated): anestae o Christos, alaethinos o Theos",
-      "status": "review",
+      "status": "approved",
       "rightsChecked": true,
       "width": 383,
-      "height": 36
+      "height": 36,
+      "approvedBy": "Archive owner"
     },
     {
       "id": "image-31c13294412bed3e",
@@ -1777,10 +1791,11 @@
       "source": "https://www.gutenberg.org/ebooks/8901",
       "jurisdiction": "US",
       "description": "Continuation of the preceding Greek passage",
-      "status": "review",
+      "status": "approved",
       "rightsChecked": true,
       "width": 93,
-      "height": 33
+      "height": 33,
+      "approvedBy": "Archive owner"
     },
     {
       "id": "image-a42dd92cc76db413",
@@ -1797,10 +1812,11 @@
       "source": "https://www.gutenberg.org/ebooks/8901",
       "jurisdiction": "US",
       "description": "Greek (transliterated): Es thalamon t' ienai, kai saes epibaemenai eunaes",
-      "status": "review",
+      "status": "approved",
       "rightsChecked": true,
       "width": 643,
-      "height": 45
+      "height": 45,
+      "approvedBy": "Archive owner"
     },
     {
       "id": "image-1a88597718b94b74",
@@ -1817,10 +1833,11 @@
       "source": "https://www.gutenberg.org/ebooks/8901",
       "jurisdiction": "US",
       "description": "Greek: _O Athaena, pr_otae ch_ora,   Ti gaidarous trepheis t_ora;",
-      "status": "review",
+      "status": "approved",
       "rightsChecked": true,
       "width": 399,
-      "height": 75
+      "height": 75,
+      "approvedBy": "Archive owner"
     },
     {
       "id": "image-e86bd7b226d1e278",
@@ -1837,10 +1854,11 @@
       "source": "https://www.gutenberg.org/ebooks/8901",
       "jurisdiction": "US",
       "description": "Greek: Deute paides t_on Hellaen_on, k.t.l.",
-      "status": "review",
+      "status": "approved",
       "rightsChecked": true,
       "width": 480,
-      "height": 39
+      "height": 39,
+      "approvedBy": "Archive owner"
     },
     {
       "id": "image-d299b2feae021202",
@@ -1857,10 +1875,11 @@
       "source": "https://www.gutenberg.org/ebooks/8901",
       "jurisdiction": "US",
       "description": "Greek: menoeikea",
-      "status": "review",
+      "status": "approved",
       "rightsChecked": true,
       "width": 139,
-      "height": 36
+      "height": 36,
+      "approvedBy": "Archive owner"
     }
   ],
   "chapters": [
@@ -2731,5 +2750,6 @@
   "readingSample": "byron-from-gibraltar",
   "withheldImages": [
     "45f58205388ead7b67919987ad4ea77b566b5cf324866a78433234ba470b464e.png"
-  ]
+  ],
+  "approvedBy": "Archive owner"
 }

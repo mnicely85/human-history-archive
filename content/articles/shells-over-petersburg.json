@@ -20,9 +20,9 @@
     "shells-over-petersburg-source"
   ],
   "intro": "The author looks back on the siege from a Confederate household. This passage contains historical racial language.",
-  "published": null,
-  "revised": "2026-12-16",
-  "status": "review",
+  "published": "2026-12-17",
+  "revised": "2026-12-17",
+  "status": "approved",
   "verification": "Continuous selection from the linked edition. The archive supplied the heading and added paragraph breaks for readability. Spelling and punctuation follow the EPUB.",
   "rights": "Project Gutenberg identifies the source as public domain in the United States. Check local law elsewhere.",
   "rightsChecked": true,
@@ -64,5 +64,6 @@
       ]
     }
   ],
-  "editionPortrait": "image-72a92158ad60173b"
+  "editionPortrait": "image-72a92158ad60173b",
+  "approvedBy": "Archive owner"
 }

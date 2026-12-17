@@ -20,11 +20,11 @@
   "rights": "Public domain in the USA.",
   "jurisdiction": "US",
   "completeness": "supplied",
-  "status": "review",
+  "status": "approved",
   "rightsChecked": true,
   "verification": "Print edition dated 1909. The date above is the Gutenberg release date. Text checked against the uploaded EPUB, not against manuscripts. The historical illustrations and text images are from this edition. The separate cover is withheld.",
-  "published": null,
-  "revised": "2026-12-16",
+  "published": "2026-12-17",
+  "revised": "2026-12-17",
   "related": [],
   "events": [],
   "locations": [],
@@ -2228,10 +2228,11 @@
       "source": "https://www.gutenberg.org/ebooks/57306",
       "jurisdiction": "US",
       "description": "Macmillan publisher’s device",
-      "status": "review",
+      "status": "approved",
       "rightsChecked": true,
       "width": 116,
-      "height": 41
+      "height": 41,
+      "approvedBy": "Archive owner"
     },
     {
       "id": "image-72a92158ad60173b",
@@ -2248,10 +2249,11 @@
       "source": "https://www.gutenberg.org/ebooks/57306",
       "jurisdiction": "US",
       "description": "Mrs. Roger A. Pryor.",
-      "status": "review",
+      "status": "approved",
       "rightsChecked": true,
       "width": 372,
-      "height": 550
+      "height": 550,
+      "approvedBy": "Archive owner"
     },
     {
       "id": "image-8a0f5a74e772a9f1",
@@ -2268,10 +2270,11 @@
       "source": "https://www.gutenberg.org/ebooks/57306",
       "jurisdiction": "US",
       "description": "Residence of Dr. S. P. Hargrave.",
-      "status": "review",
+      "status": "approved",
       "rightsChecked": true,
       "width": 550,
-      "height": 353
+      "height": 353,
+      "approvedBy": "Archive owner"
     },
     {
       "id": "image-caa45b4d6aca0092",
@@ -2288,10 +2291,11 @@
       "source": "https://www.gutenberg.org/ebooks/57306",
       "jurisdiction": "US",
       "description": "Mrs. Fanny Bland Randolph.",
-      "status": "review",
+      "status": "approved",
       "rightsChecked": true,
       "width": 473,
-      "height": 550
+      "height": 550,
+      "approvedBy": "Archive owner"
     },
     {
       "id": "image-51eea2fe7af26435",
@@ -2308,10 +2312,11 @@
       "source": "https://www.gutenberg.org/ebooks/57306",
       "jurisdiction": "US",
       "description": "University of Virginia.",
-      "status": "review",
+      "status": "approved",
       "rightsChecked": true,
       "width": 550,
-      "height": 347
+      "height": 347,
+      "approvedBy": "Archive owner"
     },
     {
       "id": "image-7e7267625dcc112d",
@@ -2328,10 +2333,11 @@
       "source": "https://www.gutenberg.org/ebooks/57306",
       "jurisdiction": "US",
       "description": "Stephen A. Douglas.",
-      "status": "review",
+      "status": "approved",
       "rightsChecked": true,
       "width": 434,
-      "height": 550
+      "height": 550,
+      "approvedBy": "Archive owner"
     },
     {
       "id": "image-549a7aa4efa27b89",
@@ -2348,10 +2354,11 @@
       "source": "https://www.gutenberg.org/ebooks/57306",
       "jurisdiction": "US",
       "description": "William Walker.",
-      "status": "review",
+      "status": "approved",
       "rightsChecked": true,
       "width": 439,
-      "height": 550
+      "height": 550,
+      "approvedBy": "Archive owner"
     },
     {
       "id": "image-2a252a80d490c8e6",
@@ -2368,10 +2375,11 @@
       "source": "https://www.gutenberg.org/ebooks/57306",
       "jurisdiction": "US",
       "description": "Washington in 1845.",
-      "status": "review",
+      "status": "approved",
       "rightsChecked": true,
       "width": 550,
-      "height": 283
+      "height": 283,
+      "approvedBy": "Archive owner"
     },
     {
       "id": "image-20c3eadaca386c5b",
@@ -2388,10 +2396,11 @@
       "source": "https://www.gutenberg.org/ebooks/57306",
       "jurisdiction": "US",
       "description": "General Robert E. Lee in 1861.",
-      "status": "review",
+      "status": "approved",
       "rightsChecked": true,
       "width": 414,
-      "height": 550
+      "height": 550,
+      "approvedBy": "Archive owner"
     },
     {
       "id": "image-50b860847045d223",
@@ -2408,10 +2417,11 @@
       "source": "https://www.gutenberg.org/ebooks/57306",
       "jurisdiction": "US",
       "description": "Theodorick Bland Pryor.",
-      "status": "review",
+      "status": "approved",
       "rightsChecked": true,
       "width": 391,
-      "height": 550
+      "height": 550,
+      "approvedBy": "Archive owner"
     },
     {
       "id": "image-a6383f48b5d471f1",
@@ -2428,10 +2438,11 @@
       "source": "https://www.gutenberg.org/ebooks/57306",
       "jurisdiction": "US",
       "description": "William Rice Pryor.",
-      "status": "review",
+      "status": "approved",
       "rightsChecked": true,
       "width": 420,
-      "height": 550
+      "height": 550,
+      "approvedBy": "Archive owner"
     },
     {
       "id": "image-4b6aa5b0b58d1c83",
@@ -2448,10 +2459,11 @@
       "source": "https://www.gutenberg.org/ebooks/57306",
       "jurisdiction": "US",
       "description": "Charlotte Cushman.",
-      "status": "review",
+      "status": "approved",
       "rightsChecked": true,
       "width": 397,
-      "height": 550
+      "height": 550,
+      "approvedBy": "Archive owner"
     },
     {
       "id": "image-3a4c1b980b509d85",
@@ -2468,10 +2480,11 @@
       "source": "https://www.gutenberg.org/ebooks/57306",
       "jurisdiction": "US",
       "description": "Helena Modjeska.",
-      "status": "review",
+      "status": "approved",
       "rightsChecked": true,
       "width": 470,
-      "height": 550
+      "height": 550,
+      "approvedBy": "Archive owner"
     },
     {
       "id": "image-8a32ed310a55b767",
@@ -2488,10 +2501,11 @@
       "source": "https://www.gutenberg.org/ebooks/57306",
       "jurisdiction": "US",
       "description": "General Hancock.",
-      "status": "review",
+      "status": "approved",
       "rightsChecked": true,
       "width": 396,
-      "height": 550
+      "height": 550,
+      "approvedBy": "Archive owner"
     },
     {
       "id": "image-d830c53a6960c4f9",
@@ -2508,10 +2522,11 @@
       "source": "https://www.gutenberg.org/ebooks/57306",
       "jurisdiction": "US",
       "description": "General Sheridan.",
-      "status": "review",
+      "status": "approved",
       "rightsChecked": true,
       "width": 550,
-      "height": 539
+      "height": 539,
+      "approvedBy": "Archive owner"
     },
     {
       "id": "image-e4a2ccdd4b3fde73",
@@ -2528,10 +2543,11 @@
       "source": "https://www.gutenberg.org/ebooks/57306",
       "jurisdiction": "US",
       "description": "Mrs. Vincenzo Botta.",
-      "status": "review",
+      "status": "approved",
       "rightsChecked": true,
       "width": 412,
-      "height": 550
+      "height": 550,
+      "approvedBy": "Archive owner"
     },
     {
       "id": "image-232b59f771a6d678",
@@ -2548,10 +2564,11 @@
       "source": "https://www.gutenberg.org/ebooks/57306",
       "jurisdiction": "US",
       "description": "Judge Roger A. Pryor in 1900.",
-      "status": "review",
+      "status": "approved",
       "rightsChecked": true,
       "width": 393,
-      "height": 550
+      "height": 550,
+      "approvedBy": "Archive owner"
     }
   ],
   "chapters": [
@@ -3146,5 +3163,6 @@
   "readingSample": "shells-over-petersburg",
   "withheldImages": [
     "e9035ff9445acf65a08aeeaec400fc729d19cce9f7501c12a1ca2ebdc1c2615d.jpg"
-  ]
+  ],
+  "approvedBy": "Archive owner"
 }

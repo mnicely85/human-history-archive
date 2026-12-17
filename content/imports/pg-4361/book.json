@@ -20,11 +20,11 @@
   "rights": "Public domain in the USA.",
   "jurisdiction": "US",
   "completeness": "supplied",
-  "status": "review",
+  "status": "approved",
   "rightsChecked": true,
   "verification": "Print edition dated 1889. The date above is the Gutenberg release date. Text checked against the uploaded EPUB, not against manuscripts. The historical illustrations and text images are from this edition. The separate cover is withheld.",
-  "published": null,
-  "revised": "2026-12-16",
+  "published": "2026-12-17",
+  "revised": "2026-12-17",
   "related": [],
   "events": [],
   "locations": [],
@@ -660,10 +660,11 @@
       "source": "https://www.gutenberg.org/ebooks/4361",
       "jurisdiction": "US",
       "description": "Spine of the printed memoirs",
-      "status": "review",
+      "status": "approved",
       "rightsChecked": true,
       "width": 333,
-      "height": 1385
+      "height": 1385,
+      "approvedBy": "Archive owner"
     },
     {
       "id": "image-907b215232de2948",
@@ -680,10 +681,11 @@
       "source": "https://www.gutenberg.org/ebooks/4361",
       "jurisdiction": "US",
       "description": "Title page of the second edition, volume I",
-      "status": "review",
+      "status": "approved",
       "rightsChecked": true,
       "width": 689,
-      "height": 1113
+      "height": 1113,
+      "approvedBy": "Archive owner"
     },
     {
       "id": "image-5a937e0cc61c42f5",
@@ -700,10 +702,11 @@
       "source": "https://www.gutenberg.org/ebooks/4361",
       "jurisdiction": "US",
       "description": "Portrait of General Sherman",
-      "status": "review",
+      "status": "approved",
       "rightsChecked": true,
       "width": 611,
-      "height": 917
+      "height": 917,
+      "approvedBy": "Archive owner"
     },
     {
       "id": "image-61b3ac7c43b0b1b2",
@@ -720,10 +723,11 @@
       "source": "https://www.gutenberg.org/ebooks/4361",
       "jurisdiction": "US",
       "description": "Shiloh",
-      "status": "review",
+      "status": "approved",
       "rightsChecked": true,
       "width": 873,
-      "height": 1473
+      "height": 1473,
+      "approvedBy": "Archive owner"
     },
     {
       "id": "image-4e6cc7c216d02b61",
@@ -740,10 +744,11 @@
       "source": "https://www.gutenberg.org/ebooks/4361",
       "jurisdiction": "US",
       "description": "Open full-size plate",
-      "status": "review",
+      "status": "approved",
       "rightsChecked": true,
       "width": 72,
-      "height": 23
+      "height": 23,
+      "approvedBy": "Archive owner"
     },
     {
       "id": "image-f19db4f93529b6ed",
@@ -760,10 +765,11 @@
       "source": "https://www.gutenberg.org/ebooks/4361",
       "jurisdiction": "US",
       "description": "Arkansas Post",
-      "status": "review",
+      "status": "approved",
       "rightsChecked": true,
       "width": 873,
-      "height": 1441
+      "height": 1441,
+      "approvedBy": "Archive owner"
     },
     {
       "id": "image-42b68b4fc7fdd63a",
@@ -780,10 +786,11 @@
       "source": "https://www.gutenberg.org/ebooks/4361",
       "jurisdiction": "US",
       "description": "Steele Bayou",
-      "status": "review",
+      "status": "approved",
       "rightsChecked": true,
       "width": 861,
-      "height": 1445
+      "height": 1445,
+      "approvedBy": "Archive owner"
     },
     {
       "id": "image-9ce1392e00e8f029",
@@ -800,10 +807,11 @@
       "source": "https://www.gutenberg.org/ebooks/4361",
       "jurisdiction": "US",
       "description": "Vicksburg",
-      "status": "review",
+      "status": "approved",
       "rightsChecked": true,
       "width": 869,
-      "height": 1449
+      "height": 1449,
+      "approvedBy": "Archive owner"
     },
     {
       "id": "image-136263a73052d35d",
@@ -820,10 +828,11 @@
       "source": "https://www.gutenberg.org/ebooks/4361",
       "jurisdiction": "US",
       "description": "Meridian",
-      "status": "review",
+      "status": "approved",
       "rightsChecked": true,
       "width": 869,
-      "height": 1453
+      "height": 1453,
+      "approvedBy": "Archive owner"
     },
     {
       "id": "image-0bc6a2b254e898cf",
@@ -840,10 +849,11 @@
       "source": "https://www.gutenberg.org/ebooks/4361",
       "jurisdiction": "US",
       "description": "Portrait of General Thomas",
-      "status": "review",
+      "status": "approved",
       "rightsChecked": true,
       "width": 593,
-      "height": 857
+      "height": 857,
+      "approvedBy": "Archive owner"
     },
     {
       "id": "image-aa5e8811788066d4",
@@ -860,10 +870,11 @@
       "source": "https://www.gutenberg.org/ebooks/4361",
       "jurisdiction": "US",
       "description": "Portrait of General McPherson",
-      "status": "review",
+      "status": "approved",
       "rightsChecked": true,
       "width": 605,
-      "height": 793
+      "height": 793,
+      "approvedBy": "Archive owner"
     },
     {
       "id": "image-72b80f5727ce305f",
@@ -880,10 +891,11 @@
       "source": "https://www.gutenberg.org/ebooks/4361",
       "jurisdiction": "US",
       "description": "Portrait of General Schofield",
-      "status": "review",
+      "status": "approved",
       "rightsChecked": true,
       "width": 553,
-      "height": 855
+      "height": 855,
+      "approvedBy": "Archive owner"
     },
     {
       "id": "image-7a7861b7f2eaf9af",
@@ -900,10 +912,11 @@
       "source": "https://www.gutenberg.org/ebooks/4361",
       "jurisdiction": "US",
       "description": "Atlanta map 1",
-      "status": "review",
+      "status": "approved",
       "rightsChecked": true,
       "width": 869,
-      "height": 1453
+      "height": 1453,
+      "approvedBy": "Archive owner"
     },
     {
       "id": "image-d3fb94e7c01595a0",
@@ -920,10 +933,11 @@
       "source": "https://www.gutenberg.org/ebooks/4361",
       "jurisdiction": "US",
       "description": "Atlanta map 2",
-      "status": "review",
+      "status": "approved",
       "rightsChecked": true,
       "width": 853,
-      "height": 1453
+      "height": 1453,
+      "approvedBy": "Archive owner"
     },
     {
       "id": "image-36f9cfc65301c4c7",
@@ -940,10 +954,11 @@
       "source": "https://www.gutenberg.org/ebooks/4361",
       "jurisdiction": "US",
       "description": "Atlanta map 3",
-      "status": "review",
+      "status": "approved",
       "rightsChecked": true,
       "width": 1437,
-      "height": 853
+      "height": 853,
+      "approvedBy": "Archive owner"
     },
     {
       "id": "image-4207dc76474ce372",
@@ -960,10 +975,11 @@
       "source": "https://www.gutenberg.org/ebooks/4361",
       "jurisdiction": "US",
       "description": "Atlanta map 4",
-      "status": "review",
+      "status": "approved",
       "rightsChecked": true,
       "width": 861,
-      "height": 1457
+      "height": 1457,
+      "approvedBy": "Archive owner"
     },
     {
       "id": "image-aa2a1a85d2076a31",
@@ -980,10 +996,11 @@
       "source": "https://www.gutenberg.org/ebooks/4361",
       "jurisdiction": "US",
       "description": "Atlanta map 5",
-      "status": "review",
+      "status": "approved",
       "rightsChecked": true,
       "width": 869,
-      "height": 1433
+      "height": 1433,
+      "approvedBy": "Archive owner"
     },
     {
       "id": "image-2d34893d8073efdd",
@@ -1000,10 +1017,11 @@
       "source": "https://www.gutenberg.org/ebooks/4361",
       "jurisdiction": "US",
       "description": "Atlanta map 6",
-      "status": "review",
+      "status": "approved",
       "rightsChecked": true,
       "width": 865,
-      "height": 1433
+      "height": 1433,
+      "approvedBy": "Archive owner"
     },
     {
       "id": "image-6130a7768bb30ec3",
@@ -1020,10 +1038,11 @@
       "source": "https://www.gutenberg.org/ebooks/4361",
       "jurisdiction": "US",
       "description": "Atlanta map 7",
-      "status": "review",
+      "status": "approved",
       "rightsChecked": true,
       "width": 1449,
-      "height": 861
+      "height": 861,
+      "approvedBy": "Archive owner"
     },
     {
       "id": "image-970cbb41c539f22f",
@@ -1040,10 +1059,11 @@
       "source": "https://www.gutenberg.org/ebooks/4361",
       "jurisdiction": "US",
       "description": "Savannah",
-      "status": "review",
+      "status": "approved",
       "rightsChecked": true,
       "width": 861,
-      "height": 1457
+      "height": 1457,
+      "approvedBy": "Archive owner"
     },
     {
       "id": "image-0f616ba7de9985e9",
@@ -1060,10 +1080,11 @@
       "source": "https://www.gutenberg.org/ebooks/4361",
       "jurisdiction": "US",
       "description": "Columbia",
-      "status": "review",
+      "status": "approved",
       "rightsChecked": true,
       "width": 1441,
-      "height": 869
+      "height": 869,
+      "approvedBy": "Archive owner"
     },
     {
       "id": "image-d6ea18537a0dcb61",
@@ -1080,10 +1101,11 @@
       "source": "https://www.gutenberg.org/ebooks/4361",
       "jurisdiction": "US",
       "description": "Raleigh",
-      "status": "review",
+      "status": "approved",
       "rightsChecked": true,
       "width": 865,
-      "height": 1449
+      "height": 1449,
+      "approvedBy": "Archive owner"
     },
     {
       "id": "image-221b751f61dfb1ac",
@@ -1100,10 +1122,11 @@
       "source": "https://www.gutenberg.org/ebooks/4361",
       "jurisdiction": "US",
       "description": "Commanders",
-      "status": "review",
+      "status": "approved",
       "rightsChecked": true,
       "width": 971,
-      "height": 697
+      "height": 697,
+      "approvedBy": "Archive owner"
     }
   ],
   "chapters": [
@@ -1662,5 +1685,6 @@
   "readingSample": "sutters-mill",
   "withheldImages": [
     "dded101f5ea6ce480dac1700f8edefded55df07f599a8447b8fb80417cde25ae.jpg"
-  ]
+  ],
+  "approvedBy": "Archive owner"
 }

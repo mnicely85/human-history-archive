@@ -100,7 +100,7 @@ class Domain(unittest.TestCase):
         with TemporaryDirectory() as directory, patch.dict(os.environ, CONTEXT="deploy-preview"):
             root = Path(directory)
             counts = assemble(root, False)
-            self.assertEqual(counts["articles"], 1)
+            self.assertEqual(counts["articles"], 5)
             self.check_private(root)
 
 

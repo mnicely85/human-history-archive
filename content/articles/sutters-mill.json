@@ -20,9 +20,9 @@
     "sutters-mill-source"
   ],
   "intro": "Sherman describes his journey with Colonel Mason and recounts what he learned about the discovery of gold.",
-  "published": null,
-  "revised": "2026-12-16",
-  "status": "review",
+  "published": "2026-12-17",
+  "revised": "2026-12-17",
+  "status": "approved",
   "verification": "Continuous selection from the linked edition. The archive supplied the heading and added paragraph breaks for readability. Spelling and punctuation follow the EPUB.",
   "rights": "Project Gutenberg identifies the source as public domain in the United States. Check local law elsewhere.",
   "rightsChecked": true,
@@ -56,5 +56,6 @@
       ]
     }
   ],
-  "editionPortrait": "image-5a937e0cc61c42f5"
+  "editionPortrait": "image-5a937e0cc61c42f5",
+  "approvedBy": "Archive owner"
 }

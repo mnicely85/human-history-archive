@@ -65,8 +65,8 @@ class Safeguards(TestCase):
             output.mkdir()
             with patch.object(build, "CONTENT", source):
                 counts = build.assemble(output, False)
-            self.assertEqual(counts["completeWorks"], 9)
-            self.assertEqual(counts["articles"], 1)
+            self.assertEqual(counts["completeWorks"], 11)
+            self.assertEqual(counts["articles"], 5)
             self.assertEqual(counts["documents"], 1)
             self.assertIn("Chapter II", (output / "pages/test.html").read_text())
             self.assertIn("fire-and-household.html", (output / "sitemap.xml").read_text())
@@ -116,18 +116,18 @@ class Safeguards(TestCase):
             self.assertEqual(
                 counts,
                 dict(
-                    articles=14 if folder=="preview" else 1,
+                    articles=14 if folder=="preview" else 5,
                     documents=1,
-                    completeWorks=15 if folder=="preview" else 8,
-                    editions=18 if folder=="preview" else 8,
+                    completeWorks=15 if folder=="preview" else 10,
+                    editions=18 if folder=="preview" else 12,
                     collections=29,
                     records=102,
                     excerpts=2,
                 ),
             )
             chapters = json.loads(Path(folder + "/pages/chapters.json").read_text())
-            self.assertEqual(sum(map(len, chapters.values())), 654 if folder=="preview" else 401)
-            self.assertEqual(len(chapters), 18 if folder=="preview" else 8)
+            self.assertEqual(sum(map(len, chapters.values())), 654 if folder=="preview" else 510)
+            self.assertEqual(len(chapters), 18 if folder=="preview" else 12)
 
     def test_review_inventory(self):
         production = Path("dist/pages/data.js").read_text()
@@ -153,20 +153,25 @@ class Safeguards(TestCase):
     def test_new_readings(self):
         from lxml import html
         import hashlib
-        pages = Path("preview/pages")
-        self.assertFalse(Path("dist/pages/new-readings.html").exists())
-        directory = html.parse(str(pages / "new-readings.html"))
+        pages = Path("dist/pages")
+        self.assertFalse((pages / "new-readings.html").exists())
+        directory = html.parse("preview/pages/new-readings.html")
         self.assertEqual(len(directory.xpath('//section[@class="sample"]')), 4)
         for number, count in [(57306, 17), (4361, 23), (8901, 19), (41218, 4)]:
             book = read(f"imports/pg-{number}/book")
             article = read("articles/" + book["readingSample"])
             doc = html.parse(str(pages / (book["id"] + ".html")))
             excerpt = html.parse(str(pages / (article["id"] + ".html")))
+            for entry in (book, article):
+                self.assertEqual(entry["status"], "approved")
+                self.assertIn(entry["id"] + ".html", Path("dist/sitemap.xml").read_text())
+            for withheld in book["withheldImages"]:
+                self.assertFalse((pages / withheld).exists())
             self.assertEqual(len(book["images"]), count)
             self.assertEqual(book["completeness"] == "volume", number in (8901, 41218))
             for im in book["images"]:
                 binary = pages / im["file"]
-                self.assertFalse((Path("dist/pages") / im["file"]).exists())
+                self.assertEqual(im["status"], "approved")
                 self.assertEqual(hashlib.sha256(binary.read_bytes()).hexdigest(), binary.stem)
                 self.assertTrue(doc.xpath('//img[@src=$name and @alt]', name=im["file"]))
             self.assertTrue(doc.xpath('//div[contains(@id,"project-gutenberg-license")]'))

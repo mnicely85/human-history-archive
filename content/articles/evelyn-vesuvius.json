@@ -20,9 +20,9 @@
     "evelyn-vesuvius-source"
   ],
   "intro": "Evelyn records the climb under 7 February 1645. Dates follow the printed diary. This is a visit to the volcano centuries after the eruption of AD 79.",
-  "published": null,
-  "revised": "2026-12-16",
-  "status": "review",
+  "published": "2026-12-17",
+  "revised": "2026-12-17",
+  "status": "approved",
   "verification": "Continuous selection from the linked edition. The archive supplied the heading and added paragraph breaks for readability. Spelling and punctuation follow the EPUB.",
   "rights": "Project Gutenberg identifies the source as public domain in the United States. Check local law elsewhere.",
   "rightsChecked": true,
@@ -50,5 +50,6 @@
         ]
       ]
     }
-  ]
+  ],
+  "approvedBy": "Archive owner"
 }
