@@ -454,6 +454,9 @@ def book(row, sample=None, samples=()):
                 part = scan_section(row, chapter)
             elif "markup" in chapter:
                 tree = ET.fromstring(chapter["markup"])
+                # The archive heading already names this book. Preserve the title page as a section.
+                for title in tree.iter("h1"):
+                    title.tag = "h2"
                 if row.get("readingSample") or row.get("withheldImages"):
                     reading_layout(tree)
                 part = ET.tostring(tree, encoding="unicode", method="html")
