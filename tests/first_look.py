@@ -92,7 +92,11 @@ class FirstLook(BrowserCase):
                 self.assertEqual(len(doc.xpath('//p[a[@href="#source-licence"]]')), 1)
             if entry.get('format') == 'first-person':
                 text = [para for sec in entry['sections'] for group in sec['passages'] for para in group]
-                self.assertEqual(doc.xpath('//blockquote[@class="selection"]/p/text()'), text)
+                paragraphs = doc.xpath('//blockquote[@class="selection"]//p')
+                # Plain-text Gutenberg files use underscores to mark emphasis.
+                for em in doc.xpath('//blockquote[@class="selection"]//em'):
+                    em.text = "_" + em.text + "_"
+                self.assertEqual([p.text_content() for p in paragraphs], text, source)
 
 
 if __name__ == '__main__':

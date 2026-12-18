@@ -18,8 +18,8 @@
   "citations": [
     "thurstan-hospital-source"
   ],
-  "published": null,
-  "status": "review",
+  "published": "2026-12-18",
+  "status": "approved",
   "rightsChecked": true,
   "jurisdiction": "US",
   "format": "first-person",
@@ -58,5 +58,6 @@
         ]
       ]
     }
-  ]
+  ],
+  "approvedBy": "Archive owner"
 }

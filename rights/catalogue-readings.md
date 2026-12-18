@@ -16,3 +16,7 @@ Gutenberg 73624 and 74976 have no appended terms in the mirrored plain text. Gen
 - N005 All Quiet on the Western Front is a comparison record for a novel. It has no verified reusable translation here.
 
 Unresolved catalogue links remain in the original inventory. The generated catalogue switches to the checked edition only for included selections.
+
+## Publication check
+
+On 2026-12-18 the owner approved these 29 selections for free access. The supplemental full terms for 73624 and 74976 match the terms in all five newly supplied Gutenberg EPUBs (337, 60908, 50219, 17816 and 74723) after whitespace normalization. No additional images or paid use approved.

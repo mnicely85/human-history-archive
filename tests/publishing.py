@@ -67,7 +67,7 @@ class Safeguards(TestCase):
             with patch.object(build, "CONTENT", source):
                 counts = build.assemble(output, False)
             self.assertEqual(counts["completeWorks"], 11)
-            self.assertEqual(counts["articles"], 20)
+            self.assertEqual(counts["articles"], 49)
             self.assertEqual(counts["documents"], 1)
             self.assertIn("Chapter II", (output / "pages/test.html").read_text())
             self.assertIn("fire-and-household.html", (output / "sitemap.xml").read_text())
@@ -117,7 +117,7 @@ class Safeguards(TestCase):
             self.assertEqual(
                 counts,
                 dict(
-                    articles=49 if folder=="preview" else 20,
+                    articles=49,
                     documents=1,
                     completeWorks=15 if folder=="preview" else 10,
                     editions=18 if folder=="preview" else 12,
@@ -358,12 +358,15 @@ class Safeguards(TestCase):
         citations = unique(read("citations"))
         catalogue = Path("dist/pages/search.json").read_text()
         sitemap = Path("dist/sitemap.xml").read_text()
-        self.assertNotIn("park-at-sego", catalogue + sitemap)
-        self.assertFalse(Path("dist/pages/park-at-sego.html").exists())
+        external = [key for key, grant in grants.items() if grant.get("gutenberg")]
+        self.assertEqual(len(external), 29)
+        self.assertEqual(grants["park-at-sego"]["gutenberg"], "74976")
+        for key in external:
+            self.assertIn("pages/" + key + ".html", catalogue)
         self.assertFalse(Path("dist/permissions.csv").exists())
         held = [key for key, grant in grants.items() if grant.get("selectionOnly")]
         self.assertEqual(len(held), 6)
-        for key in held + ["orders-after-dark"]:
+        for key in held + external + ["orders-after-dark"]:
             grant = grants[key]
             self.assertIn("pages/" + key + ".html", sitemap)
             page = Path("dist/pages", key + ".html").read_text()
