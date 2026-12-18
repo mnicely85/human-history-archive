@@ -1,0 +1,66 @@
+{
+  "id": "tacitus-after-nero",
+  "title": "After Nero",
+  "subtitle": "Tacitus considers his debt to the emperors and the difficulty of writing honestly about their reigns.",
+  "author": "Tacitus",
+  "date": "Rome · AD 69",
+  "year": null,
+  "dateNote": "Date label follows the account or edition. No precise calendar event assigned.",
+  "period": "Ancient World",
+  "locations": [],
+  "locationNote": "No new coordinates assigned.",
+  "events": [],
+  "subjects": [
+    "firsthand"
+  ],
+  "books": [],
+  "related": [],
+  "citations": [
+    "tacitus-after-nero-source"
+  ],
+  "published": null,
+  "status": "review",
+  "rightsChecked": true,
+  "jurisdiction": "US",
+  "format": "first-person",
+  "catalogue": [
+    "A007"
+  ],
+  "rights": "Project Gutenberg lists this edition as public domain in the United States. Check local law elsewhere.",
+  "intro": "A historian’s account of his own position, followed by his retrospective account of Rome. The edition’s footnotes are included.",
+  "verification": "Selected with AI assistance. The archive supplied the title and added paragraph breaks. Wording follows the digitized edition, including any reference marks. See the source for notes.",
+  "revised": "2026-12-18",
+  "credit": "Tacitus · The Histories · Book I, opening sections · W. Hamilton Fyfe translation, 1912 · Project Gutenberg #16927 via GITenberg",
+  "sections": [
+    {
+      "heading": "Rome · AD 69",
+      "citation": "tacitus-after-nero-source",
+      "passages": [
+        [
+          "[A.D. 69.] I propose to begin my narrative with the second 1 consulship of Servius Galba, in which Titus Vinius was his colleague. Many historians have dealt with the 820 years of the earlier period beginning with the foundation of Rome, and the story of the Roman Republic has been told with no less ability than truth. After the Battle of Actium, when the interests of peace were served by the centralization of all authority in the hands of one man, there followed a dearth of literary ability, and at the same time truth suffered more and more, partly from ignorance of politics, which were no longer a citizen's concern, partly from the growing taste for flattery or from hatred of the ruling house.",
+          "So between malice on one side and servility on the other the interests of posterity were neglected. But historians find that a tone of flattery soon incurs the stigma of servility and earns for them the contempt of their readers, whereas people readily open their ears to the criticisms of envy, since malice makes a show of independence. Of Galba, Otho, and Vitellius, I have known nothing either to my advantage or my hurt. I cannot deny that I originally owed my position to Vespasian, or that I was advanced by Titus and still further promoted by Domitian;[5] but professing, as I do, unbiassed honesty, I must speak of no man either with hatred or affection.",
+          "I have reserved for my old age, if life is spared to me, the reigns of the sainted Nerva and of the Emperor Trajan, which afford a richer and withal a safer theme:[6] for it is the rare fortune of these days that a man may think what he likes and say what he thinks.",
+          "The story I now commence is rich in vicissitudes, grim with 2 warfare, torn by civil strife, a tale of horror even during times of peace. It tells of four emperors slain by the sword, three several civil wars, an even larger number of foreign wars and some that were both at once: successes in the East, disaster in the West, disturbance in Illyricum, disaffection in the provinces of Gaul, the conquest of Britain and its immediate loss, the rising of the Sarmatian and Suebic tribes.",
+          "It tells how Dacia had the privilege of exchanging blows with Rome, and how a pretender claiming to be Nero almost deluded the Parthians into declaring war. Now too Italy was smitten with new disasters, or disasters it had not witnessed for a long period of years. Towns along the rich coast of Campania were submerged or buried. The city was devastated by fires, ancient temples were destroyed, and the Capitol itself was fired by Roman hands. Sacred rites were grossly profaned, and there were scandals in high places.[7] The sea swarmed with exiles and the island cliffs[8] were red with blood.",
+          "Worse horrors reigned in the city. To be rich or well-born was a crime: men were prosecuted for holding or for refusing office: merit of any kind meant certain ruin. Nor were the Informers more hated for their crimes than for their prizes: some carried off a priesthood or the consulship as their spoil, others won offices and influence in the imperial household: the hatred and fear they inspired worked universal havoc. Slaves were bribed against their masters, freedmen against their patrons, and, if a man had no enemies, he was ruined by his friends.",
+          "However, the period was not so utterly barren as to yield no 3 examples of heroism. There were mothers who followed their sons, and wives their husbands into exile: one saw here a kinsman's courage and there a son-in-law's devotion: slaves obstinately faithful even on the rack: distinguished men bravely facing the utmost straits and matching in their end the famous deaths of older times. Besides these manifold disasters to mankind there were portents in the sky and on the earth, thunderbolts and other premonitions of good and of evil, some doubtful, some obvious. Indeed never has it been proved by such terrible disasters to Rome or by such clear evidence that Providence is concerned not with our peace of mind but rather with vengeance for our sin.",
+          "FOOTNOTES:",
+          "[5] To Vespasian Tacitus probably owed his quaestorship and a seat in the senate; to Titus his tribunate of the people; to Domitian the praetorship and a 'fellowship' of one of the great priestly colleges, whose special function was the supervision of foreign cults. This last accounts for Tacitus' interest in strange religions.",
+          "[6] This project, also foreshadowed in _Agricola_ iii, was never completed.",
+          "[7] Referring in particular to the scandals among the Vestal Virgins and to Domitian's relations with his niece Julia.",
+          "[8] i.e. the Aegean islands, such as Seriphus, Gyarus, Amorgus, where those in disfavour were banished and often murdered.",
+          "THE STATE OF THE EMPIRE",
+          "Before I commence my task, it seems best to go back and consider 4 the state of affairs in the city, the temper of the armies, the condition of the provinces, and to determine the elements of strength and weakness in the different quarters of the Roman world. By this means we may see not only the actual course of events, which is largely governed by chance, but also why and how they occurred.",
+          "The death of Nero, after the first outburst of joy with which it was greeted, soon aroused conflicting feelings not only among the senators, the people, and the soldiers in the city, but also among the generals and their troops abroad. It had divulged a secret of state: an emperor could be made elsewhere than at Rome. Still the senate was satisfied. They had immediately taken advantage of their liberty and were naturally emboldened against a prince who was new to the throne and, moreover, absent.",
+          "The highest class of the knights[9] seconded the senate's satisfaction. Respectable citizens, who were attached as clients or freedmen to the great families, and had seen their patrons condemned or exiled, now revived their hopes. The lowest classes, who had grown familiar with the pleasures of the theatre and the circus, the most degraded of the slaves, and Nero's favourites who had squandered their property and lived on his discreditable bounty, all showed signs of depression and an eager greed for news.",
+          "The troops in the city[10] had long been inured to the allegiance 5 of the Caesars, and it was more by the pressure of intrigue than of their own inclination that they came to desert Nero. They soon realized that the donation promised in Galba's name was not to be paid to them, and that peace would not, like war, offer opportunity for great services and rich rewards. Since they also saw that the new emperor's favour had been forestalled by the army which proclaimed him, they were ripe for revolution and were further instigated by their rascally Praefect Nymphidius Sabinus, who was plotting to be emperor himself.",
+          "His design was as a matter of fact detected and quashed, but, though the ringleader was removed, many of the troops still felt conscious of their treason and could be heard commenting on Galba's senility and avarice. His austerity--a quality once admired and set high in soldiers' estimation--only annoyed troops whose contempt for the old methods of discipline had been fostered by fourteen years of service under Nero. They had come to love the emperors' vices as much as they once reverenced their virtues in older days.",
+          "Moreover Galba had let fall a remark, which augured well for Rome, though it spelt danger to himself. 'I do not buy my soldiers,' he said, 'I select them.' And indeed, as things then stood, his words sounded incongruous.",
+          "FOOTNOTES:",
+          "[9] Probably those who owned one million sesterces, the property qualification for admission to the senate.",
+          "[10] This includes 'The Guards' (_cohortes praetoriae_) and 'The City Garrison' (_cohortes urbanae_), and possibly also the _cohortes vigilum_, who were a sort of police corps and fire brigade."
+        ]
+      ]
+    }
+  ]
+}

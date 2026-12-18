@@ -147,6 +147,15 @@ def onward(row, citation, items):
     return '<nav class="next-reading" aria-label="Keep reading">' + "".join(links) + '</nav>'
 
 
+def selection_paragraph(para, plain_text):
+    text = h(para)
+    if plain_text:
+        text = re.sub(r"_([^_]+)_", r"<em>\1</em>", text)
+        if para.startswith(("[Sidenote:", "[Footnote ", "[Illustration:")):
+            return f'<details><summary>Edition note</summary><p>{text}</p></details>'
+    return f"<p>{text}</p>"
+
+
 def story(row, citations, images, editions, items):
     sources = dict.fromkeys(citations[k].get("edition") for k in row["citations"])
     notices = [editions[k] for k in sources if k and editions[k].get("licenseText")]
@@ -157,7 +166,7 @@ def story(row, citations, images, editions, items):
             f'<div class="story-tools">{row["minutes"]} min read <a href="#reading-sources">{source_label}</a></div>')
     body += "".join(prominent_notice(ed) for ed in notices)
     # Keep content warnings and context that affects interpretation before the text.
-    upfront = row["id"] in {"equiano-at-sea", "shells-over-petersburg", "ships-of-india",
+    upfront = row.get("contextFirst") or row["id"] in {"equiano-at-sea", "shells-over-petersburg", "ships-of-india",
                             "evelyn-vesuvius", "fort-donelson", "pepys-to-coventry"}
     intro = f'<p class="label"><em>{h(row["intro"])}</em></p>'
     if upfront:
@@ -180,7 +189,7 @@ def story(row, citations, images, editions, items):
             if firsthand:
                 for pos, passage in enumerate(section["passages"]):
                     body += f'<blockquote class="selection" cite="{h(passage_path(citations[key]))}">'
-                    body += "".join(f"<p>{h(para)}</p>" for para in passage)
+                    body += "".join(selection_paragraph(para, "mirror" in citations[key]) for para in passage)
                     body += "</blockquote>"
                     if pos + 1 < len(section["passages"]) or section.get("cutAfter"):
                         body += (

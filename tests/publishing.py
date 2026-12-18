@@ -86,7 +86,7 @@ class Safeguards(TestCase):
                 output.mkdir()
                 with patch.object(build, "CONTENT", source):
                     counts = build.assemble(output, preview)
-                self.assertEqual(counts["articles"], 20 if preview else 0)
+                self.assertEqual(counts["articles"], 49 if preview else 0)
                 self.assertEqual(counts["documents"], int(preview))
                 for name in ("fire-and-household", "pepys-to-coventry"):
                     page = output / f"pages/{name}.html"
@@ -117,7 +117,7 @@ class Safeguards(TestCase):
             self.assertEqual(
                 counts,
                 dict(
-                    articles=20,
+                    articles=49 if folder=="preview" else 20,
                     documents=1,
                     completeWorks=15 if folder=="preview" else 10,
                     editions=18 if folder=="preview" else 12,
@@ -341,7 +341,7 @@ class Safeguards(TestCase):
             if name == "preview":
                 covered = {k for r in articles for k in read("articles/" + r["id"])["books"]}
                 self.assertEqual(covered, {r["id"] for r in index if r["kind"] == "Book"})
-                self.assertEqual(len({k for r in articles for k in r["records"]}), 13)
+                self.assertEqual(len({k for r in articles for k in r["records"]}), 41)
         row = read("articles/plague-in-london")
         for key, value in [("commercial", "noncommercial"), ("source", "https://invalid.org")]:
             with self.assertRaises(ValueError):
@@ -383,7 +383,7 @@ class Safeguards(TestCase):
 
     def test_search_and_seo(self):
         rows = json.loads(Path("preview/pages/search.json").read_text())
-        self.assertEqual(len(rows), 39)
+        self.assertEqual(len(rows), 68)
         for item in rows:
             page = (Path("preview") / item["url"]).read_text()
             self.assertIn("application/ld+json", page)

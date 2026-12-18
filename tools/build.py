@@ -607,6 +607,13 @@ def assemble(dest, preview):
         for x in all_items.values()
     ]
     full = [b for b in books if b["completeness"] in COMPLETE]
+    # Use the checked edition only when its selection is included in this build.
+    for item in items:
+        grant = permissions.get(item["id"], {})
+        if grant.get("gutenberg"):
+            for key in item["catalogue"]:
+                records[key]["url"] = grant["source"]
+                records[key]["full_text_status"] = "Short Read available. Full edition at Project Gutenberg."
     artwork.catalogue(readings, records, books, all_items)
     counts = dict(
         records=len(records),

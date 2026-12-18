@@ -29,14 +29,17 @@ def check_reading(row, citations, editions, permissions):
                     and source.get("selectionHash") == grant.get("selectionHash")
                     and source.get("sourceHash") == grant.get("sourceHash")
                     and source.get("selectionHash"), "Unreviewed external text: " + ident)
-            if ident == "orders-after-dark":
-                terms = (CONTENT / "pg-18910-licence.txt").read_text()
+            if ident == "orders-after-dark" or grant.get("gutenberg"):
+                number = grant.get("gutenberg", "18910")
+                require(number.isascii() and number.isdecimal(), "Invalid Gutenberg number")
+                file = "pg-18910-licence.txt" if number == "18910" else f"licences/{number}.txt"
+                terms = (CONTENT / file).read_text()
                 require(grant.get("distribution") == "free-access-with-full-licence"
-                        and source["source"] == "https://www.gutenberg.org/ebooks/18910"
+                        and source["source"] == "https://www.gutenberg.org/ebooks/" + number
                         and hashlib.sha256(terms.encode()).hexdigest() == grant.get("licenceHash"),
-                        "Missing distribution evidence for #18910")
+                        "Missing distribution evidence for #" + number)
                 row["externalNotice"] = dict(source=source["source"], sourceCredit=row["credit"],
-                    licenseText=terms, notice=" ".join(terms[terms.index("This eBook is"):
+                    licenseText=terms, notice=" ".join(terms[terms.index("This eBook is", terms.index("1.E.1.")):
                                                             terms.index("1.E.2.")].split()))
             else:
                 require(row["status"] == "review", "External edition needs a distribution review")

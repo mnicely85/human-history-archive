@@ -43,7 +43,7 @@ class Discovery(BrowserCase):
             p.fill('[name=q]', "great fire")
             p.press('[name=q]', 'Enter')
             p.reload()
-            self.assertEqual(p.locator(".teaser:visible").count(), 1)
+            self.assertEqual(p.locator(".teaser:visible").count(), 2 if os.environ.get("TEST_SITE") == "preview" else 1)
             p.click('.teaser a[href="fire-and-household.html"]')
             p.go_back()
             self.assertEqual(p.locator('[name=q]').input_value(), "great fire")
