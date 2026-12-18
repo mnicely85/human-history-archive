@@ -5,7 +5,7 @@ import re
 from html import escape
 from pathlib import Path
 
-from covers import DESIGNS, cover_svg
+from covers import DESIGNS, cover_svg, cover_url, embedded_svg
 from validate import ROOT, require
 
 with (ROOT / 'rights/phase1.csv').open(newline='') as source:
@@ -25,7 +25,7 @@ def redirects():
                    for path, r in HOLDS.items())
 
 
-def transform(markup, folder):
+def transform(markup, folder, cover=None):
     """Change only the affected asset tags, retaining destinations and fragment IDs."""
     def replace(match):
         tag = match[0]
@@ -57,8 +57,14 @@ def transform(markup, folder):
 
     markup = re.sub(r'<(?:item|link|img|image)\b[^>]*>', replace, markup)
     markup = re.sub(r' aria-label="Source cross-reference [^"]+"(?=[^>]*>\s*<span class="open-plate")', '', markup)
-    return re.sub(r'(<img src="\.\./covers/[^"]+" alt="Archive cover"><figcaption>)[^<]*',
-                  r'\1Cover designed for The Human History Archive.', markup)
+    markup = re.sub(r'(<img src="\.\./covers/[^"]+" alt="Archive cover"><figcaption>)[^<]*',
+                    r'\1Cover designed for The Human History Archive.', markup)
+
+    # Keep OPF paths and icon links intact. Embed only the visible cover.
+    if cover:
+        markup = re.sub(r'((?:src|xlink:href)=")\.\./covers/[^"]+\.svg"',
+                        lambda match: match[1] + cover + '"', markup)
+    return markup
 
 
 def check_assets(dest, vectors):
@@ -88,7 +94,7 @@ def prepare(dest, books):
             for path in folder.iterdir():
                 if path.suffix not in ('.html', '.xhtml', '.opf'):
                     continue
-                text = transform(path.read_text(), folder.name)
+                text = transform(path.read_text(), folder.name, cover_url(book))
                 if path.suffix != '.opf':
                     text = text.replace('<!--/archive-menu-->', licence(book) + '<!--/archive-menu-->')
                 path.write_text(text)
@@ -101,6 +107,7 @@ def prepare(dest, books):
             require(hashlib.sha256(path.read_bytes()).hexdigest() == row['FileSHA256'], 'Changed image ' + name)
             path.unlink()  # Temporary build copy only.
     check_assets(dest, vectors)
+    return {embedded_svg(data) for name, data in vectors.items() if name.startswith('covers/')}
 
 
 def licence(book):
@@ -117,7 +124,7 @@ def catalogue(readings, records, books, items):
             book = by_folder[reading['book'].split('/')[0]]
             if book['path'] == 'seacole':
                 require(reading['caption'] == HOTEL, 'Verify the Seacole plate caption')
-            reading.update(image=f'covers/{book["id"]}.svg', caption='Archive cover · ' + book['title'])
+            reading.update(image=cover_url(book), caption='Archive cover · ' + book['title'])
     # Preserve both record routes. Display a quotation only with matching evidence.
     def hold(key):
         readings[key].pop('text', None)

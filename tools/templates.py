@@ -5,7 +5,7 @@ import xml.etree.ElementTree as ET
 from html import escape as h
 
 from artwork import licence
-from covers import DESIGNS
+from covers import DESIGNS, cover_url
 from navigation import assets
 from seo import NAME, SITE, metadata
 
@@ -18,7 +18,7 @@ def page(item, body, nav, preview):
     title, summary = h(item["title"]), h(item["summary"])
     heading = f'<h1>{title}</h1>'
     if item['id'] in DESIGNS:
-        heading = f'<div class="binding"><img alt="Archive cover" src="../covers/{item["id"]}.svg" width="480" height="720">{heading}</div>'
+        heading = f'<div class="binding"><img alt="Archive cover" src="{cover_url(item)}" width="480" height="720">{heading}</div>'
     canonical = SITE + "/" + item["url"]
     schema = {
         "@context": "https://schema.org",
@@ -429,7 +429,7 @@ def library(rows):
         if row['status'] == 'review':
             status += ' · Review copy'
         cards.append(f"""<a class="shelf-edition" href="{ident}.html">
-<img src="../covers/{ident}.svg" alt="Archive cover" aria-hidden="true" width="480" height="720">
+<img src="{cover_url(row)}" alt="Archive cover" aria-hidden="true" width="480" height="720">
 <div><span class="kicker">{status}</span><h2>{h(row['title'])}</h2>
 <p>{h(row['author'])}</p><span class="shelf-open">Open edition →</span></div></a>""")
     return '<div class="book-grid">' + ''.join(cards) + '</div>' if cards else ''

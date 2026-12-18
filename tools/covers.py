@@ -1,4 +1,5 @@
 """Original archive bindings for web display. All geometry is drawn here."""
+from base64 import b64encode
 from html import escape
 
 # Stable shelf numbers identify the digital editions, independent of their sort order.
@@ -62,3 +63,12 @@ def cover_svg(edition):
 <g font-size="{size}">{type_lines}</g><text x="240" y="{y+(len(lines)-1)*(size+6)+41}" font-size="16" fill="#eccf93" letter-spacing="1.4">{subtitle}</text>
 <text x="240" y="594" font-size="29" font-style="italic">{escape(edition["author"])}</text>
 <text x="240" y="654" font-size="18" fill="#eccf93" letter-spacing="3">{roman}</text></g></svg>'''
+
+
+def embedded_svg(data):
+    """Embed the same original vector as the standalone archive cover."""
+    return 'data:image/svg+xml;base64,' + b64encode(data).decode('ascii')
+
+
+def cover_url(edition):
+    return embedded_svg(cover_svg(edition).encode())

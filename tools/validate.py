@@ -234,7 +234,7 @@ class Links(HTMLParser):
             require(a.get("alt", "").strip(), "Missing image description")
 
 
-def check_links(root):
+def check_links(root, embedded_covers=()):
     """Check generated pages, book content and referenced fragments."""
     ids = {}
     links = []
@@ -256,6 +256,9 @@ def check_links(root):
             refs = page.refs
         links.extend((path, x) for x in refs)
     for path, href in links:
+        # Accept only the generated, byte-checked bindings, never arbitrary data URLs.
+        if href in embedded_covers:
+            continue
         if "${" in href:
             continue
         u = urlsplit(href)

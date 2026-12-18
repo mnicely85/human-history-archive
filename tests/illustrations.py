@@ -30,7 +30,7 @@ class Artwork(unittest.TestCase):
         self.assertTrue(all(r[0]=='Withheld' for r in northup))
         portrait = Path('content/images/northup-frontispiece.jpg')
         self.assertIn(hashlib.sha256(portrait.read_bytes()).hexdigest(), [r[7] for r in northup])
-        for name in ('rights', 'permissions.csv', 'phase2-images.csv'):
+        for name in ('rights', 'permissions.csv', 'phase2-images.csv', 'phase2-images.html', 'phase2-permissions.csv'):
             self.assertFalse((SITE / name).exists())
 
     def test_reject_unverified_files(self):
@@ -89,6 +89,30 @@ class Artwork(unittest.TestCase):
 
 
 class Library(BrowserCase):
+    def test_masthead_and_bindings_without_extra_requests(self):
+        for width in (320, 393, 1280):
+            p = self.open_site(width)
+            for resource in ('**/navigation.css', '**/covers/*.svg', '**/archive-icon.svg'):
+                p.route(resource, lambda route: route.abort())
+            p.goto(self.base)
+            mast = p.locator('.archive-mast')
+            self.assertEqual(mast.evaluate('m=>getComputedStyle(m).backgroundColor'), 'rgb(23, 45, 59)')
+            self.assertTrue(p.locator('#mainNav').evaluate("""nav=>{
+                const labels = [...nav.children].map(el=>el.getBoundingClientRect());
+                return labels.length===4 && labels.every((r,i)=>r.top===labels[0].top
+                    && r.left>=0 && r.right<=innerWidth && (!i || r.left>=labels[i-1].right));
+            }"""))
+            p.click('#exploreMenu summary')
+            self.assertTrue(p.locator('#exploreMenu a[href="#archive"]').is_visible())
+            p.keyboard.press('Escape')
+            p.click('#mainNav a[href$="books.html"]')
+            self.assertEqual(p.locator('.shelf-edition img').count(), 12)
+            self.assertTrue(p.evaluate("""[...document.querySelectorAll('.shelf-edition img')].every(i=>
+                i.complete && i.naturalWidth===480 && i.naturalHeight===720)"""))
+            p.locator('.shelf-edition[href="pg-8901.html"]').click()
+            p.wait_for_function("document.querySelector('.binding img')?.naturalWidth===480")
+            self.assertIn('Byron', p.inner_text('h1'))
+
     def test_shelf(self):
         for width in (320, 390, 1280):
             p = self.open_site(width)

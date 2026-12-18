@@ -294,7 +294,9 @@ class Safeguards(TestCase):
                             output, menus = re.subn(b"<!--archive-menu-->.*?<!--/archive-menu-->", b"", head + sep + body, flags=re.S)
                             self.assertEqual(menus, 1)
                         if path.suffix in ('.xhtml', '.html', '.opf'):
-                            expected = artwork.transform(path.read_text(), path.parent.name)
+                            entry = next(e for e in read("editions") if e["path"] == path.parent.name)
+                            vector = Path(folder, "covers", entry["id"] + ".svg").read_bytes()
+                            expected = artwork.transform(path.read_text(), path.parent.name, artwork.embedded_svg(vector))
                             self.assertEqual(expected.encode(), output, path)
                             if path.suffix == '.xhtml':
                                 source = ET.parse(path).getroot()

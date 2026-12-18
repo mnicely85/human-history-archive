@@ -655,8 +655,8 @@ def assemble(dest, preview):
             (pages / "new-readings.html").write_text(
                 page(entry, sample_list(samples, all_items), masthead(), True))
     crawl_files(dest, paths + chapters, public)
-    artwork.prepare(dest, books)
-    check_links(dest)
+    embedded_covers = artwork.prepare(dest, books)
+    check_links(dest, embedded_covers)
     return counts
 
 

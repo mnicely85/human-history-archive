@@ -41,11 +41,11 @@ def decision(row):
     if not name:
         return 'Withheld', row['Next']
     if name in COVERS:
-        return 'Withheld', 'Replaced by ' + COVERS[name]
+        return 'Withheld', 'The archive created a new cover because the original cover’s rights were unclear.'
     if name in HOLDS:
         return 'Withheld', {
             'Digital addition': 'Accessible full-size links replace the graphics.',
-            'Digital origin unclear': 'Typeset braces replace the graphics.',
+            'Digital origin unclear': 'The original symbols are now displayed as text.',
             'Binding unresolved': 'Verify source photography before release.',
             'Publisher mark': 'Historical publisher device omitted pending review.',
         }[row['Finding']]
@@ -66,7 +66,8 @@ def rows(site):
             require((not file.exists()) if status == 'Withheld' else
                     file.is_file() and digest(file.read_bytes()) == source['FileSHA256'], path)
         evidence = NORTHUP['evidence'] if source['Edition'] == NORTHUP['edition'] else source['Evidence']
-        yield (status, source['Edition'], source['Label'], note, source['Commercial'],
+        label = 'Curly brackets' if source['Finding'] == 'Digital origin unclear' else source['Label']
+        yield (status, source['Edition'], label, note, source['Commercial'],
                path if status != 'Withheld' else '', source['Original'], source['FileSHA256'],
                source['Credit'], evidence, source['Source'], source['Locator'], source['PackageSHA256'])
     for key in DESIGNS:

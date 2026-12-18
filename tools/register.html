@@ -3,38 +3,68 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
-<title>Image decisions · The Human History Archive</title>
+<title>Image permissions · Private archive review</title>
 <style>
 *{box-sizing:border-box}
-body{background:#f6f2e8;color:#1a3344;margin:0;font:1.07rem/1.5 Georgia,serif}
-main,header div{max-width:52rem;margin:auto;padding:1.3rem}
+body{background:#f6f2e8;color:#193445;margin:0;font:1.07rem/1.5 Georgia,serif}
+main,header div{max-width:44rem;margin:auto;padding:1.35rem}
 header{background:#172d3b;color:#fff8e5;border-bottom:3px solid #be9d62}
-header a{color:#ffdf9c}
-h1,h2{font-weight:normal;line-height:1.12;margin:.65rem 0}
-h2{font-size:1.32rem}
-a{color:#254e65;text-underline-offset:3px}
-label,small,summary,output,header a{font:600 .92rem/1.4 system-ui,sans-serif}
-summary{cursor:pointer;color:#315267;padding:.75rem 0}
-input,select{display:block;font-size:1rem;color:#172d3b;width:100%;background:white;margin:.3rem 0 1rem;padding:.75rem;border:1px solid #978669;border-radius:.2rem}
-article{padding:1rem 1.2rem;background:#fffdf6;margin:1rem 0;border:1px solid #d9ccae;overflow-wrap:anywhere}
-small{color:#78551d}
+h1,h2,h3{font-weight:normal;line-height:1.16;margin:.55rem 0}
+h1{font-size:clamp(1.95rem,7vw,2.75rem)}
+h2{font-size:1.6rem;margin-top:1.6rem}
+h3{font-size:1.24rem}
+a{color:#24516a;text-underline-offset:3px}
+label,small,summary,output,footer{font:600 .94rem/1.45 system-ui,sans-serif}
+header small{color:#f0d398;font-size:.75rem;text-transform:uppercase;letter-spacing:.12em}
 p{margin:.6em 0}
+header p{max-width:34rem;margin-bottom:0;color:#f3eada}
+dl{display:grid;grid-template-columns:auto 1fr;margin:0;background:#fffcf5;border:1px solid #ddcfb6;border-radius:8px;padding:.35rem 1rem}
+dt,dd{display:flex;align-items:center;padding:.7rem 0;margin:0;border-bottom:1px solid #e7dece}
+dt{font-size:1.7rem;justify-content:end;color:#795723;padding-right:1.1rem}
+dd{line-height:1.25}
+dt:last-of-type,dd:last-of-type{border:0}
+summary{cursor:pointer;color:#244a60;padding:.85rem 0}
+#lookup{margin-top:1.4rem;border-block:1px solid #cdbc9b}
+#lookup>summary{font-size:1.04rem}
+input,select{display:block;font-size:1rem;color:#172d3b;width:100%;background:white;margin:.3rem 0 1rem;padding:.75rem;border:1px solid #978669;border-radius:.3rem}
+article{padding:1rem;background:#fffdf6;margin:1rem 0;border:1px solid #d9ccae;overflow-wrap:anywhere}
+small{color:#78551d}
 code{font-size:.88rem}
+footer{display:flex;flex-wrap:wrap;gap:.8rem 1.4rem;margin:1.2rem 0}
 </style>
-<header><div><small style="color:#e4c891">PRIVATE REVIEW · PHASE 2</small>
-<h1>Image decisions</h1><a href="phase-2/pages/books.html">Browse the library →</a></div></header>
+<header><div><small>Private · Archive owner</small>
+<h1>Image permissions</h1>
+<p>This checklist tracks which images appear in the preview and why others were left out. Visitors to the archive won’t see this page.</p></div></header>
 <main>
-<p>The preview keeps 371 source images in their editions and adds 12 archive covers. Of the 384 withheld entries, three repeat files across the two Marco Polo volumes.</p>
-<p>These are file records. Inclusion gives no assurance of commercial reuse rights. The site icon and images embedded in the original PDF are outside this count.</p>
-<p><a href="phase2-images.csv" download>Image register (CSV)</a> · <a href="phase2-permissions.csv" download>Permissions (CSV)</a></p>
-<label>Show<select id="view"><option>Priority decisions</option><option>Northup review</option><option>Archive cover</option><option>In edition</option><option>Withheld</option><option>All entries</option></select></label>
-<label>Search within this group<input type="search" id="query" placeholder="Title, credit, source or filename"></label>
+<dl>
+<dt id="kept"></dt><dd>Source images kept in the books</dd>
+<dt id="bindings"></dt><dd>New covers made for the archive</dd>
+<dt id="held"></dt><dd>Image entries kept out of the preview</dd>
+</dl>
+<h2>What changed</h2>
+<p>Six old covers had unclear rights. All twelve editions now use matching archive covers in the library.</p>
+<p>Three photos of bindings and two publisher marks were set aside. Text links and printed brackets replace eight small graphics.</p>
+<p>Mary Seacole’s illustration now identifies her hotel in the Crimea.</p>
+<h2>What still needs checking</h2>
+<p>The nine images from <em>Twelve Years a Slave</em> remain out of the preview until their sources can be confirmed. Images kept in books still need a separate check before use in ads or elsewhere.</p>
+<details id="lookup">
+<summary>Look up an image or book</summary>
+<label>Show<select id="view"><option value="All entries">All entries</option><option value="Priority decisions">Changes in this preview</option><option value="Northup review">Solomon Northup</option><option value="Archive cover">New archive covers</option><option value="In edition">Kept in the books</option><option value="Withheld">Left out</option></select></label>
+<label>Search<input type="search" id="query" placeholder="Book, subject or filename"></label>
 <output id="total" aria-live="polite"></output><section id="results"></section>
+<p>Counts track files by edition. The two Marco Polo volumes share three files. The site icon and images inside the original PDF are excluded.</p>
+</details>
+<footer><a href="phase-2/pages/books.html">Preview books →</a>
+<a href="phase2-images.csv" download>Image details (CSV)</a>
+<a href="phase2-permissions.csv" download>Permissions (CSV)</a></footer>
 </main>
 <script>
 const rows=__REGISTER__;
 const field=id=>document.getElementById(id);
-function element(tag, text){const node=document.createElement(tag);node.textContent=text;return node}
+for(const [id,status] of [['kept','In edition'],['bindings','Archive cover'],['held','Withheld']]){
+ field(id).textContent=rows.filter(r=>r[0]===status).length
+}
+function element(tag,text){const node=document.createElement(tag);node.textContent=text;return node}
 function render(){
  const view=field('view').value;
  const q=field('query').value.toLowerCase().trim();
@@ -42,16 +72,28 @@ function render(){
    const group=view==='All entries'||r[0]===view||(view==='Northup review'&&r[1]==='pg-45631')||(view==='Priority decisions'&&r[14]==='Review first');
    return group&&r.join(' ').toLowerCase().includes(q)
  });
+ const groups=new Map();
+ for(const r of shown){
+   const key=JSON.stringify([r[1],r[0],r[2],r[3]]);
+   if(!groups.has(key))groups.set(key,[]);
+   groups.get(key).push(r)
+ }
  field('total').textContent=shown.length+' matching '+(shown.length===1?'entry':'entries');
- field('results').replaceChildren(...shown.map(r=>{
-   const card=element('article',''),details=element('details','');
-   card.append(element('small',r[0]+' · '+r[13]),element('h2',r[2]),element('p',r[3]));
-   details.append(element('summary','Evidence and file details'),element('p',r[8]),element('p',r[9]),element('p',r[4]));
-   if (r[10].startsWith('https://')) {const a=element('a','Source edition ↗');a.href=r[10];details.append(a)}
-   details.append(element('p',r[6]||r[5]),element('code','SHA-256 '+r[7]));
+ field('results').replaceChildren(...Array.from(groups.values(),group=>{
+   const r=group[0],card=element('article',''),details=element('details','');
+   const status={'In edition':'Kept in the book','Withheld':'Left out','Archive cover':'New archive cover'}[r[0]];
+   card.append(element('small',status),element('h3',r[0]==='Archive cover'?r[2]:r[13]),
+     element('p',(r[0]==='Archive cover'?'Designed for this library':r[2])+(group.length>1?' ('+group.length+' files)':'')),element('p',r[3]));
+   details.append(element('summary','Source and file details'));
+   for(const file of group){
+     details.append(element('p',file[8]),element('p',file[9]),element('p',file[4]));
+     if(file[10].startsWith('https://')){const a=element('a','Source edition ↗');a.href=file[10];details.append(a)}
+     details.append(element('p',file[6]||file[5]),element('code','SHA-256 '+file[7]));
+   }
    card.append(details);return card;
  }))
 }
-field('view').onchange=field('query').oninput=render;render();
+field('lookup').ontoggle=()=>{if(field('lookup').open)render()};
+field('view').onchange=field('query').oninput=render;
 </script>
 </html>

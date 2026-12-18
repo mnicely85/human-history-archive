@@ -1,5 +1,15 @@
 """One primary navigation for the catalogue, reading pages and EPUB web copies."""
+from base64 import b64encode
 from html import escape
+from pathlib import Path
+
+
+# Keep the shared masthead usable even when the preview drops asset requests.
+_ROOT = Path(__file__).resolve().parents[1]
+_ICON = b64encode((_ROOT / "archive-icon.svg").read_bytes()).decode("ascii")
+_STYLE = (_ROOT / "navigation.css").read_text().replace(
+    'url("archive-icon.svg")', f'url("data:image/svg+xml;base64,{_ICON}")'
+)
 
 
 def masthead(home=False, current=''):
@@ -35,7 +45,7 @@ def masthead(home=False, current=''):
 
 
 def assets(root):
-    return (f'<link rel="stylesheet" href="{root}navigation.css" />'
+    return (f'<style id="archive-navigation">{_STYLE}</style>'
             f'<script defer="defer" src="{root}navigation.js"></script>')
 
 
@@ -45,6 +55,8 @@ def book_header(path):
     if path.suffix == '.xhtml':
         pos = data.index(b'>', data.index(b'<body')) + 1
     else:
-        pos = data.index(b'</style>') + len(b'</style>')
+        # The generated metadata now has its own style block. The original
+        # contents page starts after the edition's last style block.
+        pos = data.rindex(b'</style>') + len(b'</style>')
     block = '<!--archive-menu-->' + masthead(current='books') + '<!--/archive-menu-->'
     path.write_bytes(data[:pos] + block.encode() + data[pos:])

@@ -1,4 +1,5 @@
 """Offline regression checks. Run from the repository root with Python 3."""
+import base64
 import json
 import re
 import subprocess
@@ -68,7 +69,12 @@ class Content(unittest.TestCase):
             if 'book' in reading:
                 self.assertIn('Complete supplied', records[key]['full_text_status'])
                 self.assertTrue(Path(reading['book']).is_file())
-                self.assertTrue(Path('dist', reading['image']).is_file())
+                prefix, data = reading['image'].split(',', 1)
+                self.assertEqual(prefix, 'data:image/svg+xml;base64')
+                edition, = [row for row in json.loads(Path('content/editions.json').read_text())
+                            if row['path'] == Path(reading['book']).parent.name]
+                self.assertEqual(base64.b64decode(data, validate=True),
+                                 Path('dist/covers', edition['id']+'.svg').read_bytes())
             else:
                 self.assertIn('Source link only' if key == 'E010' else 'Excerpt', records[key]['full_text_status'])
             if 'section' in reading:
