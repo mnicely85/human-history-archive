@@ -23,6 +23,7 @@
   "source": "https://www.gutenberg.org/ebooks/12410",
   "rights": "Public domain in the USA.",
   "jurisdiction": "US",
+  "volumeLabel": "Volume II",
   "completeness": "supplied",
   "status": "review",
   "rightsChecked": true,
@@ -7177,7 +7178,7 @@
   ],
   "chapterCount": 50,
   "sha256": "5238ddac81b22a2bb59a04c8e4b6ea56fce5389cc351ebfd5f18d124738c29ce",
-  "note": "Text only. Images and cover withheld for rights review. One of two volumes of the Yule–Cordier edition. Read both for the complete text.",
+  "note": "Original cover and illustrations omitted pending rights review. One of two volumes of the Yule–Cordier edition. Read both for the complete text.",
   "records": [
     "M006"
   ],

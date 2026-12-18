@@ -429,12 +429,17 @@ def book(row, sample=None, samples=()):
 
 def library(rows):
     cards = []
+    # Keep volumes together in the order of the first appearance of each title.
+    groups = {}
     for row in rows:
+        title = row["title"].rsplit(" · Volume ", 1)[0] if row.get("volumeLabel") else row["title"]
+        groups.setdefault((row["author"], title), []).append(row)
+    for row in (book for group in groups.values() for book in group):
         ident = row['id']
         if ident not in DESIGNS:
             cards.append(listings([row]))
             continue
-        status = "Volume I" if row["completeness"] == "volume" else "Complete work"
+        status = row.get("volumeLabel") or ("Volume I" if row["completeness"] == "volume" else "Complete work")
         if row['status'] == 'review':
             status += ' · Review copy'
         cards.append(f"""<a class="shelf-edition" href="{ident}.html">

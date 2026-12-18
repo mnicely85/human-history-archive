@@ -5,6 +5,12 @@ from html import escape
 # Stable shelf numbers identify the digital editions, independent of their sort order.
 # Line breaks and sizes are editorial. Display the complete catalogue title alongside.
 DESIGNS = {
+    "pg-10636": ("XVIII", "The Travels of|Marco Polo", 50, "VOLUME I", "compass"),
+    "pg-12410": ("XIX", "The Travels of|Marco Polo", 50, "VOLUME II", "compass"),
+    "pg-1170": ("XX", "Anabasis", 66, "", "laurel"),
+    "pg-2680": ("XXI", "Meditations", 58, "", "book"),
+    "pg-45631": ("XXII", "Twelve Years|a Slave", 52, "", "oak"),
+    "pg-5199": ("XXIII", "South!", 72, "", "ship"),
     "pg-337": ("XIII", "Indian|Boyhood", 55, "", "oak"),
     "pg-60908": ("XIV", "A Diary|from Dixie", 55, "", "quill"),
     "pg-50219": ("XV", "A Journal of the|Disasters in|Affghanistan", 44, "1841–2", "compass"),
@@ -42,6 +48,9 @@ EMBLEMS = {
 
 
 def cover_svg(edition):
+    author = escape(edition["author"])
+    if edition["author"] == "Marco Polo and Rustichello of Pisa":
+        author = 'Marco Polo<tspan x="240" dy="32">and Rustichello of Pisa</tspan>'
     roman, title, size, subtitle, motif = DESIGNS[edition['id']]
     lines = title.split('|')
     y = 411 - (len(lines)-1)*(size+6)//2 - (14 if subtitle else 0)
@@ -66,7 +75,7 @@ def cover_svg(edition):
 <g font-family="Georgia,serif" text-anchor="middle" fill="#fff4d9">
 <text x="240" y="90" fill="#eccf93" font-size="15" letter-spacing="2.2">THE HUMAN HISTORY ARCHIVE</text>
 <g font-size="{size}">{type_lines}</g><text x="240" y="{y+(len(lines)-1)*(size+6)+41}" font-size="16" fill="#eccf93" letter-spacing="1.4">{subtitle}</text>
-<text x="240" y="594" font-size="29" font-style="italic">{escape(edition["author"])}</text>
+<text x="240" y="594" font-size="29" font-style="italic">{author}</text>
 <text x="240" y="654" font-size="18" fill="#eccf93" letter-spacing="3">{roman}</text></g></svg>'''
 
 

@@ -58,6 +58,10 @@ class Artwork(unittest.TestCase):
             site = Path(folder)
             self.assertTrue(all(not (site / f).exists() for f in HOLDS))
             self.assertEqual({p.stem for p in (site / 'covers').glob('*.svg')}, {key for key in DESIGNS if (site / "pages" / (key + ".html")).exists()})
+            books = [b for b in json.loads((site / "pages/search.json").read_text()) if b["kind"] == "Book"]
+            shelf = html.parse(str(site / "pages/books.html"))
+            self.assertEqual(set(shelf.xpath('//a[@class="shelf-edition"][img]/@href')),
+                             {b["id"] + ".html" for b in books})
             for opf in site.glob('*/content.opf'):
                 for item in ET.parse(opf).findall('.//{*}item'):
                     self.assertTrue((opf.parent / item.get('href')).is_file())

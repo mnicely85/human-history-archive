@@ -23,6 +23,7 @@
   "source": "https://www.gutenberg.org/ebooks/10636",
   "rights": "Public domain in the USA.",
   "jurisdiction": "US",
+  "volumeLabel": "Volume I",
   "completeness": "supplied",
   "status": "review",
   "rightsChecked": true,
@@ -4665,7 +4666,7 @@
   ],
   "chapterCount": 32,
   "sha256": "67bda576f0ea048ad8f9f67649d3394ff7d93362d8437f2829589e564edc8cc8",
-  "note": "Text only. Images and cover withheld for rights review. One of two volumes of the Yule–Cordier edition. Read both for the complete text.",
+  "note": "Original cover and illustrations omitted pending rights review. One of two volumes of the Yule–Cordier edition. Read both for the complete text.",
   "records": [
     "M006"
   ],
