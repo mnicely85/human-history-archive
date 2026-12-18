@@ -71,6 +71,8 @@ def rows(site):
                path if status != 'Withheld' else '', source['Original'], source['FileSHA256'],
                source['Credit'], evidence, source['Source'], source['Locator'], source['PackageSHA256'])
     for key in DESIGNS:
+        if key not in titles:
+            continue
         path = f'covers/{key}.svg'
         data = (site / path).read_bytes()
         require(data == cover_svg(titles[key]).encode(), 'Cover differs from design ' + key)
@@ -93,7 +95,7 @@ if __name__ == '__main__':
         writer.writerows(entries)
     print(len(entries), 'rows written')
     reviews = [(r['Title'], r['Priority']) for r in REGISTER]
-    reviews.extend((key, 'Archive cover') for key in DESIGNS)
+    reviews.extend((r[1], 'Archive cover') for r in entries if r[0] == 'Archive cover')
     report = [entry + review for entry, review in zip(entries, reviews, strict=True)]
     template = (ROOT / 'tools/register.html').read_text()
     payload = json.dumps(report, ensure_ascii=False).replace('<', r'\u003c')

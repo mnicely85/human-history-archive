@@ -408,7 +408,7 @@ def book(row, sample=None, samples=()):
                 part = scan_section(row, chapter)
             elif "markup" in chapter:
                 tree = ET.fromstring(chapter["markup"])
-                if row.get("readingSample"):
+                if row.get("readingSample") or row.get("withheldImages"):
                     reading_layout(tree)
                 part = ET.tostring(tree, encoding="unicode", method="html")
             else:

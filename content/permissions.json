@@ -605,5 +605,55 @@
     "licenceHash": "b5ea4bdf34ddcc6d47a08987321103a2a5d5392b6eaa31508671a78b7313ff9c",
     "gutenberg": "73624",
     "basis": "https://github.com/GITenberg/Holding-the-line_73624/blob/db3ca869cf3aea9e4014d7122ba374a908d547b9/metadata.yaml · US public domain designation for this text. Retain edition credit and full licence. No images included."
+  },
+  "eastman-autumn": {
+    "scope": "historical text",
+    "commercial": "public-domain-US",
+    "notice": "Project Gutenberg identifies the source as public domain in the United States. Check local law elsewhere.",
+    "checked": "2026-12-18",
+    "edition": "pg-337",
+    "source": "https://www.gutenberg.org/ebooks/337",
+    "editionRights": "Public domain in the USA.",
+    "basis": "US public domain statement in the supplied Project Gutenberg edition. Retain source credit and licence. Reassess before charging."
+  },
+  "chesnut-sumter": {
+    "scope": "historical text",
+    "commercial": "public-domain-US",
+    "notice": "Project Gutenberg identifies the source as public domain in the United States. Check local law elsewhere.",
+    "checked": "2026-12-18",
+    "edition": "pg-60908",
+    "source": "https://www.gutenberg.org/ebooks/60908",
+    "editionRights": "Public domain in the USA.",
+    "basis": "US public domain statement in the supplied Project Gutenberg edition. Retain source credit and licence. Reassess before charging."
+  },
+  "sale-cabul": {
+    "scope": "historical text",
+    "commercial": "public-domain-US",
+    "notice": "Project Gutenberg identifies the source as public domain in the United States. Check local law elsewhere.",
+    "checked": "2026-12-18",
+    "edition": "pg-50219",
+    "source": "https://www.gutenberg.org/ebooks/50219",
+    "editionRights": "Public domain in the USA.",
+    "basis": "US public domain statement in the supplied Project Gutenberg edition. Retain source credit and licence. Reassess before charging."
+  },
+  "gordon-on-the-nile": {
+    "scope": "historical text",
+    "commercial": "public-domain-US",
+    "notice": "Project Gutenberg identifies the source as public domain in the United States. Check local law elsewhere.",
+    "checked": "2026-12-18",
+    "edition": "pg-17816",
+    "source": "https://www.gutenberg.org/ebooks/17816",
+    "editionRights": "Public domain in the USA.",
+    "basis": "US public domain statement in the supplied Project Gutenberg edition. Retain source credit and licence. Reassess before charging."
+  },
+  "pigafetta-pacific": {
+    "scope": "historical text",
+    "commercial": "public-domain-US",
+    "notice": "Project Gutenberg identifies the source as public domain in the United States. Check local law elsewhere.",
+    "checked": "2026-12-18",
+    "edition": "pg-74723",
+    "source": "https://www.gutenberg.org/ebooks/74723",
+    "editionRights": "Public domain in the USA.",
+    "basis": "US public domain statement in the supplied Project Gutenberg edition. Retain source credit and licence. Reassess before charging."
   }
 }

@@ -57,7 +57,7 @@ class Artwork(unittest.TestCase):
         for folder in ('dist', 'preview'):
             site = Path(folder)
             self.assertTrue(all(not (site / f).exists() for f in HOLDS))
-            self.assertEqual({p.stem for p in (site / 'covers').glob('*.svg')}, set(DESIGNS))
+            self.assertEqual({p.stem for p in (site / 'covers').glob('*.svg')}, {key for key in DESIGNS if (site / "pages" / (key + ".html")).exists()})
             for opf in site.glob('*/content.opf'):
                 for item in ET.parse(opf).findall('.//{*}item'):
                     self.assertTrue((opf.parent / item.get('href')).is_file())

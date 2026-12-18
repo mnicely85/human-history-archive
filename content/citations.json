@@ -569,5 +569,50 @@
       82
     ],
     "mirror": "https://github.com/GITenberg/Holding-the-line_73624/blob/db3ca869cf3aea9e4014d7122ba374a908d547b9/73624-0.txt"
+  },
+  {
+    "id": "eastman-autumn-source",
+    "edition": "pg-337",
+    "path": "pages/pg-337.html#part-4",
+    "anchor": "sample-337",
+    "label": "Indian Boyhood · Childhood recollections",
+    "locator": "THE month of September recalls to every Indian’s mind the season ",
+    "paragraphs": true
+  },
+  {
+    "id": "chesnut-sumter-source",
+    "edition": "pg-60908",
+    "path": "pages/pg-60908.html#part-2",
+    "anchor": "sample-60908",
+    "label": "A Diary from Dixie · 12–13 April 1861",
+    "locator": "April 12th.—Anderson will not capitulate. Yesterday’s was the mer",
+    "paragraphs": true
+  },
+  {
+    "id": "sale-cabul-source",
+    "edition": "pg-50219",
+    "path": "pages/pg-50219.html#part-3",
+    "anchor": "sample-50219",
+    "label": "A Journal of the Disasters in Affghanistan, 1841-2 · 6 January 1842",
+    "locator": "Thursday, 6th January, 1842.—We marched from Cabul. The advanced ",
+    "paragraphs": true
+  },
+  {
+    "id": "gordon-on-the-nile-source",
+    "edition": "pg-17816",
+    "path": "pages/pg-17816.html#part-3",
+    "anchor": "sample-17816",
+    "label": "Letters from Egypt · 3 January 1864",
+    "locator": "To Sir Alexander Duff Gordon.",
+    "paragraphs": true
+  },
+  {
+    "id": "pigafetta-pacific-source",
+    "edition": "pg-74723",
+    "path": "pages/pg-74723.html#part-10",
+    "anchor": "sample-74723",
+    "label": "The First Voyage Round the World, by Magellan · November 1520 – March 1521",
+    "locator": "Wednesday, the twenty-eighth of November, 1520, we came forth out",
+    "paragraphs": true
   }
 ]

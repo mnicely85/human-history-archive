@@ -5,6 +5,11 @@ from html import escape
 # Stable shelf numbers identify the digital editions, independent of their sort order.
 # Line breaks and sizes are editorial. Display the complete catalogue title alongside.
 DESIGNS = {
+    "pg-337": ("XIII", "Indian|Boyhood", 55, "", "oak"),
+    "pg-60908": ("XIV", "A Diary|from Dixie", 55, "", "quill"),
+    "pg-50219": ("XV", "A Journal of the|Disasters in|Affghanistan", 44, "1841–2", "compass"),
+    "pg-17816": ("XVI", "Letters|from Egypt", 54, "", "letter"),
+    "pg-74723": ("XVII", "The First Voyage|Round the World", 42, "BY MAGELLAN", "ship"),
     'pg-10657': ('I', 'De Bello|Gallico', 57, 'AND OTHER COMMENTARIES', 'laurel'),
     'pg-23': ('II', 'Narrative of|the Life of|Frederick Douglass', 39, 'AN AMERICAN SLAVE', 'book'),
     'pg-15399': ('III', 'The Interesting|Narrative', 47, '', 'ship'),

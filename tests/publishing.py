@@ -86,7 +86,7 @@ class Safeguards(TestCase):
                 output.mkdir()
                 with patch.object(build, "CONTENT", source):
                     counts = build.assemble(output, preview)
-                self.assertEqual(counts["articles"], 49 if preview else 0)
+                self.assertEqual(counts["articles"], 54 if preview else 0)
                 self.assertEqual(counts["documents"], int(preview))
                 for name in ("fire-and-household", "pepys-to-coventry"):
                     page = output / f"pages/{name}.html"
@@ -117,18 +117,18 @@ class Safeguards(TestCase):
             self.assertEqual(
                 counts,
                 dict(
-                    articles=49,
+                    articles=54 if folder=="preview" else 49,
                     documents=1,
-                    completeWorks=15 if folder=="preview" else 10,
-                    editions=18 if folder=="preview" else 12,
+                    completeWorks=20 if folder=="preview" else 10,
+                    editions=23 if folder=="preview" else 12,
                     collections=29,
                     records=102,
                     excerpts=1,
                 ),
             )
             chapters = json.loads(Path(folder + "/pages/chapters.json").read_text())
-            self.assertEqual(sum(map(len, chapters.values())), 654 if folder=="preview" else 510)
-            self.assertEqual(len(chapters), 18 if folder=="preview" else 12)
+            self.assertEqual(sum(map(len, chapters.values())), 716 if folder=="preview" else 510)
+            self.assertEqual(len(chapters), 23 if folder=="preview" else 12)
 
     def test_review_inventory(self):
         production = Path("dist/pages/data.js").read_text()
@@ -386,7 +386,7 @@ class Safeguards(TestCase):
 
     def test_search_and_seo(self):
         rows = json.loads(Path("preview/pages/search.json").read_text())
-        self.assertEqual(len(rows), 68)
+        self.assertEqual(len(rows), 78)
         for item in rows:
             page = (Path("preview") / item["url"]).read_text()
             self.assertIn("application/ld+json", page)
