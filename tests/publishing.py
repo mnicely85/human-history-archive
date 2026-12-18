@@ -66,8 +66,8 @@ class Safeguards(TestCase):
             output.mkdir()
             with patch.object(build, "CONTENT", source):
                 counts = build.assemble(output, False)
-            self.assertEqual(counts["completeWorks"], 11)
-            self.assertEqual(counts["articles"], 49)
+            self.assertEqual(counts["completeWorks"], 21)
+            self.assertEqual(counts["articles"], 54)
             self.assertEqual(counts["documents"], 1)
             self.assertIn("Chapter II", (output / "pages/test.html").read_text())
             self.assertIn("fire-and-household.html", (output / "sitemap.xml").read_text())
@@ -117,18 +117,18 @@ class Safeguards(TestCase):
             self.assertEqual(
                 counts,
                 dict(
-                    articles=54 if folder=="preview" else 49,
+                    articles=54,
                     documents=1,
-                    completeWorks=20 if folder=="preview" else 10,
-                    editions=23 if folder=="preview" else 12,
+                    completeWorks=20,
+                    editions=23,
                     collections=29,
                     records=102,
                     excerpts=1,
                 ),
             )
             chapters = json.loads(Path(folder + "/pages/chapters.json").read_text())
-            self.assertEqual(sum(map(len, chapters.values())), 716 if folder=="preview" else 510)
-            self.assertEqual(len(chapters), 23 if folder=="preview" else 12)
+            self.assertEqual(sum(map(len, chapters.values())), 716)
+            self.assertEqual(len(chapters), 23)
 
     def test_review_inventory(self):
         production = Path("dist/pages/data.js").read_text()
@@ -351,7 +351,7 @@ class Safeguards(TestCase):
         with self.assertRaises(ValueError):
             verify_text(citations["orders-after-dark-source"], "different wording")
 
-    def test_selection_only_release(self):
+    def test_source_edition_release(self):
         from lxml import html
         from permissions import check_reading
         grants = read("permissions")
@@ -364,9 +364,9 @@ class Safeguards(TestCase):
         for key in external:
             self.assertIn("pages/" + key + ".html", catalogue)
         self.assertFalse(Path("dist/permissions.csv").exists())
-        held = [key for key, grant in grants.items() if grant.get("selectionOnly")]
-        self.assertEqual(len(held), 6)
-        for key in held + external + ["orders-after-dark"]:
+        linked = [key for key, grant in grants.items() if grant.get("editionSha256")]
+        self.assertEqual(len(linked), 6)
+        for key in linked + external + ["orders-after-dark"]:
             grant = grants[key]
             self.assertIn("pages/" + key + ".html", sitemap)
             page = Path("dist/pages", key + ".html").read_text()
@@ -375,10 +375,11 @@ class Safeguards(TestCase):
             self.assertIn("1.E.7.", doc.get_element_by_id("source-licence").text_content())
             self.assertIn("This eBook is for the use", doc.text_content())
             self.assertNotIn("review pending", page.lower())
-            if key in held:
+            if key in linked:
                 target = grant["edition"] + ".html"
-                self.assertNotIn(target, catalogue + page + sitemap)
-                self.assertFalse((Path("dist/pages") / target).exists())
+                self.assertIn(target, page)
+                self.assertIn(target, sitemap)
+                self.assertTrue((Path("dist/pages") / target).is_file())
         key = "orders-after-dark"
         with self.assertRaises(ValueError):
             check_reading(read("articles/" + key), citations, {},

@@ -23,10 +23,10 @@
   "rights": "Public domain in the USA.",
   "jurisdiction": "US",
   "completeness": "supplied",
-  "status": "review",
+  "status": "approved",
   "rightsChecked": true,
   "verification": "The date is the digital release date. All text follows the supplied EPUB. Illustrations await separate review.",
-  "published": null,
+  "published": "2026-12-18",
   "revised": "2026-12-18",
   "related": [],
   "events": [],
@@ -2282,5 +2282,6 @@
     "2bf56e97b49a72c07a894524cd22f5dbf414dfc0003d836c801a97afc5438de5.jpg",
     "8517221ac5741048cbd1e00c52d98eaa81336f01bee8584e4e282163b2b48070.jpg"
   ],
-  "note": ""
+  "note": "",
+  "approvedBy": "Archive owner"
 }

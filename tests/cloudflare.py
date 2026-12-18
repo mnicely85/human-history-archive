@@ -42,7 +42,8 @@ class Cloudflare(unittest.TestCase):
                 self.assertIn("/ /index.html 200", rewrites)
                 self.assertIn("/pepys/ /pepys/index.html 200", rewrites)
                 self.assertNotIn("netlify.app", str(rewrites))
-                self.assertFalse((site / "pages/pg-45631.html").exists())
+                self.assertTrue((site / "pages/pg-45631.html").is_file())
+                self.assertFalse((site / "pages/northup-frontispiece.jpg").exists())
 
 
 if __name__ == "__main__":

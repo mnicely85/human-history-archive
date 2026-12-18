@@ -23,9 +23,9 @@ class Artwork(unittest.TestCase):
     def test_evidence(self):
         entries = list(rows(SITE))
         self.assertEqual(Counter(r[0] for r in entries),
-                         {'In edition':371, 'Withheld':384, 'Archive cover':12})
+                         {'In edition':371, 'Withheld':384, 'Archive cover':23})
         self.assertEqual(len({r[7] for r in entries if r[0]=='Withheld'}), 381)
-        northup = [r for r in entries if r[1] == 'pg-45631']
+        northup = [r for r in entries if r[1] == 'pg-45631' and r[0] != 'Archive cover']
         self.assertEqual({r[6].split('_')[-1] for r in northup}, set(NORTHUP['parts']))
         self.assertTrue(all(r[0]=='Withheld' for r in northup))
         portrait = Path('content/images/northup-frontispiece.jpg')
@@ -110,7 +110,7 @@ class Library(BrowserCase):
             self.assertTrue(p.locator('#exploreMenu a[href="#archive"]').is_visible())
             p.keyboard.press('Escape')
             p.click('#mainNav a[href$="books.html"]')
-            self.assertEqual(p.locator('.shelf-edition img').count(), 12)
+            self.assertEqual(p.locator('.shelf-edition img').count(), 23)
             self.assertTrue(p.evaluate("""[...document.querySelectorAll('.shelf-edition img')].every(i=>
                 i.complete && i.naturalWidth===480 && i.naturalHeight===720)"""))
             p.locator('.shelf-edition[href="pg-8901.html"]').click()
@@ -121,7 +121,7 @@ class Library(BrowserCase):
         for width in (320, 390, 1280):
             p = self.open_site(width)
             p.goto(self.base + 'pages/books.html')
-            self.assertEqual(p.locator('.shelf-edition').count(), 12)
+            self.assertEqual(p.locator('.shelf-edition').count(), 23)
             self.assertTrue(p.evaluate('[...document.querySelectorAll(".shelf-edition img")].every(i=>i.naturalWidth===480)'))
             p.locator('.shelf-edition[href="pg-23031.html"]').press('Enter')
             p.wait_for_selector('.binding img')

@@ -25,11 +25,11 @@
   "jurisdiction": "US",
   "volumeLabel": "Volume II",
   "completeness": "supplied",
-  "status": "review",
+  "status": "approved",
   "rightsChecked": true,
   "verification": "Supplied EPUB text in spine order. Date shown is Gutenberg catalogue metadata. Print variants and manuscript fidelity remain unverified.",
-  "published": null,
-  "revised": "2026-12-15",
+  "published": "2026-12-18",
+  "revised": "2026-12-18",
   "related": [
     "pg-10636"
   ],
@@ -7308,5 +7308,6 @@
     "b0509e23f11406fd83874b83f30829d0b4d29facadea4fff8e2c080bda86a1f9.jpg",
     "79586eb6c569cb5bf044f1bf3f31234cd7aa737fc1ca3bb3b88d138989112427.png"
   ],
-  "images": []
+  "images": [],
+  "approvedBy": "Archive owner"
 }

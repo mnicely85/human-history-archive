@@ -22,11 +22,11 @@
   "rights": "Public domain in the USA.",
   "jurisdiction": "US",
   "completeness": "supplied",
-  "status": "review",
+  "status": "approved",
   "rightsChecked": true,
   "verification": "Supplied EPUB text in spine order. Date shown is Gutenberg catalogue metadata. Print variants and manuscript fidelity remain unverified.",
-  "published": null,
-  "revised": "2026-12-15",
+  "published": "2026-12-18",
+  "revised": "2026-12-18",
   "related": [],
   "events": [],
   "locations": [],
@@ -498,5 +498,6 @@
   "withheldImages": [
     "ab70ab152b5a1715d127b75381d814eaa747ea6f646c1e6c5160fd81e333d3a1.jpg"
   ],
-  "images": []
+  "images": [],
+  "approvedBy": "Archive owner"
 }
