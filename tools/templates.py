@@ -4,6 +4,8 @@ import re
 import xml.etree.ElementTree as ET
 from html import escape as h
 
+from artwork import licence
+from covers import DESIGNS
 from navigation import assets
 from seo import NAME, SITE, metadata
 
@@ -14,6 +16,9 @@ def link(path, label):
 
 def page(item, body, nav, preview):
     title, summary = h(item["title"]), h(item["summary"])
+    heading = f'<h1>{title}</h1>'
+    if item['id'] in DESIGNS:
+        heading = f'<div class="binding"><img alt="Archive cover" src="../covers/{item["id"]}.svg" width="480" height="720">{heading}</div>'
     canonical = SITE + "/" + item["url"]
     schema = {
         "@context": "https://schema.org",
@@ -59,7 +64,7 @@ def page(item, body, nav, preview):
 {nav}
 <main id="text"><article>
 <div class="kicker">{h("Short read" if item["kind"] == "Article" else item["kind"])}{label}</div>
-<h1>{title}</h1>
+{heading}
 {body}
 </article></main>
 <footer>{link("../index.html#about", "Sources, rights and editorial standards")} · {h(item["id"])}</footer>
@@ -192,7 +197,8 @@ def story(row, citations, images, editions, items):
     if row.get("editionPortrait"):
         edition = editions[row["books"][0]]
         image, = [im for im in edition["images"] if im["id"] == row["editionPortrait"]]
-        body += '<div class="edition-portrait">' + figure(image) + '</div>'
+        portrait = edition["id"] + ".html#" + image["sourceAnchor"]
+        body += '<p class="edition-portrait">' + link(portrait, "View the portrait in the book") + '</p>'
     for ident in row.get("images", []):
         body += figure(images[ident])
     body += '<aside id="reading-sources" tabindex="-1"><h2>Sources and editorial notes</h2>'
@@ -370,6 +376,16 @@ def book(row, sample=None, samples=()):
         if row.get(role):
             text += f"<p>{role.title()} · {h(', '.join(row[role]))}</p>"
     text += "<p>" + h(row["rights"]) + " · " + h(row["verification"]) + "</p></aside>"
+    if row.get("path"):
+        text += licence(row)
+    if row["id"] in DESIGNS:
+        omissions = {
+            "pg-4367": "Binding photographs are withheld.",
+            "pg-4361": "The spine photograph is withheld.",
+            "pg-20203": "The printer’s device is withheld. Braces have been typeset.",
+            "pg-57306": "The publisher’s device is withheld.",
+        }
+        text += '<p class="label">Cover designed for this archive. ' + omissions.get(row['id'], '') + '</p>'
     if row.get("withheldImages"):
         text += '<p class="label">'+link("#"+row["licenseAnchor"],"Full Project Gutenberg License")+'</p>'
         text += '<p class="label">'+h(row["notice"])+'</p>'
@@ -395,11 +411,28 @@ def book(row, sample=None, samples=()):
                 jumps.append(link(row["chapters"][i+1]["href"], "Next part"))
             text += f'<section class="imported" id="{chapter["id"]}"><nav>{" ".join(jumps)}</nav>{part}<nav>{" ".join(jumps)}</nav></section>'
         if row.get("readingSample"):
-            text += '<p class="label">Images appear in their original positions. '
+            text += '<p class="label">Retained illustrations appear in their original positions. '
             text += link(row["source"], "Source edition and credits") + '</p>'
         else:
             text += "".join(figure(img) for img in row["images"])
     return text
+
+
+def library(rows):
+    cards = []
+    for row in rows:
+        ident = row['id']
+        if ident not in DESIGNS:
+            cards.append(listings([row]))
+            continue
+        status = "Volume I" if row["completeness"] == "volume" else "Complete work"
+        if row['status'] == 'review':
+            status += ' · Review copy'
+        cards.append(f"""<a class="shelf-edition" href="{ident}.html">
+<img src="../covers/{ident}.svg" alt="Archive cover" aria-hidden="true" width="480" height="720">
+<div><span class="kicker">{status}</span><h2>{h(row['title'])}</h2>
+<p>{h(row['author'])}</p><span class="shelf-open">Open edition →</span></div></a>""")
+    return '<div class="book-grid">' + ''.join(cards) + '</div>' if cards else ''
 
 
 def listings(rows):

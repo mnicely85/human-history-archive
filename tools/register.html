@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Image decisions · The Human History Archive</title>
+<style>
+*{box-sizing:border-box}
+body{background:#f6f2e8;color:#1a3344;margin:0;font:1.07rem/1.5 Georgia,serif}
+main,header div{max-width:52rem;margin:auto;padding:1.3rem}
+header{background:#172d3b;color:#fff8e5;border-bottom:3px solid #be9d62}
+header a{color:#ffdf9c}
+h1,h2{font-weight:normal;line-height:1.12;margin:.65rem 0}
+h2{font-size:1.32rem}
+a{color:#254e65;text-underline-offset:3px}
+label,small,summary,output,header a{font:600 .92rem/1.4 system-ui,sans-serif}
+summary{cursor:pointer;color:#315267;padding:.75rem 0}
+input,select{display:block;font-size:1rem;color:#172d3b;width:100%;background:white;margin:.3rem 0 1rem;padding:.75rem;border:1px solid #978669;border-radius:.2rem}
+article{padding:1rem 1.2rem;background:#fffdf6;margin:1rem 0;border:1px solid #d9ccae;overflow-wrap:anywhere}
+small{color:#78551d}
+p{margin:.6em 0}
+code{font-size:.88rem}
+</style>
+<header><div><small style="color:#e4c891">PRIVATE REVIEW · PHASE 2</small>
+<h1>Image decisions</h1><a href="phase-2/pages/books.html">Browse the library →</a></div></header>
+<main>
+<p>The preview keeps 371 source images in their editions and adds 12 archive covers. Of the 384 withheld entries, three repeat files across the two Marco Polo volumes.</p>
+<p>These are file records. Inclusion gives no assurance of commercial reuse rights. The site icon and images embedded in the original PDF are outside this count.</p>
+<p><a href="phase2-images.csv" download>Image register (CSV)</a> · <a href="phase2-permissions.csv" download>Permissions (CSV)</a></p>
+<label>Show<select id="view"><option>Priority decisions</option><option>Northup review</option><option>Archive cover</option><option>In edition</option><option>Withheld</option><option>All entries</option></select></label>
+<label>Search within this group<input type="search" id="query" placeholder="Title, credit, source or filename"></label>
+<output id="total" aria-live="polite"></output><section id="results"></section>
+</main>
+<script>
+const rows=__REGISTER__;
+const field=id=>document.getElementById(id);
+function element(tag, text){const node=document.createElement(tag);node.textContent=text;return node}
+function render(){
+ const view=field('view').value;
+ const q=field('query').value.toLowerCase().trim();
+ const shown=rows.filter(r=>{
+   const group=view==='All entries'||r[0]===view||(view==='Northup review'&&r[1]==='pg-45631')||(view==='Priority decisions'&&r[14]==='Review first');
+   return group&&r.join(' ').toLowerCase().includes(q)
+ });
+ field('total').textContent=shown.length+' matching '+(shown.length===1?'entry':'entries');
+ field('results').replaceChildren(...shown.map(r=>{
+   const card=element('article',''),details=element('details','');
+   card.append(element('small',r[0]+' · '+r[13]),element('h2',r[2]),element('p',r[3]));
+   details.append(element('summary','Evidence and file details'),element('p',r[8]),element('p',r[9]),element('p',r[4]));
+   if (r[10].startsWith('https://')) {const a=element('a','Source edition ↗');a.href=r[10];details.append(a)}
+   details.append(element('p',r[6]||r[5]),element('code','SHA-256 '+r[7]));
+   card.append(details);return card;
+ }))
+}
+field('view').onchange=field('query').oninput=render;render();
+</script>
+</html>

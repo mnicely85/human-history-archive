@@ -1,0 +1,16 @@
+{
+  "edition": "pg-45631",
+  "evidence": "The supplied EPUB credits Richard J. Shiffer and the Distributed Proofreading volunteers, with source images from the Internet Archive. The title matter says Fifth Thousand, 1853, Derby and Miller (Auburn), Derby, Orton and Mulligan (Buffalo), Sampson Low, Son & Company (London). The 1853 US copyright entry names Derby and Miller. These are edition and production credits. Individual image credits remain unverified.",
+  "decision": "Withhold all nine. Compare each file with an independently identified copy of the printed edition, check later alterations and reproduction terms, then record a separate decision before release.",
+  "parts": {
+    "cover.jpg": "The transcriber expressly placed the cover in the public domain. Its inset repeats the portrait. Verify that component separately.",
+    "i002.jpg": "First entry in the illustration list, portrait in plantation suit. Also embedded in the cover. The separate archive review portrait has identical bytes.",
+    "i048.jpg": "Second entry, Washington slave pen. The plate caption and list describe the same scene.",
+    "i093.jpg": "Third entry, Eliza and her last child. The plate reads SEPERATION. The list uses Separation. Retain the spelling at each location.",
+    "i122.jpg": "Fourth entry, Chapin rescues Solomon. The plate caption and list agree.",
+    "i265.jpg": "Fifth entry, the flogging of Patsey. Retain the historical context and a content warning if approved.",
+    "i315.jpg": "Sixth entry, the cotton field. The list says Solomon’s Delivery and the plate says SOLOMON DELIVERED UP.",
+    "i333.jpg": "Seventh entry, reunion with his wife and children. The caption and list agree.",
+    "music.jpg": "Roaring River follows the end of the narrative before the appendix. It is separate from the seven illustrations. Verify the score, arrangement and engraving independently."
+  }
+}

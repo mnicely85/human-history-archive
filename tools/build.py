@@ -12,11 +12,12 @@ from html import escape
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
+import artwork
 from import_book import RASTER, TAGS
 from seo import NAME, SITE, book_metadata, crawl_files, metadata, public_build
 from navigation import assets, masthead
 from permissions import check_reading
-from templates import reading_directory, book, link, listings, page, sample_list, story
+from templates import library, reading_directory, book, link, listings, page, sample_list, story
 from validate import (
     COMPLETE,
     CONTENT,
@@ -165,6 +166,8 @@ def imported(row, folder, pages, *, preview=False):
                 el.set("loading", "lazy")
                 require(el.get("src") in filenames, "Missing image")
                 image = filenames[el.get("src")]
+                if el.get("id"):
+                    image.setdefault("sourceAnchor", el.get("id"))
                 if image.get("width") and image.get("height"):
                     for dimension in ("width", "height"):
                         el.set(dimension, str(int(image[dimension])))
@@ -546,7 +549,7 @@ def assemble(dest, preview):
             hub["summary"] = "Browse short historical readings by era, author and reading time."
             body = reading_directory(hub["members"], periods)
         else:
-            body = listings(hub["members"]) or "<p>No published items in this collection yet.</p>"
+            body = (library if hub["id"] == "books" else listings)(hub["members"]) or "<p>No published items in this collection yet.</p>"
         (dest / hub["url"]).write_text(page(hub, body, masthead(current=hub["id"]), not public))
     for row in all_items.values():
         if row["kind"] == "Book":
@@ -604,13 +607,14 @@ def assemble(dest, preview):
         for x in all_items.values()
     ]
     full = [b for b in books if b["completeness"] in COMPLETE]
+    artwork.catalogue(readings, records, books, all_items)
     counts = dict(
         records=len(records),
         completeWorks=len({b["work"] for b in full}),
         editions=len(books),
         articles=sum(x["kind"] == "Article" for x in items),
         documents=sum(x["kind"] == "Document" for x in items),
-        excerpts=sum(not x.get("book") for x in readings.values())
+        excerpts=sum(not x.get("book") and not x.get("sourceOnly") for x in readings.values())
         + sum(e["completeness"] == "excerpt" for e in books),
         collections=sum(x["record_kind"] == "Discovery collection" for x in records.values()),
     )
@@ -651,6 +655,7 @@ def assemble(dest, preview):
             (pages / "new-readings.html").write_text(
                 page(entry, sample_list(samples, all_items), masthead(), True))
     crawl_files(dest, paths + chapters, public)
+    artwork.prepare(dest, books)
     check_links(dest)
     return counts
 

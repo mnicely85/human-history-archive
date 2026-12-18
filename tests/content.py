@@ -56,13 +56,21 @@ class Content(unittest.TestCase):
         self.assertEqual(len({r['book'] for r in readings.values() if 'book' in r}), 7)
         for key, before in dataset(old, 'readingTexts').items():
             reading = readings[key]
-            self.assertTrue(before.items() <= reading.items())
+            source = json.loads(Path("content/readings.json").read_text())[key]
+            self.assertEqual(before['text'], source['text'])
+            expected = {k:v for k,v in before.items() if k not in ('image','caption')}
+            if key == 'E010':
+                expected.pop('text')
+                self.assertTrue(reading['sourceOnly'])
+                self.assertNotIn('text', reading)
+                self.assertNotIn(source['text'], HOME)
+            self.assertTrue(expected.items() <= reading.items())
             if 'book' in reading:
                 self.assertIn('Complete supplied', records[key]['full_text_status'])
                 self.assertTrue(Path(reading['book']).is_file())
-                self.assertTrue(Path(reading['image']).is_file())
+                self.assertTrue(Path('dist', reading['image']).is_file())
             else:
-                self.assertIn('Excerpt', records[key]['full_text_status'])
+                self.assertIn('Source link only' if key == 'E010' else 'Excerpt', records[key]['full_text_status'])
             if 'section' in reading:
                 index = Path(reading['book'])
                 self.assertIn(str(Path(reading['section']).relative_to(index.parent)), index.read_text())

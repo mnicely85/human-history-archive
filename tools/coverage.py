@@ -2,6 +2,8 @@
 import csv
 import json
 from collections import defaultdict
+from artwork import HOLDS
+from covers import DESIGNS
 from validate import ROOT, read
 
 
@@ -20,7 +22,7 @@ def inventory():
         elif r["record_kind"] != "Individual source":
             decision = "Context only. Exclude from firsthand selections"
         elif key == "E010":
-            decision = "Hold expanded reading. Verify the source edition’s redistribution terms"
+            decision = "Hold all quotations. Verify the source edition’s redistribution terms"
         elif key in ("C005", "C011"):
             decision = "Link only. Confirm document identity and reproduction terms"
         elif "gutenberg.org" in r["url"]:
@@ -43,7 +45,14 @@ def inventory():
     for b in books:
         yield ("Edition", b["id"], b["title"], b.get("period", ""), b.get("status", "legacy"),
                "Edition text only. Recheck local law and distribution terms", b["rights"], b["source"])
+        if b["id"] in DESIGNS:
+            yield ("Archive binding", b["id"], "covers/"+b["id"]+".svg", "", "Original vector",
+                   "Archive presentation only", "tools/covers.py", b["source"])
         for im in b.get("images", []):
+            if "pages/" + im["file"] in HOLDS:
+                yield ("Withheld image", im["id"], im["title"], "", "withheld",
+                       "No new use", HOLDS["pages/"+im["file"]]["Finding"], im["source"])
+                continue
             yield ("Edition image", im["id"], im["title"], "", im["status"],
                    "Within approved edition only. Review separate use", im["rights"], im["source"])
         for filename in b.get("withheldImages", []):
@@ -52,6 +61,11 @@ def inventory():
         if b.get("path"):
             for file in sorted((ROOT / b["path"]).rglob("*")):
                 if file.suffix.lower() in {".gif", ".jpg", ".jpeg", ".png", ".svg", ".webp"}:
+                    name = str(file.relative_to(ROOT))
+                    if name in HOLDS:
+                        yield ("Withheld image", b["id"], name, "", "withheld",
+                               "No new use", HOLDS[name]["Finding"], b["source"])
+                        continue
                     yield ("Legacy asset", b["id"], str(file.relative_to(ROOT)), "", "legacy",
                            "No new use", "Separate image rights unverified", b["source"])
         if b.get("facsimile"):
@@ -60,7 +74,7 @@ def inventory():
                     yield ("Edition scan", b["id"], "PDF page " + str(scan["number"]), "", b["status"],
                            "Source facsimile. Review separate use", b["rights"], b["source"])
     for im in read("illustrations"):
-        yield ("Illustration record", im["id"], im["title"], "", im["status"],
+        yield ("Illustration record", im["id"], im["title"], "", "withheld" if im.get("path") in HOLDS else im["status"],
                "No new use pending individual review", im["rights"], im["source"])
 
 

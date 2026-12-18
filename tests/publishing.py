@@ -13,6 +13,7 @@ from zipfile import ZipFile
 
 sys.path.insert(0, str(Path("tools").resolve()))
 import build
+import artwork
 from build import imported
 from import_book import stage
 from templates import book
@@ -122,7 +123,7 @@ class Safeguards(TestCase):
                     editions=18 if folder=="preview" else 12,
                     collections=29,
                     records=102,
-                    excerpts=2,
+                    excerpts=1,
                 ),
             )
             chapters = json.loads(Path(folder + "/pages/chapters.json").read_text())
@@ -172,6 +173,10 @@ class Safeguards(TestCase):
             for im in book["images"]:
                 binary = pages / im["file"]
                 self.assertEqual(im["status"], "approved")
+                if 'pages/' + im['file'] in artwork.HOLDS:
+                    self.assertFalse(binary.exists())
+                    self.assertFalse(doc.xpath('//img[@src=$name]', name=im["file"]))
+                    continue
                 self.assertEqual(hashlib.sha256(binary.read_bytes()).hexdigest(), binary.stem)
                 self.assertTrue(doc.xpath('//img[@src=$name and @alt]', name=im["file"]))
             self.assertTrue(doc.xpath('//div[contains(@id,"project-gutenberg-license")]'))
@@ -278,6 +283,9 @@ class Safeguards(TestCase):
             for path in opf.parent.iterdir():
                 if path.is_file():
                     for folder in ("dist", "preview"):
+                        if str(path) in artwork.HOLDS:
+                            self.assertFalse((Path(folder) / path).exists())
+                            continue
                         output = (Path(folder) / path).read_bytes()
                         if path.suffix in (".html", ".xhtml"):
                             head, sep, body = output.partition(b"<body")
@@ -285,7 +293,16 @@ class Safeguards(TestCase):
                             self.assertEqual(count, 1)
                             output, menus = re.subn(b"<!--archive-menu-->.*?<!--/archive-menu-->", b"", head + sep + body, flags=re.S)
                             self.assertEqual(menus, 1)
-                        self.assertEqual(path.read_bytes(), output, path)
+                        if path.suffix in ('.xhtml', '.html', '.opf'):
+                            expected = artwork.transform(path.read_text(), path.parent.name)
+                            self.assertEqual(expected.encode(), output, path)
+                            if path.suffix == '.xhtml':
+                                source = ET.parse(path).getroot()
+                                copy = ET.fromstring(output)
+                                self.assertEqual(''.join(source.itertext()),
+                                                 ''.join(copy.itertext()).replace('Open full-size illustration', ''))
+                        else:
+                            self.assertEqual(path.read_bytes(), output, path)
 
     def test_quotations(self):
         c = unique(read("citations"))["diary-04"]

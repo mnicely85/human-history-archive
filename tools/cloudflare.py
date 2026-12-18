@@ -5,6 +5,7 @@ import shutil
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
+from artwork import redirects
 from build import assemble
 from validate import ROOT, require
 
@@ -32,7 +33,7 @@ def build_cloudflare(production=False):
         indexes = sorted(p.relative_to(output).as_posix() for p in output.rglob("index.html"))
         (output / "_redirects").write_text("".join(
             f"/{name[:-len('index.html')]} /{name} 200\n" for name in indexes
-        ))
+        ) + redirects())
         assets = [p for p in output.rglob("*") if p.is_file()]
         require(len(assets) <= 20000, "Cloudflare Free file count exceeded")
         for asset in assets:

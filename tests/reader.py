@@ -87,7 +87,7 @@ class Reader(BrowserCase):
                 # Recombine notes and diary in place, ignoring only layout whitespace and reader UI.
                 rendered = p.evaluate("""() => {
                     const body = document.body.cloneNode(true);
-                    body.querySelectorAll('.archive-mast,.partInfo,#readingBar,#preferences,#diaryNote,.diary-note button')
+                    body.querySelectorAll('.archive-mast,.archive-licence,.partInfo,#readingBar,#preferences,#diaryNote,.diary-note button')
                         .forEach(n => n.remove());
                     return body.textContent;
                 }""")
@@ -154,8 +154,11 @@ class Reader(BrowserCase):
                     sample.click()
                     p.wait_for_selector("blockquote.selection")
                     if number in (4361, 57306):
-                        p.locator(".edition-portrait img").scroll_into_view_if_needed()
-                        p.wait_for_function("document.querySelector('.edition-portrait img').naturalWidth > 0")
+                        self.assertFalse(p.locator(".edition-portrait img").count())
+                        p.click(".edition-portrait a")
+                        p.wait_for_function("document.querySelector('img:target')?.naturalWidth > 0")
+                        p.go_back()
+                        p.wait_for_selector("blockquote.selection")
                     p.get_by_text("Read the source passage", exact=False).click()
                     p.wait_for_url(f"**#sample-{number}")
                     p.wait_for_function("Math.abs(document.querySelector(':target').getBoundingClientRect().y)<48")
