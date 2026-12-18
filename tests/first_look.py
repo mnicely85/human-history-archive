@@ -54,6 +54,17 @@ class FirstLook(BrowserCase):
             p.wait_for_function('document.getElementById("results").getBoundingClientRect().top < 180')
             self.assertGreaterEqual(p.locator('#results').bounding_box()['y'], 0)
 
+    def test_synopses(self):
+        for width in (320, 390, 1280):
+            p = self.open_site(width)
+            p.goto(self.base + "pages/books.html")
+            blurbs = p.locator(".shelf-edition .shelf-synopsis")
+            self.assertEqual(blurbs.count(), 23)
+            self.assertEqual(len(set(blurbs.all_inner_texts())), 23)
+            self.assertTrue(blurbs.evaluate_all("""nodes => nodes.every(n =>
+                n.innerText.trim() && n.scrollHeight <= 3 * parseFloat(getComputedStyle(n).lineHeight) + 1
+                && n.scrollWidth <= n.clientWidth)"""), width)
+
     def test_daily(self):
         p = self.page
         p.goto(self.base)
@@ -91,9 +102,19 @@ class FirstLook(BrowserCase):
             self.assertTrue(onward and not onward[0].startswith('http'))
             self.assertIn('Read another account',doc.xpath('//nav[@class="next-reading"]')[0].text_content())
             self.assertTrue(doc.xpath('//a[@href="#reading-sources"]'))
+            if entry.get('format') == 'first-person':
+                self.assertTrue(doc.xpath('//nav[@class="next-reading"]/a[small and contains(.,"Read another account")]'), source)
+                if entry['books']:
+                    self.assertTrue(doc.xpath('//nav[@class="next-reading"]/a[contains(.,"Continue in the book")]'), source)
             if entry['id'] != 'chesney-crossing':
                 self.assertIn('1.E.7.', doc.get_element_by_id('source-licence').text_content())
-                self.assertEqual(len(doc.xpath('//p[a[@href="#source-licence"]]')), 1)
+                notice, = doc.xpath('//p[a[@href="#source-licence"]]')
+                wording = ' '.join(notice.text_content().split()).removesuffix(' View licence')
+                terms = ' '.join(doc.get_element_by_id('source-licence').text_content().split())
+                self.assertTrue(wording.startswith('This eBook is for the use'), source)
+                self.assertIn(wording, terms, source)
+                if entry.get('format') == 'first-person':
+                    self.assertTrue(notice.xpath('preceding-sibling::blockquote[@class="selection"]'), source)
             if entry.get('format') == 'first-person':
                 text = [para for sec in entry['sections'] for group in sec['passages'] for para in group]
                 paragraphs = doc.xpath('//blockquote[@class="selection"]//p')

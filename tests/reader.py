@@ -44,7 +44,7 @@ class Reader(BrowserCase):
         p.locator("#eventPreview a[href*=equiano]").first.click()
         p.wait_for_selector(".book-nav")
         p.goto(self.base+"pages/the-sea.html")
-        self.assertIn("The sea!",p.inner_text("blockquote.selection"))
+        self.assertIn("The sea!", " ".join(p.locator("blockquote.selection").all_inner_texts()))
         p.get_by_text("Read the source passage",exact=False).click()
         p.wait_for_url("**/pg-1170.html#part-4")
         p.locator("#part-4 nav a").get_by_text("Next part").first.click()

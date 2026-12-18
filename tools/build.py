@@ -493,8 +493,10 @@ def assemble(dest, preview):
             cite["source"] = editions[cite["edition"]]["source"]
             cite.pop("path")
     books = [ed for key, ed in editions.items() if key not in citation_only]
+    synopses = read("synopses")
     for ed in books:
         ed.update(
+            synopsis=synopses.get(ed["id"], ""),
             kind="Book",
             schema="Book",
             url="pages/" + ed["id"] + ".html",

@@ -125,9 +125,43 @@ FOLLOW_ON = {
     "sutters-mill": "fort-donelson", "fort-donelson": "shells-over-petersburg",
     "shells-over-petersburg": "fort-donelson", "fire-and-household": "pepys-to-coventry",
     "pepys-to-coventry": "fire-and-household", "plague-in-london": "fire-and-household",
-    "evelyn-vesuvius": "fire-and-household", "byron-from-gibraltar": "evelyn-vesuvius",
+    "evelyn-vesuvius": "pliny-rescue", "byron-from-gibraltar": "evelyn-vesuvius",
     "orders-after-dark": "mother-seacole", "mother-seacole": "orders-after-dark",
     "last-day-on-endurance": "the-sea",
+    "baldwin-enlists": "sapper-on-the-plain",
+    "sapper-on-the-plain": "dawson-crossing",
+    "dawson-crossing": "scott-back-to-the-line",
+    "scott-back-to-the-line": "bean-trench-raid",
+    "bean-trench-raid": "costello-parade",
+    "costello-parade": "baldwin-enlists",
+    "rosher-in-cloud": "bean-trench-raid",
+    "finzi-rouen": "henderson-train",
+    "henderson-train": "thurstan-hospital",
+    "thurstan-hospital": "mother-seacole",
+    "bedes-two-visions": "star-in-the-west",
+    "star-in-the-west": "bedes-two-visions",
+    "chesnut-sumter": "shells-over-petersburg",
+    "darkness-at-misenum": "evelyn-vesuvius",
+    "pliny-rescue": "darkness-at-misenum",
+    "domitians-court": "tacitus-after-nero",
+    "tacitus-after-nero": "josephus-war",
+    "josephus-war": "caesars-gaul",
+    "eastman-autumn": "what-i-learned",
+    "evelyn-london-burning": "fire-and-household",
+    "florence-in-plague": "plague-in-london",
+    "plague-at-byzantium": "florence-in-plague",
+    "gordon-on-the-nile": "graham-rio",
+    "graham-rio": "gordon-on-the-nile",
+    "grandys-free-papers": "born-a-freeman",
+    "herodotus-at-tyre": "road-from-kerman",
+    "kemble-infirmary": "grandys-free-papers",
+    "letters-from-mafeking": "sale-cabul",
+    "park-at-sego": "gordon-on-the-nile",
+    "pigafetta-pacific": "last-day-on-endurance",
+    "rowlandson-third-remove": "sale-cabul",
+    "sale-cabul": "the-sea",
+    "sullivan-white-pass": "last-day-on-endurance",
+    "woolman-bill-of-sale": "grandys-free-papers",
 }
 
 
@@ -164,7 +198,10 @@ def story(row, citations, images, editions, items):
     source_label = "Sources and licence" if notices else "Sources and notes"
     body = (f'<div class="story-author">{h(row["author"])} · {h(row["date"])}</div>'
             f'<div class="story-tools">{row["minutes"]} min read <a href="#reading-sources">{source_label}</a></div>')
-    body += "".join(prominent_notice(ed) for ed in notices)
+    notice = "".join(prominent_notice(ed) for ed in notices)
+    if row["kind"] != "Article" or row.get("format") != "first-person":
+        body += notice
+        notice = ""
     # Keep content warnings and context that affects interpretation before the text.
     upfront = row.get("contextFirst") or row["id"] in {"equiano-at-sea", "shells-over-petersburg", "ships-of-india",
                             "evelyn-vesuvius", "fort-donelson", "pepys-to-coventry"}
@@ -188,9 +225,18 @@ def story(row, citations, images, editions, items):
                 body += f"<h2>{h(section['heading'])}</h2>"
             if firsthand:
                 for pos, passage in enumerate(section["passages"]):
-                    body += f'<blockquote class="selection" cite="{h(passage_path(citations[key]))}">'
-                    body += "".join(selection_paragraph(para, "mirror" in citations[key]) for para in passage)
-                    body += "</blockquote>"
+                    opening = f'<blockquote class="selection" cite="{h(passage_path(citations[key]))}">'
+                    paragraphs = [selection_paragraph(para, "mirror" in citations[key]) for para in passage]
+                    if notice:
+                        # Keep the notice outside the author's words, after the opening
+                        # paragraph (including any short salutation or dateline).
+                        end = next((i for i, para in enumerate(passage, 1)
+                                    if len(para.split()) >= 20), 1)
+                        body += opening + "".join(paragraphs[:end]) + "</blockquote>" + notice
+                        notice = ""
+                        paragraphs = paragraphs[end:]
+                    if paragraphs:
+                        body += opening + "".join(paragraphs) + "</blockquote>"
                     if pos + 1 < len(section["passages"]) or section.get("cutAfter"):
                         body += (
                             '<div class="cut" role="note" aria-label="Passage omitted">[…]</div>'
@@ -445,7 +491,9 @@ def library(rows):
         cards.append(f"""<a class="shelf-edition" href="{ident}.html">
 <img src="{cover_url(row)}" alt="Archive cover" aria-hidden="true" width="480" height="720">
 <div><span class="kicker">{status}</span><h2>{h(row['title'])}</h2>
-<p>{h(row['author'])}</p><span class="shelf-open">Open edition →</span></div></a>""")
+<p>{h(row['author'])}</p></div>
+<p class="shelf-synopsis">{h(row['synopsis'])}</p>
+<span class="shelf-open">Open edition →</span></a>""")
     return '<div class="book-grid">' + ''.join(cards) + '</div>' if cards else ''
 
 

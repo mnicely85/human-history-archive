@@ -16,7 +16,7 @@ class Discovery(BrowserCase):
                 p.wait_for_url("**/pages/articles.html")
                 p.click('.teaser a[href="fire-and-household.html"]')
                 p.wait_for_url("**/pages/fire-and-household.html")
-                self.assertEqual(p.locator("blockquote.selection").count(), 8)
+                self.assertEqual(p.locator("blockquote.selection").count(), 9)
                 self.assertIn("my Parmazan cheese", p.inner_text("article"))
                 self.assertIn("6 min read", p.inner_text("article"))
                 self.assertEqual(p.locator("h1").count(), 1)

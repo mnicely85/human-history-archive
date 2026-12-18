@@ -208,3 +208,18 @@
   .edition .shelf-edition h2 {font-size:1.16rem}
   .edition .shelf-edition p {font-size:.98rem;margin-bottom:.55rem}
 }
+
+/* Keep the synopsis beside the binding on wide cards and give it the
+   whole line below the title and author on a phone. */
+.edition .shelf-edition {row-gap:.5rem;align-content:center}
+.edition .shelf-edition img {grid-row:1 / 4;grid-column:1}
+.edition .shelf-edition div p {margin:.32rem 0 0}
+.edition .shelf-edition .shelf-synopsis {
+  margin:0;font:normal 1rem/1.4 Georgia,serif;color:#374d56;text-wrap:pretty
+}
+@media(max-width:520px){
+  .edition .shelf-edition img {grid-row:1 / 3}
+  .edition .shelf-edition div {align-self:end}
+  .edition .shelf-edition .shelf-open {grid-area:2/2;align-self:start}
+  .edition .shelf-edition .shelf-synopsis {grid-column:1/-1;margin-top:.2rem}
+}
