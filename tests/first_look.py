@@ -25,6 +25,10 @@ class FirstLook(BrowserCase):
                 self.assertTrue(opening.inner_text().startswith("Having been born a freeman"))
                 self.assertLess(opening.bounding_box()['y'] + 32, p.locator('#readingBar').bounding_box()['y'])
                 self.assertTrue(p.locator('.licence-opening').is_visible())
+                p.click('.licence-opening summary')
+                self.assertFalse(p.locator('.licence-opening p').is_visible())
+                self.assertTrue(opening.is_visible())
+                p.click('.licence-opening summary')
                 p.click('.licence-opening a[href="#source-licence"]')
                 self.assertTrue(p.locator('#source-licence[open] div').is_visible())
                 p.click('.next-reading a:first-child')
@@ -109,12 +113,13 @@ class FirstLook(BrowserCase):
             if entry['id'] != 'chesney-crossing':
                 self.assertIn('1.E.7.', doc.get_element_by_id('source-licence').text_content())
                 notice, = doc.xpath('//p[a[@href="#source-licence"]]')
-                wording = ' '.join(notice.text_content().split()).removesuffix(' View licence')
+                wording = ' '.join(notice.text_content().split()).removesuffix(' Full licence')
                 terms = ' '.join(doc.get_element_by_id('source-licence').text_content().split())
                 self.assertTrue(wording.startswith('This eBook is for the use'), source)
                 self.assertIn(wording, terms, source)
                 if entry.get('format') == 'first-person':
-                    self.assertTrue(notice.xpath('preceding-sibling::blockquote[@class="selection"]'), source)
+                    self.assertTrue(notice.xpath('parent::details[@open]/following-sibling::blockquote[@class="selection"]'), source)
+                    self.assertFalse(notice.xpath('parent::details/preceding-sibling::blockquote'), source)
             if entry.get('format') == 'first-person':
                 text = [para for sec in entry['sections'] for group in sec['passages'] for para in group]
                 paragraphs = doc.xpath('//blockquote[@class="selection"]//p')

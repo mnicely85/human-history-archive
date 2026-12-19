@@ -103,7 +103,8 @@ def prominent_notice(ed):
     notice = h(ed["notice"]).replace(
         "www.gutenberg.org", link("https://www.gutenberg.org", "www.gutenberg.org")
     )
-    return f'<p class="label licence-opening">{notice} <a href="#source-licence">View licence</a></p>'
+    return (f'<details class="licence-opening" open><summary>Project Gutenberg notice</summary>'
+            f'<p class="label">{notice} <a href="#source-licence">Full licence</a></p></details>')
 
 
 def passage_path(citation):
@@ -198,10 +199,7 @@ def story(row, citations, images, editions, items):
     source_label = "Sources and licence" if notices else "Sources and notes"
     body = (f'<div class="story-author">{h(row["author"])} · {h(row["date"])}</div>'
             f'<div class="story-tools">{row["minutes"]} min read <a href="#reading-sources">{source_label}</a></div>')
-    notice = "".join(prominent_notice(ed) for ed in notices)
-    if row["kind"] != "Article" or row.get("format") != "first-person":
-        body += notice
-        notice = ""
+    body += "".join(prominent_notice(ed) for ed in notices)
     # Keep content warnings and context that affects interpretation before the text.
     upfront = row.get("contextFirst") or row["id"] in {"equiano-at-sea", "shells-over-petersburg", "ships-of-india",
                             "evelyn-vesuvius", "fort-donelson", "pepys-to-coventry"}
@@ -225,18 +223,9 @@ def story(row, citations, images, editions, items):
                 body += f"<h2>{h(section['heading'])}</h2>"
             if firsthand:
                 for pos, passage in enumerate(section["passages"]):
-                    opening = f'<blockquote class="selection" cite="{h(passage_path(citations[key]))}">'
-                    paragraphs = [selection_paragraph(para, "mirror" in citations[key]) for para in passage]
-                    if notice:
-                        # Keep the notice outside the author's words, after the opening
-                        # paragraph (including any short salutation or dateline).
-                        end = next((i for i, para in enumerate(passage, 1)
-                                    if len(para.split()) >= 20), 1)
-                        body += opening + "".join(paragraphs[:end]) + "</blockquote>" + notice
-                        notice = ""
-                        paragraphs = paragraphs[end:]
-                    if paragraphs:
-                        body += opening + "".join(paragraphs) + "</blockquote>"
+                    body += f'<blockquote class="selection" cite="{h(passage_path(citations[key]))}">'
+                    body += "".join(selection_paragraph(para, "mirror" in citations[key]) for para in passage)
+                    body += "</blockquote>"
                     if pos + 1 < len(section["passages"]) or section.get("cutAfter"):
                         body += (
                             '<div class="cut" role="note" aria-label="Passage omitted">[…]</div>'

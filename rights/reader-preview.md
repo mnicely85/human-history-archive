@@ -2,7 +2,7 @@
 
 Scope covers the free reading pages in the 54-story preview. No advertising, paid use, or change to image clearance is included.
 
-- 53 Short Reads and one document carry Gutenberg terms. Each displayed notice matches wording in its attached full licence after whitespace normalization. The story header links to sources, and the notice links directly to the full terms. On small screens the notice follows the opening paragraph and any short dateline. Wide screens retain the visible side panel. Notices sit outside the quoted text.
+- 53 Short Reads and one document carry Gutenberg terms. Each displayed notice matches wording in its attached full licence after whitespace normalization. The story header links to sources, and the notice links directly to the full terms. The notice is expanded by default before the first paragraph, with an optional collapse control. Wide screens place it alongside the passage. Full terms remain at the end. Notices sit outside the quoted text.
 - 15 imported Gutenberg books have a full licence and notice in the reading page. Seven earlier editions provide the source and local licence through their book and chapter navigation. The check covered 172 pages for these seven editions.
 - Chesney's journal and selection use a separate source. The two selections from ebooks 73624 and 74976 use supplemental terms as documented in catalogue-readings.md.
 

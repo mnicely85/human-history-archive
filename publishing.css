@@ -167,6 +167,8 @@
 .story-tools a{display:inline-flex;align-items:center;min-height:44px}
 .edition .licence-opening{background:var(--panel,#fffdf9);padding:.7rem .9rem;font:normal .875rem/1.45 system-ui;
   margin:.35rem 0 1.25rem;border-left:3px solid #b99a60}
+.edition .licence-opening summary{cursor:pointer;font-weight:650;color:inherit;padding:.3rem 0}
+.edition .licence-opening p.label{margin:.35rem 0 0;font:inherit;color:inherit}
 .licence-opening a:last-child{font-weight:700}
 .edition .licence-opening+h2{margin-top:.8rem;font-size:1.45em}
 .edition .selection:first-of-type p:first-child::first-letter{font-size:1.55em;line-height:1;color:var(--accent)}
