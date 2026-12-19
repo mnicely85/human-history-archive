@@ -502,17 +502,32 @@ def reading_directory(rows, periods):
         f'<option value="{h(key)}">{h(key)} · {h(era["label"])}</option>'
         for key, era in periods.items() if any(r["period"] == key for r in rows)
     )
-    cards = []
+    groups = {key: [] for key in periods}
     for row in rows:
         minutes = row["minutes"]
         status = " · Review copy" if row["status"] == "review" else ""
-        cards.append(f"""<section class="teaser" data-era="{h(row["period"])}" data-minutes="{minutes}" data-keywords="{h(" ".join([row["date"], *row["regions"], *row["categories"]]))}">
-<div class="kicker">{h(row["period"])}{status}</div>
-<h2>{link(row["id"] + ".html", row["title"])}</h2>
+        groups[row["period"]].append(f"""<section class="teaser" data-era="{h(row["period"])}" data-minutes="{minutes}" data-keywords="{h(" ".join([row["date"], *row["regions"], *row["categories"]]))}">
+<div class="kicker">{h(row["date"])}{status}</div>
+<h3>{link(row["id"] + ".html", row["title"])}</h3>
 <p class="sr-credit">{h(row["author"])} · <strong>{minutes} min read</strong></p>
 <p>{h(row["summary"])}</p></section>""")
+    jumps, sections = [], []
+    for era, cards in groups.items():
+        if not cards:
+            continue
+        label = h(periods[era]["label"])
+        ident = "era-" + re.sub("[^a-z0-9]+", "-", era.lower()).strip("-")
+        jumps.append(f'<a href="#{ident}" aria-label="{h(era)}, {label}, {len(cards)} readings"><span>{h(era)}<small>{label}</small></span>'
+                     f'<b>{len(cards)} →</b></a>')
+        sections.append(f'<section class="era-group" id="{ident}" tabindex="-1">'
+                        f'<div class="era-title"><h2>{h(era)} <small>{label}</small></h2>'
+                        '<a class="era-return" href="#eras">↑ Eras</a></div>'
+                        f'<div class="sr-grid">{"".join(cards)}</div>'
+                        '<a class="era-return" href="#eras">↑ Browse eras</a></section>')
     return f"""<div class="short-directory">
-<p class="standfirst">Diaries, letters and memoirs in the writers’ own words. Choose a passage to read in 5–10 minutes.</p>
+<p class="standfirst">Firsthand accounts in 5–10 minutes, from the earliest era to the latest.</p>
+<details id="eras"><summary>Browse Short Reads by era</summary>
+<div class="era-jumps">{"".join(jumps)}</div></details>
 <form hidden role="search" aria-label="Find a short read">
 <label>Search<input type="search" placeholder="Title, author or subject" name="q"></label>
 <label>Historical era<select name="era"><option value="">All eras</option>{era_options}</select></label>
@@ -521,4 +536,4 @@ def reading_directory(rows, periods):
 <button type="reset">Clear</button>
 </form>
 <div class="sr-count" role="status">{len(rows)} readings</div>
-<div class="sr-grid">{"".join(cards)}</div></div>"""
+{"".join(sections)}</div>"""

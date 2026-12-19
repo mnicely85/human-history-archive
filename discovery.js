@@ -7,7 +7,7 @@ function cardLink(item) {
   const a = document.createElement("a");
   a.className = "publication-link";
   a.href = item.url;
-  a.textContent = (item.kind === "Article" ? item.minutes + " min read" : item.kind) + " · " + item.title;
+  a.textContent = (item.kind === "Article" ? item.minutes + " min read" : item.kind === "Document" ? item.type : item.kind) + " · " + item.title;
   return a;
 }
 
@@ -70,6 +70,7 @@ function feature() {
   if (articles.length) {
     const shelf = document.getElementById("bookShelf");
     const collection = browse("articles", "Browse Short Reads by era →");
+    collection.hash = "eras";
     collection.className = "publication-link";
     shelf.append(collection);
     const eraLink = browse("articles", "");
@@ -77,11 +78,6 @@ function feature() {
     eraLink.id = "eraReads";
     eraLink.hidden = true;
     document.getElementById("relatedResults").before(eraLink);
-  }
-  if (documents.length) {
-    const link = browse("documents", "Browse individual documents →");
-    link.className = "publication-link";
-    document.getElementById("archive").querySelector(".section-head").after(link.cloneNode(true));
   }
   const shelf = document.getElementById("bookShelf");
   const library = browse("books", "Browse books (" + statistics.editions + ") →");

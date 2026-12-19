@@ -96,7 +96,7 @@ class FirstLook(BrowserCase):
             nav = doc.get_element_by_id('mainNav')
             self.assertEqual(nav.xpath('./a/text()|./details/summary/text()'),
                              ['Short Reads','Books','Explore','My Shelf'],path)
-            self.assertEqual(len(nav.xpath('./details/div/a')),8)
+            self.assertEqual(len(nav.xpath('./details/div/a')),7)
         for source in list(Path('content/articles').glob('*.json')) + list(Path('content/documents').glob('*.json')):
             entry = json.loads(source.read_text())
             if entry['status'] != 'approved':

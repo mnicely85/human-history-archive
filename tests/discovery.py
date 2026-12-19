@@ -56,6 +56,28 @@ class Discovery(BrowserCase):
             p.click("#mainNav a:first-child")
             p.wait_for_url("**/pages/articles.html")
 
+    def test_era_jumps_and_letter(self):
+        p = self.open_site(390)
+        p.goto(self.base + "#library")
+        self.assertEqual(p.locator('a[href$="documents.html"]').count(), 0)
+        p.fill("#librarySearch", "Coventry")
+        p.click('#readingLibrary a[href$="pepys-to-coventry.html"]')
+        p.wait_for_selector(".transcript")
+        p.go_back()
+        p.click('#bookShelf a[href$="#eras"]')
+        p.wait_for_selector("#eras[open]")
+        self.assertEqual(p.locator(".era-jumps a:visible").count(), 7)
+        p.click('.era-jumps a[href="#era-world-war-i"]')
+        p.wait_for_selector("#era-world-war-i:target")
+        self.assertEqual(p.locator("#era-world-war-i .teaser").count(), 11)
+        p.click("#era-world-war-i .era-title a")
+        p.wait_for_selector("#eras[open]")
+        p.fill('[name=q]', "Endurance")
+        self.assertEqual(p.locator(".era-group:visible").count(), 1)
+        self.assertEqual(p.locator(".era-jumps a:visible").count(), 1)
+        p.goto(self.base + "pages/documents.html")
+        self.assertTrue(p.locator('a[href="pepys-to-coventry.html"]').is_visible())
+
     def test_source_access(self):
         for width in (320, 390, 1280):
             p = self.open_site(width)

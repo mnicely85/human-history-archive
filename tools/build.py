@@ -534,7 +534,7 @@ def assemble(dest, preview):
             )
         )
     # Provide ordinary crawlable links even before discovery.js runs.
-    directory = " · ".join(link(hub["url"], hub["title"]) for hub in hubs)
+    directory = " · ".join(link(hub["url"], hub["title"]) for hub in hubs if hub["id"] != "documents")
     home.write_text(home.read_text().replace(
         '<footer class="footer">',
         '<footer class="footer"><nav aria-label="Reading collections">' + directory + '</nav>',

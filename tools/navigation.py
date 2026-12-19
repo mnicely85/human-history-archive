@@ -25,7 +25,6 @@ def masthead(home=False, current=''):
 
     explore = [
         (index+'#archive', 'Search the archive'),
-        (pages+'documents.html', 'Documents'),
         (index+'#places', 'World map'),
         (index+'#events', 'Timeline'),
         (index+'#timeline', 'Historical eras'),
